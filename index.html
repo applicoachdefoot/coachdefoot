@@ -175,7 +175,7 @@
                         ⚽
                     </div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.2.9</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.3.1</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -1090,6 +1090,9 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
+        const APP_VERSION = 'V1.3.1';
+        const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
+        const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
         const Help = (() => {
             // ---------- Visuels des boutons (même apparence que dans l'appli, non cliquables) ----------
             const ico = fa => fa ? `<i class="fas ${fa}"></i>` : '';
@@ -1586,6 +1589,36 @@
                             'Ne diffusez pas les fichiers exportés ni les impressions contenant les téléphones des parents.',
                             'En fin de saison, signalez à l\'administrateur les données qui ne servent plus, pour qu\'elles soient supprimées.',
                         ])}` },
+                  ] },
+                { id: 'contact', group: 'Assistance', icon: '✉️', title: 'Contact',
+                  sum: `Un problème, une question ou une idée ? Écrivez à <a href="mailto:${CONTACT_EMAIL}" class="font-bold text-emerald-700 underline">${CONTACT_EMAIL}</a>.<br>L'application ne s'utilise qu'à son adresse officielle : <a href="${OFFICIAL_URL}" class="font-bold text-emerald-700 underline" style="word-break:break-all">${OFFICIAL_URL}</a>`,
+                  can: [['🔗', 'Utiliser l\'adresse officielle', 'officiel'], ['📱', 'Ajouter l\'application à l\'écran d\'accueil', 'accueil'], ['✉️', 'Nous écrire', 'ecrire']],
+                  tasks: [
+                    { id: 'officiel', t: 'L\'adresse officielle de l\'application', h: `
+                        <p>CoachDeFoot s'utilise <b>uniquement</b> à cette adresse :</p>
+                        <p class="my-3"><a href="${OFFICIAL_URL}" id="hp-official" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm no-underline" style="word-break:break-all;line-height:1.35">🔗 ${OFFICIAL_URL}</a></p>
+                        <p>Elle est toujours à jour : quand une nouvelle version sort, vous l'avez automatiquement en rouvrant l'application.</p>
+                        ${warn(`Si on vous envoie l'application par un <b>autre lien</b> ou en <b>fichier joint</b>, <b>ne saisissez pas votre mot de passe</b> et écrivez à <a href="mailto:${CONTACT_EMAIL}" class="underline font-bold">${CONTACT_EMAIL}</a>.`)}` },
+                    { id: 'accueil', t: 'Ajouter l\'application à l\'écran d\'accueil', h: `
+                        <p>Ouvrez d'abord l'adresse officielle, puis :</p>
+                        ${list([
+                            '<b>Android (Chrome)</b> : menu <b>⋮</b> en haut à droite ➔ <b>Ajouter à l\'écran d\'accueil</b> (ou <b>Installer l\'application</b>) ➔ <b>Ajouter</b>.',
+                            '<b>iPhone / iPad (Safari)</b> : bouton <b>Partager</b> (carré avec une flèche vers le haut) ➔ <b>Sur l\'écran d\'accueil</b> ➔ <b>Ajouter</b>.',
+                            '<b>Ordinateur</b> : ajoutez la page à vos <b>favoris</b>.',
+                        ])}
+                        ${tip('Une icône CoachDeFoot apparaît alors avec vos autres applications : touchez-la pour ouvrir l\'application, comme n\'importe quelle appli.')}` },
+                    { id: 'ecrire', t: 'Nous écrire', h: `
+                        <p>En cas de problème avec l'application (connexion impossible, compte bloqué, données qui n'apparaissent pas, erreur…), vous pouvez prendre contact à l'adresse :</p>
+                        <p class="my-3"><a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('CoachDeFoot ' + APP_VERSION + ' – demande d\'aide')}" id="hp-mail" class="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm no-underline" style="word-break:break-all;line-height:1.35">✉️ ${CONTACT_EMAIL}</a></p>
+                        <p>Le bouton ouvre votre messagerie avec l'adresse et l'objet déjà remplis. Sinon, recopiez simplement l'adresse.</p>` },
+                    { id: 'infos', t: 'Ce qu\'il faut indiquer', h: `
+                        ${list([
+                            'votre <b>identifiant</b>, votre <b>club</b> et votre <b>catégorie</b> ;',
+                            `la <b>version</b> de l'application : <b>${APP_VERSION}</b> (affichée à côté du titre) ;`,
+                            'l\'<b>appareil</b> utilisé (téléphone, tablette, ordinateur) ;',
+                            'ce que vous faisiez, ce qui s\'est passé et, si possible, une <b>capture d\'écran</b>.',
+                        ])}
+                        ${warn('N\'envoyez <b>jamais votre mot de passe</b> par e-mail : il n\'est jamais nécessaire pour vous aider. En cas d\'oubli, l\'administrateur vous en donnera un nouveau.')}` },
                   ] },
             ];
 
@@ -5725,8 +5758,7 @@
         }
 
 
-        const APP_VERSION = 'V1.2.9';
-        const FILE_VERSION = 'V1_2_9';   // version écrite dans les noms de fichiers
+        const FILE_VERSION = 'V1_3_1';   // version écrite dans les noms de fichiers
         const COPYRIGHT = '© 2026 FERRONI R. – CoachDeFoot. Tous droits réservés. Reproduction et diffusion interdites sans autorisation de l\'auteur.';
         // =====================================================================
         //   ÉQUIPES DU WEEK-END : composer son équipe à l'avance
@@ -6897,7 +6929,7 @@
                 `) : card('📱 Transférer vers un autre téléphone ou ordinateur', `
                     <ol class="list-decimal ml-5 text-sm text-slate-700 space-y-1.5">
                         <li>Ici, <b>téléchargez</b> la sauvegarde.</li>
-                        <li>Copiez sur le nouvel appareil les <b>2 fichiers</b> : <code class="bg-slate-100 px-1 rounded">CoachDeFoot_V1_2_9.html</code> et la sauvegarde <code class="bg-slate-100 px-1 rounded">.json</code>.</li>
+                        <li>Copiez sur le nouvel appareil les <b>2 fichiers</b> : <code class="bg-slate-100 px-1 rounded">CoachDeFoot_V1_3_1.html</code> et la sauvegarde <code class="bg-slate-100 px-1 rounded">.json</code>.</li>
                         <li>Ouvrez l'application sur le nouvel appareil, onglet <b>💾 Données</b>, puis <b>📂 Choisir un fichier de sauvegarde</b>.</li>
                     </ol>
                     <p class="text-xs text-slate-500 mt-3">Les données sont gardées automatiquement dans le navigateur de chaque appareil. Vider les données du navigateur ou changer de navigateur les fait disparaître : le fichier .json est votre vraie sauvegarde. Exportez après chaque séance d'évaluation ou chaque match.</p>
