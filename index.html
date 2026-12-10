@@ -179,7 +179,7 @@
                         ⚽
                     </div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.4.0</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.4.1</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -775,6 +775,7 @@
                 css.textContent = `
                     #cl-login{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;background:linear-gradient(160deg,#065f46,#047857 55%,#0f766e);overflow-y:auto}
                     #cl-login.cl-hidden{display:none}
+                    .cl-ver{text-align:center;font-size:11px;color:#94a3b8;margin-top:.5rem}
                     .cl-card{background:#fff;border-radius:1.25rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);width:100%;max-width:24rem;padding:1.75rem}
                     .cl-logo{width:3.5rem;height:3.5rem;border-radius:9999px;background:#ecfdf5;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto .75rem}
                     .cl-title{font-family:Fredoka,ui-sans-serif,system-ui,sans-serif;font-size:1.6rem;font-weight:700;color:#1e293b;text-align:center;line-height:1.2}
@@ -922,6 +923,7 @@
                         <div id="cl-msg">${message ? `<div class="cl-msg ${isError ? 'err' : 'info'}">${esc(message)}</div>` : ''}</div>
                         <div class="cl-foot">Un seul appareil connecté à la fois par compte.<br>Identifiants fournis par l'administrateur.</div>
                         <button type="button" class="cl-help" onclick="Help.open('login')">Besoin d'aide ?</button>
+                        <div class="cl-ver">CoachDeFoot ${esc((document.getElementById('app-ver') || {}).textContent || '')}</div>
                     </form>`;
                 ov.classList.remove('cl-hidden');
                 document.body.style.overflow = 'hidden';
@@ -1131,6 +1133,7 @@
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
         const APP_VERSION = 'V1.4.1';
+        { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
         const Help = (() => {
@@ -5818,7 +5821,7 @@
         }
 
 
-        const FILE_VERSION = 'V1_4_0';   // version écrite dans les noms de fichiers
+        const FILE_VERSION = 'V1_4_1';   // version écrite dans les noms de fichiers
         const COPYRIGHT = '© 2026 FERRONI R. – CoachDeFoot. Tous droits réservés. Reproduction et diffusion interdites sans autorisation de l\'auteur.';
         // =====================================================================
         //   ÉQUIPES DU WEEK-END : composer son équipe à l'avance
@@ -7023,7 +7026,7 @@
                 `) : card('📱 Transférer vers un autre téléphone ou ordinateur', `
                     <ol class="list-decimal ml-5 text-sm text-slate-700 space-y-1.5">
                         <li>Ici, <b>téléchargez</b> la sauvegarde.</li>
-                        <li>Copiez sur le nouvel appareil les <b>2 fichiers</b> : <code class="bg-slate-100 px-1 rounded">CoachDeFoot_V1_4_0.html</code> et la sauvegarde <code class="bg-slate-100 px-1 rounded">.json</code>.</li>
+                        <li>Copiez sur le nouvel appareil les <b>2 fichiers</b> : <code class="bg-slate-100 px-1 rounded">CoachDeFoot_V1_4_1.html</code> et la sauvegarde <code class="bg-slate-100 px-1 rounded">.json</code>.</li>
                         <li>Ouvrez l'application sur le nouvel appareil, onglet <b>💾 Données</b>, puis <b>📂 Choisir un fichier de sauvegarde</b>.</li>
                     </ol>
                     <p class="text-xs text-slate-500 mt-3">Les données sont gardées automatiquement dans le navigateur de chaque appareil. Vider les données du navigateur ou changer de navigateur les fait disparaître : le fichier .json est votre vraie sauvegarde. Exportez après chaque séance d'évaluation ou chaque match.</p>
