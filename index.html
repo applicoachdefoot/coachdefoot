@@ -1130,7 +1130,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.4.0';
+        const APP_VERSION = 'V1.4.1';
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
         const Help = (() => {
@@ -1478,10 +1478,10 @@
                     { id: 'composer', t: 'Composer l\'équipe du week-end', h: `
                         ${steps([
                             `Vérifiez que l'affichage ${B.seg(['👕 Équipes du week-end', '🧩 Formations'])} est sur <b>Équipes du week-end</b>, puis touchez ${B.light('➕ Composer')}.`,
-                            `Choisissez la <b>Date</b> du match ou du plateau, et un <b>Nom</b> si besoin (ex. « Plateau de Bully »).`,
+                            `Choisissez la <b>Date</b> du match ou du plateau et, si besoin, un <b>Nom</b> (ex. « Plateau de Bully »), l'<b>Heure</b>, le <b>Club qui reçoit</b> et l'<b>Adresse</b>. Si une équipe est déjà prévue ce jour-là, ces informations et le commentaire sont <b>repris automatiquement</b> (✨) : vous pouvez les modifier.`,
                             `<b>Équipe</b> : ${B.choice('Aucune')} ${B.choice('Équipe 1', true)} ${B.choice('Équipe 2')} ${B.choice('Équipe 3')} — choisir une équipe <b>coche tous ses joueurs</b>.`,
                             `Ajustez la liste : touchez un joueur pour le cocher ou le décocher, ou utilisez ${B.link('Tous')} / ${B.glink('Aucun')}. Le chiffre à côté de chaque nom rappelle son équipe habituelle.`,
-                            `Facultatif : une <b>🧩 Formation</b> et un <b>Commentaire</b> (heure de rendez-vous, maillots…).`,
+                            `Facultatif : une <b>🧩 Formation</b> et un <b>Commentaire</b> (maillots, gourde…).`,
                             `Touchez ${B.save()}.`,
                         ])}` },
                     { id: 'trouver', t: 'Retrouver une équipe', h: `
@@ -1491,7 +1491,7 @@
                             `Chaque équipe a ses tuiles ${B.tiles([TILE.mod, TILE.dup, ['fa-print', 'Imprimer la convocation', 'print'], TILE.del])}`,
                         ])}` },
                     { id: 'convoc', t: 'Imprimer la convocation', h: `
-                        <p>${B.tiles([['fa-print', 'Imprimer la convocation', 'print']])} produit une feuille avec la date, la liste des joueurs convoqués, la formation et le commentaire — à afficher au club ou à envoyer en PDF aux parents. Depuis le <b>📅 Calendrier</b>, vous pouvez imprimer toutes les équipes d'une même journée.</p>` },
+                        <p>${B.tiles([['fa-print', 'Imprimer la convocation', 'print']])} produit une feuille avec la date, l'heure, le club qui reçoit, l'adresse, le commentaire et la liste des joueurs convoqués — à afficher au club ou à envoyer en PDF aux parents. Depuis le <b>📅 Calendrier</b>, vous pouvez imprimer toutes les équipes d'une même journée : les informations communes à toutes les équipes n'y sont écrites <b>qu'une seule fois</b>.</p>` },
                     { id: 'match', t: 'Saisir le match de l\'équipe', h: `
                         <p>Sous l'équipe, touchez ${B.main('⚽ Saisir un match avec cette équipe')} : la fenêtre du match s'ouvre avec la date, l'équipe et les joueurs <b>déjà cochés</b>. Il ne reste qu'à saisir l'adversaire, le score et les buteurs.</p>` },
                     { id: 'formation', t: 'Créer une formation', h: `
@@ -5861,6 +5861,9 @@
                 joueurs: [...new Set(c.joueurs.map(String))],
                 noms: (c.noms && typeof c.noms === 'object') ? Object.fromEntries(Object.entries(c.noms).map(([k, v]) => [String(k), String(v).slice(0, 130)])) : {},
                 comment: String(c.comment || '').slice(0, 300),
+                heure: /^\d{2}:\d{2}$/.test(c.heure || '') ? c.heure : '',
+                recoit: String(c.recoit || '').trim().slice(0, 80),
+                adresse: String(c.adresse || '').trim().slice(0, 200),
                 equipe: eqNum(c.equipe),
                 favori: !!c.favori,
                 formationId: String(c.formationId || '').slice(0, 40),
@@ -6024,6 +6027,10 @@
                     </div>
                     <div class="flex flex-wrap gap-1 mt-2">${c.joueurs.map(id => compoPlayerName(c, id)).sort((a, b) => a.localeCompare(b, 'fr'))
                         .map(n => `<span class="text-[11px] px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">${esc(n)}</span>`).join('') || '<span class="text-[11px] text-slate-400">Aucun joueur</span>'}</div>
+                    ${c.heure || c.recoit || c.adresse ? `<div class="text-xs text-slate-600 mt-2 space-y-0.5">
+                        ${c.heure || c.recoit ? `<div>${c.heure ? `🕘 <b>${fmtHeure(c.heure)}</b>` : ''}${c.heure && c.recoit ? ' • ' : ''}${c.recoit ? `🏟️ Reçu par <b>${esc(c.recoit)}</b>` : ''}</div>` : ''}
+                        ${c.adresse ? `<div class="break-words">🗺️ ${esc(c.adresse)}</div>` : ''}
+                    </div>` : ''}
                     ${c.comment ? `<p class="text-xs text-slate-600 mt-2 italic">💬 ${esc(c.comment)}</p>` : ''}
                     ${(() => { const f = formations.find(x => x.id === c.formationId); return f ? `
                     <details class="mt-2 bg-white border border-slate-200 rounded-lg">
@@ -6065,11 +6072,11 @@
             const plus7 = d.toISOString().slice(0, 10);
             const date = plus7 >= nextWeekendISO() ? plus7 : nextWeekendISO();
             compoDupNoms = { ...src.noms };
-            openCompoForm(null, { nom: src.nom, equipe: src.equipe || 0, date, joueurs: [...src.joueurs], noms: { ...src.noms }, comment: src.comment, formationId: src.formationId || '', postes: { ...(src.postes || {}) } });
+            openCompoForm(null, { nom: src.nom, equipe: src.equipe || 0, date, joueurs: [...src.joueurs], noms: { ...src.noms }, comment: src.comment, heure: src.heure || '', recoit: src.recoit || '', adresse: src.adresse || '', formationId: src.formationId || '', postes: { ...(src.postes || {}) } });
         }
 
         function openCompoForm(id, preset) {
-            const c = id ? compos.find(x => x.id === id) : (preset || { nom: '', date: nextWeekendISO(), joueurs: [], comment: '' });
+            const c = id ? compos.find(x => x.id === id) : (preset || { nom: '', date: nextWeekendISO(), joueurs: [], comment: '', heure: '', recoit: '', adresse: '' });
             const sortedPlayers = [...players].sort((a, b) => fullName(a).localeCompare(fullName(b), 'fr'));
             const orphans = c.joueurs.filter(pid => !players.some(p => p.id === pid));
             openPModal(`
@@ -6084,7 +6091,19 @@
                         <label class="text-sm font-semibold text-slate-700">Nom <span class="font-normal text-slate-500">(facultatif)</span>
                             <input name="nom" value="${esc(c.nom)}" maxlength="60" autocomplete="off" placeholder="ex. Plateau Hyères" oninput="this.dataset.auto=''" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </label>
+                        <label class="text-sm font-semibold text-slate-700">Heure <span class="font-normal text-slate-500">(facultatif)</span>
+                            <input name="heure" type="time" value="${esc(c.heure || '')}" oninput="this.dataset.auto=''" onchange="this.dataset.auto=''" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        </label>
+                        <label class="text-sm font-semibold text-slate-700">Club qui reçoit <span class="font-normal text-slate-500">(facultatif)</span>
+                            <input name="recoit" value="${esc(c.recoit || '')}" maxlength="80" autocomplete="off" placeholder="ex. ES Hyères" oninput="this.dataset.auto=''" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        </label>
                     </div>
+                    <label class="block text-sm font-semibold text-slate-700">Adresse <span class="font-normal text-slate-500">(facultatif)</span>
+                        <span style="position:relative;display:block">
+                            <input name="adresse" value="${esc(c.adresse || '')}" maxlength="200" autocomplete="off" placeholder="ex. Stade Perruc, avenue de l'Amiral Costebelle, Hyères" oninput="this.dataset.auto=''" style="padding-right:36px" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            ${clearBtnHTML()}
+                        </span>
+                    </label>
                     <div>
                         <div class="text-sm font-semibold text-slate-700 mb-1">Équipe</div>
                         ${eqRadiosHTML(c.equipe, 'compoEqChanged(this.value)')}
@@ -6125,7 +6144,7 @@
                     </div>
                     <label class="block text-sm font-semibold text-slate-700">Commentaire <span class="font-normal text-slate-500">(facultatif)</span>
                         <span style="position:relative;display:block">
-                            <input name="comment" value="${esc(c.comment)}" maxlength="300" placeholder="ex. RDV 9h au stade, maillots rouges" oninput="this.dataset.auto=''" style="padding-right:36px" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <input name="comment" value="${esc(c.comment)}" maxlength="300" placeholder="ex. maillots rouges, prévoir une gourde" oninput="this.dataset.auto=''" style="padding-right:36px" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                             ${clearBtnHTML()}
                         </span>
                         <p id="compo-autofill" class="hidden text-[11px] text-emerald-700 mt-1"></p>
@@ -6139,12 +6158,13 @@
             compoEqPrev = c.equipe || 0;
             compoEditId = id || null;
             const f = document.querySelector('#pmodal form');
-            ['nom', 'comment'].forEach(k => { if (f && f[k] && !f[k].value) f[k].dataset.auto = '1'; });   // champ vide = rempli automatiquement
+            COMPO_AUTO.forEach(k => { if (f && f[k] && !f[k].value) f[k].dataset.auto = '1'; });   // champ vide = rempli automatiquement
             if (!id) compoAutoFill();
             updateCompoCount();
         }
-        // Même journée qu'une équipe déjà composée : on reprend son nom et son commentaire (modifiables).
-        // Un champ que vous avez tapé vous-même n'est jamais remplacé.
+        // Même journée qu'une équipe déjà composée : on reprend son nom, son heure, le club qui reçoit,
+        // l'adresse et le commentaire (modifiables). Un champ que vous avez tapé vous-même n'est jamais remplacé.
+        const COMPO_AUTO = ['nom', 'heure', 'recoit', 'adresse', 'comment'];
         let compoEditId = null;
         function compoAutoFill() {
             const f = document.querySelector('#pmodal form');
@@ -6152,16 +6172,16 @@
             const src = compos.filter(c => c.date === f.date.value && c.id !== compoEditId).sort(byDateAscEq)[0];
             const info = document.getElementById('compo-autofill');
             let done = false;
-            ['nom', 'comment'].forEach(k => {
-                if (f[k].dataset.auto !== '1') return;
+            COMPO_AUTO.forEach(k => {
+                if (!f[k] || f[k].dataset.auto !== '1') return;
                 const v = src ? (src[k] || '') : '';
                 if (f[k].value !== v) { f[k].value = v; if (v) done = true; }
             });
             if (info) {
-                info.classList.toggle('hidden', !(src && (src.nom || src.comment) && (f.nom.dataset.auto === '1' || f.comment.dataset.auto === '1')));
-                if (src) info.textContent = `✨ Nom et commentaire repris de « ${compoTeamLabel(src)} », déjà prévue ce jour-là. Vous pouvez modifier.`;
+                info.classList.toggle('hidden', !(src && COMPO_AUTO.some(k => src[k] && f[k] && f[k].dataset.auto === '1')));
+                if (src) info.textContent = `✨ Informations reprises de « ${compoTeamLabel(src)} », déjà prévue ce jour-là. Vous pouvez modifier.`;
             }
-            if (done) toast('✨ Nom et commentaire repris de l\'équipe du même jour');
+            if (done) toast('✨ Informations reprises de l\'équipe du même jour');
         }
         let compoEqPrev = 0;
         function compoEqChanged(v) {
@@ -6239,7 +6259,7 @@
             const formationId = f.formation ? f.formation.value : '';
             const postes = {};
             if (formationId) f.querySelectorAll('select[data-poste]').forEach(x => { if (x.value && joueurs.includes(x.value)) postes[x.dataset.poste] = x.value; });
-            const data = { nom: f.nom.value.trim(), date: f.date.value, equipe: formEq(f), joueurs, noms, comment: f.comment.value.trim(), formationId, postes };
+            const data = { nom: f.nom.value.trim(), date: f.date.value, equipe: formEq(f), joueurs, noms, comment: f.comment.value.trim(), heure: f.heure.value, recoit: f.recoit.value.trim(), adresse: f.adresse.value.trim(), formationId, postes };
             compoDupNoms = null;
             let saved = old;
             if (old) Object.assign(old, data); else { saved = { id: uid(), favori: false, ...data }; compos.push(saved); }
@@ -6268,12 +6288,21 @@
         // ---------- Convocations : éléments communs (1 équipe ou toute une journée) ----------
         // Équipe sans le nom saisi : « US Sanary 2 », ou le nom seul si aucune équipe n'est choisie
         const compoTeamLabel = c => c.equipe ? `${myTeam()} ${c.equipe}` : (c.nom || `Équipe du ${fmtDate(c.date)}`);
-        // Nom (facultatif) et commentaire, affichés au-dessus de la liste des joueurs
-        const compoInfoHTML = (c, skipNom) => (c.nom && !skipNom && c.equipe) || c.comment ? `
-                <div style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;margin:6px 0 8px;background:#f8fafc">
-                    ${c.nom && !skipNom && c.equipe ? `<div style="font-weight:700">📍 ${esc(c.nom)}</div>` : ''}
-                    ${c.comment ? `<div style="white-space:pre-line">💬 ${esc(c.comment)}</div>` : ''}
-                </div>` : '';
+        // Informations (toutes facultatives) affichées au-dessus de la liste des joueurs.
+        // keys = les informations à afficher (par défaut toutes) ; le nom n'est affiché que s'il n'est pas déjà le titre.
+        const fmtHeure = h => h ? h.replace(':', 'h') : '';
+        const COMPO_INFO = {
+            nom: c => `<div style="font-weight:700">📍 ${esc(c.nom)}</div>`,
+            recoit: c => `<div>🏟️ Club qui reçoit : <b>${esc(c.recoit)}</b></div>`,
+            heure: c => `<div>🕘 Heure : <b>${fmtHeure(c.heure)}</b></div>`,
+            adresse: c => `<div>🗺️ Adresse : ${esc(c.adresse)}</div>`,
+            comment: c => `<div style="white-space:pre-line">💬 ${esc(c.comment)}</div>`
+        };
+        const compoInfoHTML = (c, skipNom, keys = COMPO_AUTO) => {
+            const lines = keys.filter(k => c[k] && (k !== 'nom' || (!skipNom && c.equipe))).map(k => COMPO_INFO[k](c)).join('');
+            return lines ? `
+                <div style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;margin:6px 0 8px;background:#f8fafc">${lines}</div>` : '';
+        };
         const compoRows = c => c.joueurs.map(pid => compoPlayerName(c, pid)).sort((a, b) => a.localeCompare(b, 'fr'));
         const compoPlayersTable = (rows, split = 18) => {
             const one = (part, start) => `<table class="rpt-conv"><tr><th style="width:26px">#</th><th>Joueur</th><th style="width:60px;text-align:center">Présent</th></tr>
@@ -6285,11 +6314,13 @@
         };
 
         // Toutes les équipes d'une journée sur une même feuille (à transmettre aux parents).
-        // Les équipes ayant le même nom ET le même commentaire sont regroupées sous un même encadré d'informations.
+        // Les équipes ayant les mêmes informations (nom, heure, club qui reçoit, adresse, commentaire) sont regroupées
+        // sous un même encadré ; les informations communes à toute la journée ne sont écrites qu'une fois, en haut.
         function printCompoDay(date) {
             const list = compos.filter(c => c.date === date).sort(byDateAscEq);
             if (!list.length) return;
-            const keyOf = c => (c.nom || '').trim().toLowerCase() + '|' + (c.comment || '').trim().toLowerCase();
+            const norm = v => String(v || '').trim().toLowerCase();
+            const keyOf = c => COMPO_AUTO.map(k => norm(c[k])).join('|');
             const groups = [];
             list.forEach(c => { const g = groups.find(x => x.key === keyOf(c)); g ? g.items.push(c) : groups.push({ key: keyOf(c), items: [c] }); });
             const total = list.reduce((a, c) => a + c.joueurs.length, 0);
@@ -6301,12 +6332,15 @@
                     ${compoPlayersTable(rows, cols === 1 ? 18 : 999)}
                 </div>`; };
             const teamsGrid = items => `<div style="display:grid;grid-template-columns:repeat(${Math.min(items.length, cols)},minmax(0,1fr));gap:10px;margin:6px 0 10px">${items.map(teamBlock).join('')}</div>`;
-            const infoOf = c => compoInfoHTML({ ...c, equipe: c.equipe || 1 });   // le nom est une information même sans n° d'équipe
-            // Plusieurs lieux / commentaires : chaque groupe occupe autant de colonnes qu'il a d'équipes, côte à côte
+            const infoOf = (c, keys) => compoInfoHTML({ ...c, equipe: c.equipe || 1 }, false, keys);   // le nom est une information même sans n° d'équipe
+            // Informations identiques (et renseignées) pour toutes les équipes de la journée : écrites une seule fois en haut
+            const common = COMPO_AUTO.filter(k => norm(list[0][k]) && list.every(c => norm(c[k]) === norm(list[0][k])));
+            const own = COMPO_AUTO.filter(k => !common.includes(k));
+            // Plusieurs groupes : chaque groupe occupe autant de colonnes qu'il a d'équipes, côte à côte
             const body = groups.length === 1
                 ? infoOf(groups[0].items[0]) + teamsGrid(groups[0].items)
-                : `<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:10px;align-items:start">${groups.map(g => `
-                    <div style="grid-column:span ${Math.min(g.items.length, cols)};border-top:2px solid #065f46;padding-top:6px;min-width:0">${infoOf(g.items[0]) || '<p class="rpt-muted">Sans nom ni commentaire</p>'}${teamsGrid(g.items)}</div>`).join('')}</div>`;
+                : infoOf(list[0], common) + `<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:10px;align-items:start">${groups.map(g => `
+                    <div style="grid-column:span ${Math.min(g.items.length, cols)};border-top:2px solid #065f46;padding-top:6px;min-width:0">${infoOf(g.items[0], own) || '<p class="rpt-muted">Pas d\'autre information</p>'}${teamsGrid(g.items)}</div>`).join('')}</div>`;
             printReport(`
                 <h1>👕 Convocations</h1>
                 <p class="rpt-muted" style="text-transform:capitalize">📅 ${longDate(date)} • ${list.length} équipe${list.length > 1 ? 's' : ''} • ${total} joueur${total > 1 ? 's' : ''}</p>
