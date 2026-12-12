@@ -179,7 +179,7 @@
                         ⚽
                     </div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.4.1</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.4.2</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -580,9 +580,10 @@
             }
             const pendingCount = () => loggedIn() ? diff().length : 0;
 
-            async function push() {
+            async function push(retry = false) {
                 const all = diff();
-                const conflicts = []; let notice = '';
+                const allByKey = new Map(all.map(c => [c.coll + SEP + c.id, c]));
+                let conflicts = []; let notice = '';
                 for (let i = 0; i < all.length; i += CHUNK) {
                     const part = all.slice(i, i + CHUNK);
                     const r = await api('POST', '/api/sync', { changes: part.map(({ _h, ...c }) => c) });
@@ -596,6 +597,17 @@
                     (r.rejected || []).forEach(x => { skip.add(x.coll + SEP + x.id); toast('⚠️ Un élément n\'a pas pu être enregistré sur le serveur (' + (x.reason === 'too_large' ? 'trop volumineux' : 'invalide') + ').'); });
                     saveShadow();
                 }
+                // Élément supprimé sur le serveur puis recréé ici avec le même identifiant (ex. compte rendu d'une
+                // journée effacé puis ressaisi) : ce n'est pas un conflit, on renvoie en partant de la version du serveur.
+                const revive = retry ? [] : conflicts.filter(c => {
+                    const ch = allByKey.get(c.coll + SEP + c.id);
+                    return !c.reason && c.server.deleted && ch && ch.data !== null && ch.baseVersion === 0;
+                });
+                if (revive.length) {
+                    revive.forEach(c => { shadow[c.coll + SEP + c.id] = { v: c.server.version, h: '' }; });
+                    saveShadow();
+                    conflicts = conflicts.filter(c => !revive.includes(c));
+                }
                 if (conflicts.length) {
                     // Règle simple : la version du serveur l'emporte, on prévient le coach
                     conflicts.forEach(c => queueRemote({ coll: c.coll, id: c.id, version: c.server.version, deleted: c.server.deleted, data: c.server.data, updatedBy: c.server.updatedBy, ...('owner' in c.server ? { owner: c.server.owner } : {}) }, true));
@@ -606,6 +618,7 @@
                         toast(`⚠️ ${real.length} élément(s) modifié(s) en même temps par ${who || 'un autre coach'} : leur version a été conservée.`);
                     }
                 }
+                if (revive.length) await push(true);
             }
 
             // ---------- Réception des modifications du serveur ----------
@@ -1132,7 +1145,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.4.1';
+        const APP_VERSION = 'V1.4.2';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -5821,7 +5834,7 @@
         }
 
 
-        const FILE_VERSION = 'V1_4_1';   // version écrite dans les noms de fichiers
+        const FILE_VERSION = 'V1_4_2';   // version écrite dans les noms de fichiers
         const COPYRIGHT = '© 2026 FERRONI R. – CoachDeFoot. Tous droits réservés. Reproduction et diffusion interdites sans autorisation de l\'auteur.';
         // =====================================================================
         //   ÉQUIPES DU WEEK-END : composer son équipe à l'avance
