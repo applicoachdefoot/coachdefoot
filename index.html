@@ -181,7 +181,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.0</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.1</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -407,7 +407,32 @@
             const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
             const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
             // Couleur d'écriture la plus lisible sur tout le dégradé (blanc ou presque noir)
-            const autoText = (c1, c2) => ['#ffffff', '#111827'].sort((a, b) => Math.min(contrast(b, c1), contrast(b, c2), contrast(b, mix(c1, c2, .5))) - Math.min(contrast(a, c1), contrast(a, c2), contrast(a, mix(c1, c2, .5))))[0];
+            // Motifs des en-têtes, faits avec les 2 couleurs du club (même code dans l'outil d'administration)
+            const PATTERNS = [['degrade', 'Dégradé'], ['vrayures', 'Rayures verticales'], ['hrayures', 'Rayures horizontales'], ['quadrillage', 'Quadrillage'], ['damier', 'Damier'],
+                              ['diagonales', '2 bandes diagonales'], ['echarpe', 'Écharpe'], ['moitie', 'Moitié-moitié'], ['chevrons', 'Chevrons'], ['pois', 'Pois']];
+            function patternBg(p, a, b, s = 1) {      // s : échelle (aperçus réduits)
+                const u = n => Math.max(1, Math.round(n * s)) + 'px', sz = n => `0 0/${u(n)} ${u(n)}`;
+                switch (p) {
+                    case 'vrayures':    return `repeating-linear-gradient(90deg,${a} 0 ${u(26)},${b} ${u(26)} ${u(52)})`;
+                    case 'hrayures':    return `repeating-linear-gradient(180deg,${a} 0 ${u(14)},${b} ${u(14)} ${u(28)})`;
+                    case 'quadrillage': return `linear-gradient(90deg,${b} ${u(3)},transparent ${u(3)}) ${sz(26)},linear-gradient(180deg,${b} ${u(3)},transparent ${u(3)}) ${sz(26)},${a}`;
+                    case 'damier':      return `conic-gradient(${a} 25%,${b} 0 50%,${a} 0 75%,${b} 0) ${sz(40)}`;
+                    case 'diagonales':  return `linear-gradient(115deg,${a} 0 28%,${b} 28% 40%,${a} 40% 60%,${b} 60% 72%,${a} 72%)`;
+                    case 'echarpe':     return `linear-gradient(115deg,${a} 0 40%,${b} 40% 60%,${a} 60%)`;
+                    case 'moitie':      return `linear-gradient(90deg,${a} 50%,${b} 50%)`;
+                    case 'chevrons':    return [135, 225, 315, 45].map((d, i) => `linear-gradient(${d}deg,${b} 25%,transparent 25%) ${i < 2 ? '-' + u(18) : '0'} 0/${u(36)} ${u(36)}`).join(',') + `,${a}`;
+                    case 'pois':        return `radial-gradient(circle,${b} 30%,transparent 33%) ${sz(22)},${a}`;
+                    default:            return `linear-gradient(120deg,${a},${b})`;
+                }
+            }
+            // Motif (autre que le dégradé) : un voile adoucit le motif sous les écritures (sombre sous une écriture claire, et inversement)
+            const VEIL_DARK = .35, VEIL_LIGHT = .5;
+            const seen = (pat, txt, c1, c2) => {          // couleurs réellement vues sous les écritures
+                if (pat === 'degrade' || !pat) return [c1, c2, mix(c1, c2, .5)];
+                return lum(txt) > 0.4 ? [mix(c1, '#000000', VEIL_DARK), mix(c2, '#000000', VEIL_DARK)] : [mix(c1, '#ffffff', VEIL_LIGHT), mix(c2, '#ffffff', VEIL_LIGHT)];
+            };
+            const readability = (pat, txt, c1, c2) => Math.min(...seen(pat, txt, c1, c2).map(c => contrast(txt, c)));
+            const autoText = (c1, c2, pat = 'degrade') => readability(pat, '#ffffff', c1, c2) >= readability(pat, '#111827', c1, c2) ? '#ffffff' : '#111827';
             function apply(t) {
                 const header = document.getElementById('app-header'), logo = document.getElementById('hdr-logo');
                 let css = document.getElementById('club-theme-css');
@@ -417,12 +442,24 @@
                 else {
                     if (!css) { css = document.createElement('style'); css.id = 'club-theme-css'; document.head.appendChild(css); }
                     const c1 = hexOk(t.color1) ? t.color1 : t.color2, c2 = hexOk(t.color2) ? t.color2 : c1;
-                    const ct = hexOk(t.textColor) ? t.textColor : autoText(c1, c2);
+                    const pat0 = PATTERNS.some(x => x[0] === t.pattern) ? t.pattern : 'degrade';
+                    const ct = hexOk(t.textColor) ? t.textColor : autoText(c1, c2, pat0);
                     const light = lum(ct) > 0.4;                                   // écriture claire → voiles sombres, et inversement
                     const ov = light ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.38)', ov2 = light ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.28)';
                     const onCt = contrast(c1, ct) >= contrast(c2, ct) ? c1 : c2;   // texte de l'onglet actif (fond = couleur d'écriture)
+                    const pat = pat0, veil = pat === 'degrade' ? '' : light ? `rgba(0,0,0,${VEIL_DARK})` : `rgba(255,255,255,${VEIL_LIGHT})`;
+                    const BG = (veil ? `linear-gradient(${veil},${veil}),` : '') + patternBg(pat, c1, c2);
+                    // Motif contrasté : léger ombrage des écritures pour qu'elles restent lisibles sur les 2 couleurs
+                    const sh = pat === 'degrade' ? 'none' : light ? '0 1px 2px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)' : '0 1px 2px rgba(255,255,255,.7),0 0 6px rgba(255,255,255,.5)';
                     css.textContent = `
-                        body.club-theme #app-header{background:linear-gradient(120deg,${c1},${c2})!important;color:${ct}!important}
+                        body.club-theme #app-header{background:${BG}!important;color:${ct}!important}
+                        body.club-theme #app-header h1,body.club-theme #app-header p,body.club-theme #home-hero h2,body.club-theme #home-hero p,body.club-theme .hp-head h2{text-shadow:${sh}}
+                        body.club-theme #home-hero{background:${BG}!important;color:${ct}!important}
+                        body.club-theme #home-hero p,body.club-theme #home-hero h2{color:${ct}!important}
+                        body.club-theme #home-hero .bg-emerald-900\\/40{background:${ov}!important;color:${ct}!important}
+                        body.club-theme #home-hero button.bg-white{color:${onCt}!important}
+                        body.club-theme .hp-head{background:${BG}!important;color:${ct}!important}
+                        body.club-theme .hp-head .hp-x-btn{background:${ov}!important;color:${ct}!important}
                         body.club-theme #app-header h1,body.club-theme #app-header p,body.club-theme #app-header #team-header{color:${ct}!important}
                         body.club-theme #app-header #app-ver{background:${ov}!important;color:${ct}!important}
                         body.club-theme #app-header .nav-grid{background:${ov2}!important}
@@ -433,9 +470,10 @@
                         body.club-theme #app-header #data-badge{border-color:${c1}!important}
                         body.club-theme #cl-bar{background:${ov2}!important}
                         body.club-theme .cl-tab{color:${ct}!important;background:${ov}!important}
+                        body.club-theme #cl-bar .cl-st,body.club-theme #cl-bar .cl-tl{color:${ct}!important;text-shadow:${sh}}
                         body.club-theme .cl-ava{color:${onCt}!important;background:${ct}!important}
                         body.club-theme .cl-ava i{border-color:${c1}!important}
-                        #cl-login{background:linear-gradient(160deg,${c1},${c2})!important}`;
+                        #cl-login{background:${patternBg(pat, c1, c2)}!important}`;
                 }
                 let meta = document.querySelector('meta[name=theme-color]');
                 if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
@@ -446,9 +484,11 @@
                     logo.innerHTML = crest ? `<img src="${crest.replace(/"/g, '')}" alt="Écusson du club">` : '⚽';
                 }
                 try { updateTeamHeader(); } catch (e) {}
+                try { if (typeof currentView !== 'undefined' && currentView === 'home') renderHome(); } catch (e) {}
             }
             const hasCrest = () => !!document.querySelector('#hdr-logo.hdr-crest');
-            return { apply, hasCrest, autoText, contrast };
+            const crest = () => { const el = document.querySelector('#hdr-logo.hdr-crest img'); return el ? el.getAttribute('src') : ''; };
+            return { apply, hasCrest, crest, autoText, contrast, readability, PATTERNS, patternBg };
         })();
 
         const Cloud = (() => {
@@ -631,7 +671,7 @@
                 if (v) {
                     const r = await api('GET', '/api/club');
                     if (!r.club) return;
-                    t = { clubId: r.club.id, v: r.club.v, color1: r.club.color1, color2: r.club.color2, textColor: r.club.textColor, crest: r.club.crest };
+                    t = { clubId: r.club.id, v: r.club.v, color1: r.club.color1, color2: r.club.color2, textColor: r.club.textColor, pattern: r.club.pattern, crest: r.club.crest };
                 }
                 theme = t;
                 try { localStorage.setItem(THEME_KEY, JSON.stringify(t)); } catch (e) {}
@@ -1246,7 +1286,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.5.0';
+        const APP_VERSION = 'V1.5.1';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1369,7 +1409,7 @@
                         ])}
                         ${tip('Cela protège les données des enfants si un téléphone ou un ordinateur reste ouvert sans surveillance, et permet à l\'administrateur de savoir qui utilise réellement l\'application.')}` },
                     { id: 'club', t: 'Couleurs et écusson du club', h: `
-                        <p>Les <b>couleurs des en-têtes</b> et l'<b>écusson</b> affiché à la place du ballon ⚽ sont ceux de <b>votre club</b>. Ils sont choisis par l'administrateur et apparaissent automatiquement sur tous les appareils du club (et sur l'écran de connexion de cet appareil).</p>
+                        <p>Les <b>couleurs</b> et le <b>motif</b> des en-têtes (barre du haut, encadré « Bienvenue coach » de l'accueil, en-tête de l'aide) et l'<b>écusson</b> affiché à la place du ballon ⚽ sont ceux de <b>votre club</b>. Ils sont choisis par l'administrateur et apparaissent automatiquement sur tous les appareils du club (et sur l'écran de connexion de cet appareil).</p>
                         ${tip('Pour changer les couleurs ou l\'écusson, adressez-vous à l\'administrateur (rubrique ✉️ Contact).')}` },
                     { id: 'deco', t: 'Se déconnecter', h: `
                         ${steps([
@@ -5946,7 +5986,7 @@
         }
 
 
-        const FILE_VERSION = 'V1_5_0';   // version écrite dans les noms de fichiers
+        const FILE_VERSION = 'V1_5_1';   // version écrite dans les noms de fichiers
         const COPYRIGHT = '© 2026 FERRONI R. – CoachDeFoot. Tous droits réservés. Reproduction et diffusion interdites sans autorisation de l\'auteur.';
         // =====================================================================
         //   ÉQUIPES DU WEEK-END : composer son équipe à l'avance
@@ -8346,7 +8386,7 @@
             const act = (fn, label) => `<button onclick="${fn}" class="w-full bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-emerald-800 font-semibold rounded-xl py-2 text-sm">${label}</button>`;
 
             root.innerHTML = `
-                <section class="pitch-bg rounded-3xl text-white p-6 sm:p-8 mb-6 shadow-lg relative overflow-hidden">
+                <section id="home-hero" class="pitch-bg rounded-3xl text-white p-6 sm:p-8 mb-6 shadow-lg relative overflow-hidden">
                     <div class="relative z-10">
                         <p class="text-emerald-100 text-sm font-semibold uppercase tracking-wider">Bienvenue coach 👋</p>
                         <h2 class="text-3xl sm:text-4xl font-bold font-fun mt-1">${teamLabel() ? esc(teamLabel()) : 'CoachDeFoot'}</h2>
@@ -8355,7 +8395,8 @@
                         <p class="text-emerald-50 mt-2 max-w-xl">Vos joueurs, vos exercices, vos entraînements et vos matchs, au même endroit. Choisissez une tuile pour commencer.</p>
                         ${tdraft ? `<button onclick="openTrainingEditor()" class="mt-4 bg-white text-emerald-800 font-bold px-4 py-2 rounded-xl text-sm shadow">✏️ Reprendre l'entraînement en cours (${tdraft.items.length} atelier(s))</button>` : ''}
                     </div>
-                    <div class="absolute -right-6 -bottom-8 text-[9rem] opacity-20 select-none" aria-hidden="true">⚽</div>
+                    ${ClubTheme.crest() ? `<img src="${ClubTheme.crest()}" alt="" aria-hidden="true" style="position:absolute;right:-14px;bottom:-22px;width:150px;height:150px;object-fit:contain;opacity:.22;pointer-events:none;user-select:none">`
+                      : '<div class="absolute -right-6 -bottom-8 text-[9rem] opacity-20 select-none" aria-hidden="true">⚽</div>'}
                 </section>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
