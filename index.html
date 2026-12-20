@@ -181,7 +181,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.2</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.4</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -408,20 +408,37 @@
             const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
             // Couleur d'écriture la plus lisible sur tout le dégradé (blanc ou presque noir)
             // Motifs des en-têtes, faits avec les 2 couleurs du club (même code dans l'outil d'administration)
-            const PATTERNS = [['degrade', 'Dégradé'], ['vrayures', 'Rayures verticales'], ['hrayures', 'Rayures horizontales'], ['quadrillage', 'Quadrillage'], ['damier', 'Damier'],
-                              ['diagonales', '2 bandes diagonales'], ['echarpe', 'Écharpe'], ['moitie', 'Moitié-moitié'], ['chevrons', 'Chevrons'], ['pois', 'Pois']];
+            const PATTERNS = [['degrade', 'Dégradé'], ['degrade_lisere', 'Dégradé + liseré'], ['halo', 'Halo'], ['lisere', 'Liseré bas'], ['biais', 'Biais'],
+                              ['moitie', 'Moitié-moitié'], ['echarpe', 'Écharpe'], ['diagonales', '2 bandes diagonales'], ['bande_v', 'Bande verticale'], ['ceinture', 'Ceinture'],
+                              ['croix', 'Croix'], ['coins', 'Coins'], ['chevron_v', 'Chevron'], ['vrayures', 'Rayures verticales'], ['hrayures', 'Rayures horizontales'],
+                              ['tennis', 'Fines rayures'], ['rayures_ombre', 'Rayures ombrées'], ['eventail', 'Éventail'], ['hexagones', 'Hexagones'], ['mosaique', 'Mosaïque']];
+            const SOFT_PATTERNS = ['degrade', 'degrade_lisere', 'halo'];   // fonds doux : pas de voile sous les écritures
             function patternBg(p, a, b, s = 1) {      // s : échelle (aperçus réduits)
                 const u = n => Math.max(1, Math.round(n * s)) + 'px', sz = n => `0 0/${u(n)} ${u(n)}`;
+                const mx = (x, y, t) => '#' + [1, 3, 5].map(i => { const v = parseInt(x.slice(i, i + 2), 16), w = parseInt(y.slice(i, i + 2), 16); return Math.round(v + (w - v) * t).toString(16).padStart(2, '0'); }).join('');
                 switch (p) {
+                    case 'degrade_lisere': return `linear-gradient(180deg,transparent calc(100% - ${u(6)}),${b} calc(100% - ${u(6)})),linear-gradient(120deg,${a},${mx(a, '#000000', .45)})`;
+                    case 'halo':        return `radial-gradient(ellipse 60% 140% at 85% 50%,${b},transparent 70%),${a}`;
+                    case 'lisere':      return `linear-gradient(180deg,${a} 0 calc(100% - ${u(10)}),${b} calc(100% - ${u(10)}))`;
+                    case 'biais':       return `linear-gradient(105deg,${a} 0 55%,${b} 55%)`;
+                    case 'moitie':      return `linear-gradient(90deg,${a} 50%,${b} 50%)`;
+                    case 'echarpe':     return `linear-gradient(115deg,${a} 0 40%,${b} 40% 60%,${a} 60%)`;
+                    case 'diagonales':  return `linear-gradient(115deg,${a} 0 28%,${b} 28% 40%,${a} 40% 60%,${b} 60% 72%,${a} 72%)`;
+                    case 'bande_v':     return `linear-gradient(90deg,${a} 0 40%,${b} 40% 60%,${a} 60%)`;
+                    case 'ceinture':    return `linear-gradient(180deg,${a} 0 38%,${b} 38% 62%,${a} 62%)`;
+                    case 'croix':       return `linear-gradient(90deg,transparent 0 44%,${b} 44% 52%,transparent 52%),linear-gradient(180deg,transparent 0 40%,${b} 40% 60%,transparent 60%),${a}`;
+                    case 'coins':       return `linear-gradient(135deg,${b} 0 18%,transparent 18%),linear-gradient(315deg,${b} 0 18%,transparent 18%),${a}`;
+                    case 'chevron_v':   return `linear-gradient(200deg,transparent 0 42%,${b} 42% 56%,transparent 56%) left/50% 100% no-repeat,linear-gradient(160deg,transparent 0 42%,${b} 42% 56%,transparent 56%) right/50% 100% no-repeat,${a}`;
                     case 'vrayures':    return `repeating-linear-gradient(90deg,${a} 0 ${u(26)},${b} ${u(26)} ${u(52)})`;
                     case 'hrayures':    return `repeating-linear-gradient(180deg,${a} 0 ${u(14)},${b} ${u(14)} ${u(28)})`;
-                    case 'quadrillage': return `linear-gradient(90deg,${b} ${u(3)},transparent ${u(3)}) ${sz(26)},linear-gradient(180deg,${b} ${u(3)},transparent ${u(3)}) ${sz(26)},${a}`;
-                    case 'damier':      return `conic-gradient(${a} 25%,${b} 0 50%,${a} 0 75%,${b} 0) ${sz(40)}`;
-                    case 'diagonales':  return `linear-gradient(115deg,${a} 0 28%,${b} 28% 40%,${a} 40% 60%,${b} 60% 72%,${a} 72%)`;
-                    case 'echarpe':     return `linear-gradient(115deg,${a} 0 40%,${b} 40% 60%,${a} 60%)`;
-                    case 'moitie':      return `linear-gradient(90deg,${a} 50%,${b} 50%)`;
-                    case 'chevrons':    return [135, 225, 315, 45].map((d, i) => `linear-gradient(${d}deg,${b} 25%,transparent 25%) ${i < 2 ? '-' + u(18) : '0'} 0/${u(36)} ${u(36)}`).join(',') + `,${a}`;
-                    case 'pois':        return `radial-gradient(circle,${b} 30%,transparent 33%) ${sz(22)},${a}`;
+                    case 'tennis':      return `repeating-linear-gradient(90deg,${a} 0 ${u(22)},${b} ${u(22)} ${u(25)})`;
+                    case 'rayures_ombre': return `linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.28)),repeating-linear-gradient(90deg,${a} 0 ${u(30)},${b} ${u(30)} ${u(60)})`;
+                    case 'eventail':    return `repeating-conic-gradient(from 0deg at 50% 130%,${a} 0 6deg,${b} 6deg 12deg)`;
+                    case 'hexagones': {
+                        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="97" viewBox="0 0 56 97"><path d="M28 0l28 16v32L28 64 0 48V16z M28 64v33 M0 48l-28 16 M56 48l28 16" fill="none" stroke="${b}" stroke-opacity=".6" stroke-width="2.5"/></svg>`;
+                        return `url('data:image/svg+xml,${encodeURIComponent(svg)}') 0 0/${u(40)} ${u(69)},${a}`;
+                    }
+                    case 'mosaique': { const m = mx(a, b, .18); return `conic-gradient(from 45deg,${a} 25%,${m} 0 50%,${a} 0 75%,${m} 0) ${sz(30)}`; }
                     default:            return `linear-gradient(120deg,${a},${b})`;
                 }
             }
@@ -429,7 +446,7 @@
             const VEIL_DARK = .35, VEIL_LIGHT = .5;
             const PAGE_VEIL = .92;     // fond de page : motif du club presque effacé (8 %)
             const seen = (pat, txt, c1, c2) => {          // couleurs réellement vues sous les écritures
-                if (pat === 'degrade' || !pat) return [c1, c2, mix(c1, c2, .5)];
+                if (!pat || SOFT_PATTERNS.includes(pat)) return [c1, c2, mix(c1, c2, .5)];
                 return lum(txt) > 0.4 ? [mix(c1, '#000000', VEIL_DARK), mix(c2, '#000000', VEIL_DARK)] : [mix(c1, '#ffffff', VEIL_LIGHT), mix(c2, '#ffffff', VEIL_LIGHT)];
             };
             const readability = (pat, txt, c1, c2) => Math.min(...seen(pat, txt, c1, c2).map(c => contrast(txt, c)));
@@ -448,10 +465,10 @@
                     const light = lum(ct) > 0.4;                                   // écriture claire → voiles sombres, et inversement
                     const ov = light ? 'rgba(0,0,0,.22)' : 'rgba(255,255,255,.38)', ov2 = light ? 'rgba(0,0,0,.14)' : 'rgba(255,255,255,.28)';
                     const onCt = contrast(c1, ct) >= contrast(c2, ct) ? c1 : c2;   // texte de l'onglet actif (fond = couleur d'écriture)
-                    const pat = pat0, veil = pat === 'degrade' ? '' : light ? `rgba(0,0,0,${VEIL_DARK})` : `rgba(255,255,255,${VEIL_LIGHT})`;
+                    const pat = pat0, veil = SOFT_PATTERNS.includes(pat) ? '' : light ? `rgba(0,0,0,${VEIL_DARK})` : `rgba(255,255,255,${VEIL_LIGHT})`;
                     const BG = (veil ? `linear-gradient(${veil},${veil}),` : '') + patternBg(pat, c1, c2);
                     // Motif contrasté : léger ombrage des écritures pour qu'elles restent lisibles sur les 2 couleurs
-                    const sh = pat === 'degrade' ? 'none' : light ? '0 1px 2px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)' : '0 1px 2px rgba(255,255,255,.7),0 0 6px rgba(255,255,255,.5)';
+                    const sh = SOFT_PATTERNS.includes(pat) ? 'none' : light ? '0 1px 2px rgba(0,0,0,.55),0 0 6px rgba(0,0,0,.35)' : '0 1px 2px rgba(255,255,255,.7),0 0 6px rgba(255,255,255,.5)';
                     css.textContent = `
                         body.club-theme #app-header{background:${BG}!important;color:${ct}!important}
                         body.club-theme #app-header h1,body.club-theme #app-header p,body.club-theme #home-hero h2,body.club-theme #home-hero p,body.club-theme .hp-head h2{text-shadow:${sh}}
@@ -678,6 +695,7 @@
                 }
                 theme = t;
                 try { localStorage.setItem(THEME_KEY, JSON.stringify(t)); } catch (e) {}
+                if (preview) return;            // aperçu d'un autre club en cours : ses couleurs restent affichées
                 ClubTheme.apply(t);
             }
 
@@ -829,6 +847,7 @@
                     await push();
                     await pull();
                     checkTheme().catch(() => {});
+                    if (preview) previewRefresh().catch(() => {});   // aperçu : suit les changements faits dans l'outil d'administration
                     lastSync = new Date(); lastError = '';
                     setStatus(pendingCount() ? 'pending' : 'ok');
                 } catch (e) {
@@ -933,6 +952,12 @@
                     .cl-card{background:#fff;border-radius:1.25rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);width:100%;max-width:24rem;padding:1.75rem}
                     .cl-logo{width:3.5rem;height:3.5rem;border-radius:9999px;background:#ecfdf5;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto .75rem}
                     .cl-logo img{width:4.5rem;height:4.5rem;object-fit:contain}
+                    #cl-preview{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+                        max-width:calc(100vw - 20px);background:#312e81;color:#fff;border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 10px 30px rgba(15,23,42,.35);font-size:13px}
+                    #cl-preview button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:9px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:12px}
+                    #cl-preview button:last-child{background:#fff;color:#312e81}
+                    #cl-preview .pv-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+                    @media (max-width:560px){#cl-preview{flex-wrap:nowrap;bottom:8px;padding:6px 6px 6px 10px;gap:5px;font-size:12px}#cl-preview .pv-l{display:none}#cl-preview button{padding:6px 9px;font-size:14px}}
                     .cl-logo:has(img){width:auto;height:auto;background:none}
                     .cl-title{font-family:Fredoka,ui-sans-serif,system-ui,sans-serif;font-size:1.6rem;font-weight:700;color:#1e293b;text-align:center;line-height:1.2}
                     .cl-sub{font-size:.85rem;color:#64748b;text-align:center;margin:.25rem 0 1.25rem}
@@ -1061,6 +1086,7 @@
 
             function showLogin(message = '', isError = false) {
                 injectUI();
+                if (preview) { preview = null; previewBanner(); ClubTheme.apply(theme); }
                 const ov = document.getElementById('cl-login');
                 const last = (st.user && st.user.login) || '';
                 ov.innerHTML = `
@@ -1170,7 +1196,86 @@
                         <button onclick="Cloud.syncNow()" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">🔄 Synchroniser maintenant</button>
                         <button onclick="Cloud.confirmLogout()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200">🚪 Se déconnecter</button>
                     </div>
+                    ${isAdmin() ? `<button onclick="Cloud.previewPicker()" class="w-full mt-2 px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold border border-indigo-200">🎨 Aperçu des couleurs d'un club <span class="font-normal text-xs">(Admin)</span></button>` : ''}
                     <button onclick="closePModal()" class="w-full mt-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Fermer</button>`);
+            }
+
+            // ---------- Aperçu des couleurs d'un autre club (compte Admin) ----------
+            // Applique temporairement, sur CET appareil seulement, les couleurs / motif / écusson d'un club choisi,
+            // pour juger du rendu réel sans changer de club. Rien n'est enregistré ; « Revenir » remet ses couleurs.
+            let preview = null;
+            async function previewPicker() {
+                if (!isAdmin()) return;
+                openPModal(`<h3 class="text-xl font-bold font-fun text-slate-800 mb-2">🎨 Aperçu des couleurs d'un club</h3><p class="text-sm text-slate-500">Chargement…</p>`);
+                let r;
+                try { r = await api('GET', '/api/club?list=1'); } catch (e) { closePModal(); toast('⚠️ ' + e.message); return; }
+                openPModal(`
+                    <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">🎨 Aperçu des couleurs d'un club</h3>
+                    <p class="text-sm text-slate-600 mb-3">L'appli prend les couleurs, le motif et l'écusson du club choisi, <b>sur cet appareil seulement</b> : parcourez les pages pour juger du rendu. Vos données et votre club ne changent pas.</p>
+                    <div class="space-y-2 max-h-[55vh] overflow-y-auto">
+                        ${(r.clubs || []).map(k => `<button onclick="Cloud.previewClub(${k.id})" class="w-full text-left px-4 py-3 rounded-xl border ${preview && preview.id === k.id ? 'border-indigo-400 bg-indigo-50' : 'border-slate-200 bg-white hover:bg-slate-50'} font-semibold text-slate-800 flex items-center gap-2">
+                            <span class="flex-none w-10 h-6 rounded-md border border-slate-300" style="background:${k.colored ? ClubTheme.patternBg(k.pattern, k.color1 || k.color2, k.color2 || k.color1, .35) : '#047857'}"></span>
+                        <span class="flex-1">${esc(k.name)}</span>
+                            <span class="text-xs font-normal text-slate-500">${k.colored ? '🎨 couleurs' : 'vert d\'origine'}${k.crest ? ' · 🛡️ écusson' : ''}</span></button>`).join('') || '<p class="text-sm text-slate-500">Aucun club.</p>'}
+                    </div>
+                    ${preview ? `<button onclick="Cloud.previewEnd()" class="w-full mt-3 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">↩ Revenir à mes couleurs</button>` : ''}
+                    <button onclick="closePModal()" class="w-full mt-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Fermer</button>`);
+            }
+            async function previewClub(id) {
+                let r;
+                try { r = await api('GET', '/api/club?id=' + encodeURIComponent(id)); } catch (e) { toast('⚠️ ' + e.message); return; }
+                if (!r.club) return;
+                preview = { id: r.club.id, name: r.club.name, theme: { color1: r.club.color1, color2: r.club.color2, textColor: r.club.textColor, pattern: r.club.pattern, crest: r.club.crest } };
+                ClubTheme.apply(preview.theme);
+                try { updateTeamHeader(); if (typeof currentView !== 'undefined' && currentView === 'home') renderHome(); } catch (e) {}
+                closePModal(); previewBanner();
+                toast(`👁️ Aperçu : couleurs de ${r.club.name}`);
+            }
+            async function previewRefresh() {
+                const id = preview && preview.id;
+                const r = await api('GET', '/api/club?id=' + encodeURIComponent(id));
+                if (!preview || preview.id !== id || !r.club) return;
+                const t = { color1: r.club.color1, color2: r.club.color2, textColor: r.club.textColor, pattern: r.club.pattern, crest: r.club.crest };
+                if (JSON.stringify(t) === JSON.stringify(preview.theme) && r.club.name === preview.name) return;
+                preview = { id, name: r.club.name, theme: t };
+                ClubTheme.apply(t); previewBanner();
+                try { updateTeamHeader(); if (typeof currentView !== 'undefined' && currentView === 'home') renderHome(); } catch (e) {}
+                toast(`🎨 Aperçu mis à jour : ${r.club.name}`);
+            }
+            function previewEnd() {
+                preview = null; ClubTheme.apply(theme); previewBanner(); closePModal(); previewLoginClose();
+                try { updateTeamHeader(); if (typeof currentView !== 'undefined' && currentView === 'home') renderHome(); } catch (e) {}
+                toast('↩ Couleurs de votre club remises');
+            }
+            function previewBanner() {
+                let b = document.getElementById('cl-preview');
+                if (!preview) { if (b) b.remove(); return; }
+                if (!b) { b = document.createElement('div'); b.id = 'cl-preview'; b.className = 'no-print'; document.body.appendChild(b); }
+                b.innerHTML = `<span class="pv-t">👁️ <span class="pv-l">Aperçu : </span><b>${esc(preview.name)}</b></span>
+                    <button type="button" onclick="Cloud.previewLogin()" title="Écran de connexion">🔑<span class="pv-l"> Écran de connexion</span></button><button type="button" onclick="Cloud.previewPicker()" title="Autre club">🎨<span class="pv-l"> Autre club</span></button><button type="button" onclick="Cloud.previewEnd()" title="Revenir à mes couleurs">↩<span class="pv-l"> Mes couleurs</span></button>`;
+            }
+            // Écran de connexion tel que le verront les coachs du club (vous restez connecté)
+            function previewLogin() {
+                if (!preview) return;
+                const t = preview.theme || {};
+                const ov = document.getElementById('cl-login'); if (!ov) return;
+                ov.innerHTML = `
+                    <div class="cl-card" style="position:relative">
+                        <button type="button" onclick="Cloud.previewLoginClose()" title="Fermer l'aperçu" style="position:absolute;top:10px;right:10px;border:0;background:#f1f5f9;border-radius:9999px;width:34px;height:34px;font-size:16px;cursor:pointer">✕</button>
+                        <div class="cl-logo">${t.crest ? `<img src="${esc(t.crest)}" alt="Écusson du club">` : '⚽'}</div>
+                        <div class="cl-title">CoachDeFoot</div>
+                        <div class="cl-sub">Connectez-vous pour accéder aux données de votre catégorie</div>
+                        <label class="cl-lbl">Identifiant</label><input class="cl-in" disabled placeholder="identifiant">
+                        <label class="cl-lbl">Mot de passe</label><input class="cl-in" disabled type="password" value="motdepasse">
+                        <button type="button" class="cl-btn" onclick="Cloud.previewLoginClose()">Se connecter</button>
+                        <div class="cl-msg info">👁️ Aperçu de l'écran de connexion des coachs de <b>${esc(preview.name)}</b> (sur leurs appareils, après une première connexion). Vous restez connecté.</div>
+                        <div class="cl-ver">CoachDeFoot ${esc((document.getElementById('app-ver') || {}).textContent || '')}</div>
+                    </div>`;
+                ov.classList.remove('cl-hidden'); ov.dataset.preview = '1';
+            }
+            function previewLoginClose() {
+                const ov = document.getElementById('cl-login');
+                if (ov && ov.dataset.preview) { delete ov.dataset.preview; ov.classList.add('cl-hidden'); ov.innerHTML = ''; }
             }
 
             async function syncNow() {
@@ -1267,7 +1372,7 @@
                 try { updateTeamHeader(); setStatus(status); } catch (e) {}
             }
             // Club : fixé par l'administrateur sur le serveur, non modifiable dans l'appli
-            const clubName = () => (loggedIn() && st.user && st.user.club ? st.user.club.name : '');
+            const clubName = () => preview ? preview.name : (loggedIn() && st.user && st.user.club ? st.user.club.name : '');   // aperçu : nom du club regardé
             function identityChanged() {
                 try { updateTeamHeader(); } catch (e) {}
                 try { renderAllData(); } catch (e) {}
@@ -1278,7 +1383,7 @@
             return {
                 active, loggedIn, isAdmin, categoryName, clubName, isVisitor, isClubWide, viewCats, switchCategory, loadCategories,
                 trainingAuthor, canEditTraining, sync, can, role, roleLabel, blockWrite, denied, start, changed, logout, confirmLogout, syncNow,
-                _submit: submit, _choose: c => afterLogin(c), idleMin,
+                _submit: submit, _choose: c => afterLogin(c), idleMin, previewPicker, previewClub, previewEnd, previewLogin, previewLoginClose,
                 _debug: () => ({ st, shadow, pendingRemote, status }),
             };
         })();
@@ -1289,7 +1394,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.5.2';
+        const APP_VERSION = 'V1.5.4';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1413,7 +1518,8 @@
                         ${tip('Cela protège les données des enfants si un téléphone ou un ordinateur reste ouvert sans surveillance, et permet à l\'administrateur de savoir qui utilise réellement l\'application.')}` },
                     { id: 'club', t: 'Couleurs et écusson du club', h: `
                         <p>Les <b>couleurs</b> et le <b>motif</b> des en-têtes (barre du haut, encadré « Bienvenue coach » de l'accueil, en-tête de l'aide, et en très léger sur le fond des pages) et l'<b>écusson</b> affiché à la place du ballon ⚽ sont ceux de <b>votre club</b>. Ils sont choisis par l'administrateur et apparaissent automatiquement sur tous les appareils du club (et sur l'écran de connexion de cet appareil).</p>
-                        ${tip('Pour changer les couleurs ou l\'écusson, adressez-vous à l\'administrateur (rubrique ✉️ Contact).')}` },
+                        ${tip('Pour changer les couleurs ou l\'écusson, adressez-vous à l\'administrateur (rubrique ✉️ Contact).')}
+                        <p class="mt-2"><b>Compte Admin :</b> touchez votre nom (bloc compte) ➔ <b>🎨 Aperçu des couleurs d'un club</b> pour voir l'appli exactement comme les coachs d'un autre club, écran de connexion compris, sans changer de club. Le bandeau du bas permet de passer à un autre club ou de revenir à vos couleurs.</p>` },
                     { id: 'deco', t: 'Se déconnecter', h: `
                         ${steps([
                             `En haut à droite, touchez <span class="hp-navb on" style="color:#9f1239"><span><i class="fas fa-right-from-bracket"></i></span><b>Déconnexion</b></span>.`,
@@ -5989,7 +6095,7 @@
         }
 
 
-        const FILE_VERSION = 'V1_5_2';   // version écrite dans les noms de fichiers
+        const FILE_VERSION = 'V1_5_4';   // version écrite dans les noms de fichiers
         const COPYRIGHT = '© 2026 FERRONI R. – CoachDeFoot. Tous droits réservés. Reproduction et diffusion interdites sans autorisation de l\'auteur.';
         // =====================================================================
         //   ÉQUIPES DU WEEK-END : composer son équipe à l'avance
