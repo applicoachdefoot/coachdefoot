@@ -181,7 +181,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.1</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.2</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -427,6 +427,7 @@
             }
             // Motif (autre que le dégradé) : un voile adoucit le motif sous les écritures (sombre sous une écriture claire, et inversement)
             const VEIL_DARK = .35, VEIL_LIGHT = .5;
+            const PAGE_VEIL = .92;     // fond de page : motif du club presque effacé (8 %)
             const seen = (pat, txt, c1, c2) => {          // couleurs réellement vues sous les écritures
                 if (pat === 'degrade' || !pat) return [c1, c2, mix(c1, c2, .5)];
                 return lum(txt) > 0.4 ? [mix(c1, '#000000', VEIL_DARK), mix(c2, '#000000', VEIL_DARK)] : [mix(c1, '#ffffff', VEIL_LIGHT), mix(c2, '#ffffff', VEIL_LIGHT)];
@@ -473,7 +474,9 @@
                         body.club-theme #cl-bar .cl-st,body.club-theme #cl-bar .cl-tl{color:${ct}!important;text-shadow:${sh}}
                         body.club-theme .cl-ava{color:${onCt}!important;background:${ct}!important}
                         body.club-theme .cl-ava i{border-color:${c1}!important}
-                        #cl-login{background:${patternBg(pat, c1, c2)}!important}`;
+                        #cl-login{background:${patternBg(pat, c1, c2)}!important}
+                        body.club-theme::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(248,250,252,${PAGE_VEIL}),rgba(248,250,252,${PAGE_VEIL})),${patternBg(pat, c1, c2)}}
+                        @media print{body.club-theme::before{display:none}}`;
                 }
                 let meta = document.querySelector('meta[name=theme-color]');
                 if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
@@ -1286,7 +1289,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.5.1';
+        const APP_VERSION = 'V1.5.2';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1409,7 +1412,7 @@
                         ])}
                         ${tip('Cela protège les données des enfants si un téléphone ou un ordinateur reste ouvert sans surveillance, et permet à l\'administrateur de savoir qui utilise réellement l\'application.')}` },
                     { id: 'club', t: 'Couleurs et écusson du club', h: `
-                        <p>Les <b>couleurs</b> et le <b>motif</b> des en-têtes (barre du haut, encadré « Bienvenue coach » de l'accueil, en-tête de l'aide) et l'<b>écusson</b> affiché à la place du ballon ⚽ sont ceux de <b>votre club</b>. Ils sont choisis par l'administrateur et apparaissent automatiquement sur tous les appareils du club (et sur l'écran de connexion de cet appareil).</p>
+                        <p>Les <b>couleurs</b> et le <b>motif</b> des en-têtes (barre du haut, encadré « Bienvenue coach » de l'accueil, en-tête de l'aide, et en très léger sur le fond des pages) et l'<b>écusson</b> affiché à la place du ballon ⚽ sont ceux de <b>votre club</b>. Ils sont choisis par l'administrateur et apparaissent automatiquement sur tous les appareils du club (et sur l'écran de connexion de cet appareil).</p>
                         ${tip('Pour changer les couleurs ou l\'écusson, adressez-vous à l\'administrateur (rubrique ✉️ Contact).')}` },
                     { id: 'deco', t: 'Se déconnecter', h: `
                         ${steps([
@@ -5986,7 +5989,7 @@
         }
 
 
-        const FILE_VERSION = 'V1_5_1';   // version écrite dans les noms de fichiers
+        const FILE_VERSION = 'V1_5_2';   // version écrite dans les noms de fichiers
         const COPYRIGHT = '© 2026 FERRONI R. – CoachDeFoot. Tous droits réservés. Reproduction et diffusion interdites sans autorisation de l\'auteur.';
         // =====================================================================
         //   ÉQUIPES DU WEEK-END : composer son équipe à l'avance
