@@ -21,7 +21,7 @@
         /* Fenêtres : centrées si elles tiennent à l'écran, sinon défilables depuis le haut (jamais coupées) */
         #pmodal{align-items:flex-start!important}
         #pmodal > div{margin-top:auto;margin-bottom:auto}
-        /* ===== Évaluations : grilles et sous-critères (V1.5.5) ===== */
+        /* ===== Compétences : grilles et sous-critères (V1.5.5) ===== */
         .evp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:7px 10px;margin-bottom:8px}
         .evp-bar b{color:#1e293b}.evp-auto{color:#94a3b8}
         .evp-bar button{margin-left:auto;background:#ecfdf5;color:#047857;font-weight:700;border:1px solid #a7f3d0;border-radius:9px;padding:3px 10px}
@@ -42,6 +42,45 @@
         .evf-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #f1f5f9}
         .evf-quick{border-top:0;background:#f8fafc;border-radius:8px;padding:3px 4px}
         .evf-lbl{flex:1;min-width:0;font-size:12.5px;color:#334155;line-height:1.25}
+        /* ===== Fiches d'évaluation (V1.6.0) ===== */
+        .shb{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#f1f5f9;color:#475569;vertical-align:1px}
+        .shb-club{background:#ede9fe;color:#5b21b6}.shb-cat{background:#e0f2fe;color:#075985}
+        .shp{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+        .shp-big{font-size:18px;padding:3px 12px}
+        .shp-ok{background:#d1fae5;color:#065f46}.shp-mid{background:#fef3c7;color:#92400e}.shp-ko{background:#ffe4e6;color:#9f1239}.shp-none{background:#f1f5f9;color:#64748b}
+        .sh-bar{height:9px;border-radius:5px;background:#f1f5f9;overflow:hidden;margin:10px 0 6px}.sh-bar>div{height:100%;border-radius:5px;transition:width .2s}
+        .sh-bar .shp-ok{background:#10b981}.sh-bar .shp-mid{background:#f59e0b}.sh-bar .shp-ko{background:#f43f5e}.sh-bar .shp-none{background:#cbd5e1}
+        .sh-group>summary{list-style:none}.sh-group>summary::-webkit-details-marker{display:none}
+        .sh-chev{color:#64748b;transition:transform .15s;display:inline-block}.sh-group[open] .sh-chev{transform:rotate(90deg)}
+        .sh-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+        .sh-grid{border-collapse:collapse;font-size:12px;min-width:100%}
+        .sh-grid th,.sh-grid td{border-top:1px solid #e2e8f0;padding:5px 6px;text-align:center;vertical-align:middle}
+        .sh-grid th{font-weight:600;color:#475569;white-space:nowrap}.sh-grid .sh-exh{text-align:left}
+        .sh-grid .sh-d{font-size:11.5px}.sh-grid .sh-l{font-size:10px;font-weight:400;color:#64748b}
+        .sh-acts{display:flex;gap:2px;justify-content:center;margin-top:2px}.sh-acts button{font-size:11px;padding:1px 4px;border-radius:6px;background:#f1f5f9}.sh-acts button:hover{background:#e2e8f0}
+        .sh-sec td{text-align:left;font-weight:700;color:#047857;background:#f8fafc;font-size:11.5px}
+        .sh-ex{text-align:left!important;min-width:150px}.sh-ex b{display:block;font-weight:600;color:#1e293b}.sh-ex span{display:block;font-size:10.5px;color:#64748b}
+        .sh-off,.sh-off b{text-decoration:line-through;color:#94a3b8!important}
+        .sh-tot td{font-weight:700;border-top:2px solid #cbd5e1}.sh-tot td:first-child{text-align:left}
+        .shc{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-weight:800;font-size:13px}
+        .shc.shs-ok{background:#d1fae5;color:#047857}.shc.shs-ko{background:#ffe4e6;color:#be123c}.shc.shs-na{background:#f1f5f9;color:#64748b}.shc.shs-none{color:#cbd5e1}
+        .sh-chart{width:100%;max-width:460px;height:auto;display:block}
+        .sh-btn{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155}.sh-btn:hover{background:#f8fafc}
+        .sh-btn-main{background:#059669;border-color:#059669;color:#fff}.sh-btn-main:hover{background:#047857}
+        .sh-btn-print{background:#fbbf24;border-color:#fbbf24;color:#0f172a}.sh-btn-print:hover{background:#f59e0b}
+        .sh-btn-del{background:#fff1f2;border-color:#fecdd3;color:#be123c}
+        .sh-fsec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px;font-weight:800;color:#047857;font-size:13px;border-bottom:1px solid #d1fae5;padding-bottom:3px}
+        .sh-all{font-size:11px;font-weight:700;color:#047857;background:#ecfdf5;border-radius:8px;padding:2px 8px}
+        .sh-frow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9}
+        .sh-tri{display:flex;gap:3px;flex-shrink:0}
+        .sh-tri button{min-width:38px;height:34px;border-radius:9px;border:1.5px solid #e2e8f0;background:#fff;color:#94a3b8;font-weight:800;font-size:15px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4px}
+        .sh-tri button span{font-size:8.5px;font-weight:700;margin-top:1px}
+        .sh-tri button.shs-ok.on{background:#10b981;border-color:#10b981;color:#fff}.sh-tri button.shs-ko.on{background:#f43f5e;border-color:#f43f5e;color:#fff}.sh-tri button.shs-na.on{background:#64748b;border-color:#64748b;color:#fff}
+        .sh-live{position:sticky;bottom:-1px;background:#fff;border-top:1px solid #e2e8f0;padding:4px 0 6px;margin-top:8px}
+        .sh-in{border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;font-size:13px;background:#fff;color:#1e293b;min-width:0}
+        .sh-erow{display:flex;align-items:flex-start;gap:6px}
+        .sh-ib{width:28px;height:30px;border-radius:7px;border:1px solid #e2e8f0;background:#fff;color:#475569;font-weight:700}.sh-ib:disabled{opacity:.35}.sh-ib-del{color:#be123c}
+        @media (max-width:420px){.sh-tri button{min-width:34px}.sh-tri button span{display:none}}
         .evf-quick .evf-lbl{font-weight:700;color:#0f766e;font-size:12px}
         .evf-btns{display:flex;gap:3px;flex:none}
         .evf-b{width:30px;height:30px;border-radius:8px;border:2px solid #e2e8f0;background:#fff;font-weight:800;font-size:13px;color:#64748b;padding:0}
@@ -213,6 +252,8 @@
         .rpt-mat { columns: 2; column-gap: 16px; font-size: 11px; }
         .rpt-mat div { break-inside: avoid; padding: 1px 0; }
         @media print {
+            #print-area .rpt-sheet td, #print-area .rpt-sheet th { padding: 3px 6px; }
+            #print-area .rpt-box { text-align: center; font-size: 16px; }
             #print-area .rpt > :last-child { margin-bottom: 0 !important; }
             body.print-report > *:not(#print-area) { display: none !important; }
             body.print-report #print-area { display: block !important; }
@@ -231,7 +272,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.7</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.6.0</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -369,7 +410,7 @@
         Toute reproduction, copie, modification, diffusion ou revente, totale ou partielle, sans l'autorisation écrite de l'auteur est interdite.
     </footer>
 
-    <!-- Modale générique (joueur / évaluation / match / import) -->
+    <!-- Modale générique (joueur / fiche de compétences / match / import) -->
     <div id="pmodal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] hidden items-start sm:items-center justify-center p-3 overflow-y-auto no-print">
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 relative shadow-2xl my-4">
             <button onclick="closePModal()" class="absolute top-3 right-3 bg-slate-100 hover:bg-slate-200 text-slate-700 w-8 h-8 rounded-full flex items-center justify-center font-bold" aria-label="Fermer">✕</button>
@@ -603,6 +644,7 @@
                 compos:     [() => compos,      v => { compos = v; }],
                 formations: [() => formations,  v => { formations = v; }],
                 exercises:  [() => myExercises, v => { myExercises = v; }],
+                sheets:     [() => sheets,      v => { sheets = v; }],
             };
             const MAPS = {
                 selLog:     [() => selLog,      v => { selLog = v; }],
@@ -614,7 +656,7 @@
                 for (const [coll, [get]] of Object.entries(ARRAYS)) (get() || []).forEach(x => { if (x && x.id != null) out.set(coll + SEP + x.id, x); });
                 for (const [coll, [get]] of Object.entries(MAPS)) Object.entries(get() || {}).forEach(([k, v]) => out.set(coll + SEP + k, v));
                 if (teamName) out.set('meta' + SEP + 'teamName', teamName);
-                if (GRID_IDS.includes(evalPalier)) out.set('meta' + SEP + 'evalPalier', evalPalier);   // grille d'évaluation de la catégorie
+                if (GRID_IDS.includes(evalPalier)) out.set('meta' + SEP + 'evalPalier', evalPalier);   // grille de compétences de la catégorie
                 return out;
             }
             const localCount = () => players.length + matches.length + trainings.length + compos.length + formations.length + myExercises.length;
@@ -710,7 +752,7 @@
                 });
                 let data = {};
                 try { data = await res.json(); } catch (e) {}
-                if (!res.ok) { const err = new Error(data.message || ('Erreur ' + res.status)); err.status = res.status; err.code = data.error; throw err; }
+                if (!res.ok) { const err = new Error(data.message || ('Erreur ' + res.status)); err.status = res.status; err.code = data.error; err.data = data; throw err; }
                 return data;
             }
 
@@ -752,7 +794,7 @@
                 ClubTheme.apply(t);
             }
 
-            // ---------- Grilles d'évaluation du club (V1.5.6) ----------
+            // ---------- Grilles de compétences du club (V1.5.6) ----------
             async function checkGrids() {
                 const k = st.user && st.user.club;
                 if (!k) return;
@@ -763,6 +805,26 @@
                 clubGrids = { clubId: k.id, v, def };
                 try { localStorage.setItem(CLUB_GRIDS_KEY, JSON.stringify(clubGrids)); } catch (e) {}
                 try { if (currentView === 'players') renderPlayers(); } catch (e) {}
+            }
+
+            // ---------- Fiches d'évaluation partagées par le club (V1.6.0) ----------
+            async function checkClubSheets(force) {
+                const k = st.user && st.user.club;
+                if (!k || isVisitor()) return;
+                const v = k.sheetsV || 0;
+                if (!force && clubSheets.clubId === k.id && clubSheets.v === v) return;
+                let list = [];
+                if (v) { const r = await api('GET', '/api/club?sheets=1'); list = (r.sheets || []).map(clubSheetFromServer); }
+                clubSheets = { clubId: k.id, v, list };
+                saveClubSheetsCache();
+                try { if (currentView === 'players') renderPlayers(); } catch (e) {}
+            }
+            async function saveClubSheet(id, data, baseVersion) {
+                if (!loggedIn()) throw new Error('Connexion au serveur nécessaire.');
+                if (!navigator.onLine) throw new Error('Pas de connexion internet : les fiches du club ne peuvent être modifiées qu\'en ligne.');
+                const r = await api('POST', '/api/club/sheets', { id, data, baseVersion });
+                if (st.user && st.user.club) { st.user.club.sheetsV = (st.user.club.sheetsV || 0) + 1; clubSheets.v = st.user.club.sheetsV; saveSt(); }
+                return r;
             }
 
             function handleAuthError(e) {
@@ -914,6 +976,7 @@
                     await pull();
                     checkTheme().catch(() => {});
                     checkGrids().catch(() => {});
+                    checkClubSheets().catch(() => {});
                     if (preview) previewRefresh().catch(() => {});   // aperçu : suit les changements faits dans l'outil d'administration
                     lastSync = new Date(); lastError = '';
                     setStatus(pendingCount() ? 'pending' : 'ok');
@@ -1418,7 +1481,7 @@
                 if (isClubWide()) { const c = viewCats().find(x => x.id === st.viewCat); return c ? c.name : ''; }
                 return st.user && st.user.category ? st.user.category.name : '';
             };
-            // Grille d'évaluation imposée à la catégorie dans l'outil d'administration (V1.5.7) ; null = automatique / choix dans l'appli
+            // Grille de compétences imposée à la catégorie dans l'outil d'administration (V1.5.7) ; null = automatique / choix dans l'appli
             const categoryPalier = () => {
                 if (isClubWide()) { const c = viewCats().find(x => x.id === st.viewCat); return (c && c.palier) || null; }
                 return (st.user && st.user.category && st.user.category.palier) || null;
@@ -1456,6 +1519,8 @@
                 active, loggedIn, isAdmin, categoryName, categoryPalier, clubName, isVisitor, isClubWide, viewCats, switchCategory, loadCategories,
                 trainingAuthor, canEditTraining, sync, can, role, roleLabel, blockWrite, denied, start, changed, logout, confirmLogout, syncNow,
                 _submit: submit, _choose: c => afterLogin(c), idleMin, previewPicker, previewClub, previewEnd, previewLogin, previewLoginClose,
+                userId: () => st.user && st.user.id, userName: () => (st.user && (st.user.displayName || st.user.login)) || '',
+                clubId: () => (st.user && st.user.club && st.user.club.id) || null, saveClubSheet, refreshClubSheets: () => checkClubSheets(true),
                 _debug: () => ({ st, shadow, pendingRemote, status }),
             };
         })();
@@ -1466,7 +1531,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.5.7';
+        const APP_VERSION = 'V1.6.0';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1620,8 +1685,8 @@
                             <tr><td>Visiteur</td><td>🔒</td><td>🔒</td><td>🔒</td></tr>
                         </table>
                         ${list([
-                            '<b>À l\'unité</b> : un joueur, une évaluation, un match, un entraînement, une équipe…',
-                            '<b>Suppressions groupées</b> : « Supprimer tous les matchs », « toutes les évaluations »…',
+                            '<b>À l\'unité</b> : un joueur, une fiche de compétences, un match, un entraînement, une équipe…',
+                            '<b>Suppressions groupées</b> : « Supprimer tous les matchs », « toutes les fiches de compétences »…',
                             '<b>Import</b> : charger un fichier de sauvegarde dans les données de la catégorie.',
                         ])}` },
                     { id: 'visiteur', t: 'Le compte visiteur', h: `
@@ -1630,7 +1695,7 @@
                             'il arrive directement sur l\'onglet <b>⚽ Matchs</b> : dernière journée, calendrier, recherche et statistiques des joueurs ;',
                             `il peut <b>imprimer ou faire un PDF</b> avec ${B.yellow('<i class="fas fa-print"></i> Imprimer / PDF')} : plus besoin que l'entraîneur envoie ses PDF au club ;`,
                             'un visiteur rattaché au <b>club entier</b> choisit la catégorie à consulter dans la liste <b>Catégorie</b> en haut de la page ;',
-                            'les autres onglets (joueurs, entraînements, exercices, équipes, données) ne sont pas accessibles, et les coordonnées des parents et les évaluations ne sont jamais envoyées sur son appareil.',
+                            'les autres onglets (joueurs, entraînements, exercices, équipes, données) ne sont pas accessibles, et les coordonnées des parents et les fiches de compétences ne sont jamais envoyées sur son appareil.',
                         ])}` },
                     { id: 'verrou', t: 'Un encart « 🔒 Réservé aux comptes… »', h: `
                         <p>Dans l'onglet 💾 Données, une fonction non autorisée est remplacée par un encart grisé qui indique les niveaux qui y ont accès et votre niveau actuel. Si vous en avez besoin, demandez à l'administrateur : un changement de niveau s'applique <b>dans la minute</b>, sans vous reconnecter.</p>` },
@@ -1638,8 +1703,8 @@
 
                 // =========================== LES ONGLETS ===========================
                 { id: 'players', view: 'players', group: 'Les onglets', icon: '👥', title: 'Joueurs',
-                  sum: `L'onglet <b>Joueurs</b> est le fichier de votre effectif : une fiche par enfant avec ses postes, son équipe, les coordonnées des parents, ses matchs et buts, et ses <b>évaluations</b> qui dessinent un radar de progression.`,
-                  can: [['➕', 'Ajouter un joueur', 'ajout'], ['🔍', 'Retrouver un joueur (recherche, équipes)', 'trouver'], ['🪪', 'Consulter la fiche d\'un joueur', 'fiche'], ['📞', 'Appeler un parent en un geste', 'appel'], ['📝', 'Évaluer un joueur', 'eval'], ['📋', 'Grilles d\'évaluation selon l\'âge', 'grilles'], ['📊', 'Suivre la progression (radar)', 'radar'], ['✏️', 'Modifier ou supprimer un joueur', 'modif'], ['🖨️', 'Imprimer la liste ou une fiche', 'impr']],
+                  sum: `L'onglet <b>Joueurs</b> est le fichier de votre effectif : une fiche par enfant avec ses postes, son équipe, les coordonnées des parents, ses matchs et buts, et ses <b>fiches de compétences</b> qui dessinent un radar de progression.`,
+                  can: [['➕', 'Ajouter un joueur', 'ajout'], ['🔍', 'Retrouver un joueur (recherche, équipes)', 'trouver'], ['🪪', 'Consulter la fiche d\'un joueur', 'fiche'], ['📞', 'Appeler un parent en un geste', 'appel'], ['📝', 'Évaluer un joueur', 'eval'], ['📋', 'Grilles de compétences selon l\'âge', 'grilles'], ['📊', 'Suivre la progression (radar)', 'radar'], ['✏️', 'Modifier ou supprimer un joueur', 'modif'], ['🖨️', 'Imprimer la liste ou une fiche', 'impr']],
                   tasks: [
                     { id: 'ajout', t: 'Ajouter un joueur', h: `
                         ${steps([
@@ -1664,15 +1729,15 @@
                             `<b>⚽ 1 match joué • 🥅 0 but • voir ➔</b> : touchez cette ligne pour voir la liste de ses matchs ;`,
                             `<b>les tuiles d'action</b> ${B.tiles([TILE.mod, TILE.prt, TILE.del])}`,
                             '<b>👪 Parents</b> : téléphones et notes ;',
-                            '<b>📊 Progression</b> : le radar et les évaluations (voir plus bas).',
+                            '<b>📊 Compétences</b> : le radar et les fiches de compétences (voir plus bas).',
                         ])}
                         <p>Pour revenir à la liste : <b>Retour à mes joueurs</b>, en haut de la fiche.</p>` },
                     { id: 'appel', t: 'Appeler un parent', h: `
                         <p>Les numéros s'affichent sous forme de boutons verts ${B.main('📞 06 12 34 56 78')} dans la liste et dans la fiche. <b>Sur téléphone, un appui lance directement l'appel.</b></p>` },
-                    { id: 'eval', t: 'Évaluer un joueur', h: `
+                    { id: 'eval', t: 'Évaluer les compétences d\'un joueur', h: `
                         ${steps([
-                            `Ouvrez la fiche du joueur, puis dans 📊 Progression touchez ${B.main('➕ Nouvelle évaluation')}.`,
-                            `Le <b>Nom</b> de l'évaluation est proposé automatiquement (ex. « Octobre 2026 ») ; vérifiez la <b>Date</b>. La <b>📋 Grille</b> est celle de la catégorie (voir « Grilles selon l'âge »).`,
+                            `Ouvrez la fiche du joueur, puis dans 📊 Compétences touchez ${B.main('➕ Nouvelle fiche de compétences')}.`,
+                            `Le <b>Nom</b> de la fiche de compétences est proposé automatiquement (ex. « Octobre 2026 ») ; vérifiez la <b>Date</b>. La <b>📋 Grille</b> est celle de la catégorie (voir « Grilles selon l'âge »).`,
                             `Chaque <b>axe</b> (Conduite, Passe, Frappe, Vision, Esprit d'équipe, Physique et, pour un gardien, Gardien) contient <b>3 ou 4 sous-critères</b>. Pour chacun, touchez le niveau observé de <b>1 à 5</b>, ou <b>–</b> s'il n'a pas été observé (il ne compte pas) :<br>${B.choice('🌱 1 · En apprentissage')} ${B.choice('📈 2 · En progrès')} ${B.choice('🔜 3 · Presque acquis', true)} ${B.choice('✅ 4 · Acquis')} ${B.choice('🏆 5 · Champion / Déjà à l\'aise')}`,
                             `<b>⚡ Tout l'axe</b> note d'un coup tous les sous-critères d'un axe : ajustez ensuite ceux qui diffèrent. C'est le plus rapide sur téléphone.`,
                             `La <b>note de l'axe</b> est la <b>moyenne</b> de ses sous-critères notés (ex. 3,4 ➔ 🔜 Presque acquis) ; elle s'affiche en direct.`,
@@ -1689,22 +1754,33 @@
                         ])}
                         ${list([
                             'La grille est choisie <b>automatiquement</b> d\'après le nom de la catégorie : un nom avec <b>U + âge</b> (U9, U15…) suit les âges des grilles ; tout autre nom (Seniors, Réserve, Futsal, Vétérans…) prend <b>Formation & adultes</b>.',
-                            'Les comptes <b>Admin</b> et <b>Coach admin</b> peuvent la changer : bandeau <b>📋 Grille d\'évaluation</b> en haut de la liste des joueurs ➔ <b>Changer</b>. Le choix vaut pour toute la catégorie.',
+                            'Les comptes <b>Admin</b> et <b>Coach admin</b> peuvent la changer : bandeau <b>📋 Grille de compétences</b> en haut de la liste des joueurs ➔ <b>Changer</b>. Le choix vaut pour toute la catégorie.',
                             'L\'<b>administrateur</b> peut aussi <b>imposer la grille</b> d\'une catégorie : le bandeau indique alors « fixée par l\'administrateur » et le bouton Changer disparaît.',
                             'L\'<b>administrateur</b> peut personnaliser les grilles de votre club (sous-critères, noms des axes, âges des paliers) : elles arrivent automatiquement sur tous les appareils du club.',
-                            'Chaque évaluation <b>garde la grille utilisée</b> ce jour-là ; les anciennes évaluations (5 critères, une note chacun) restent affichées et comparables.',
+                            'Chaque fiche de compétences <b>garde la grille utilisée</b> ce jour-là ; les anciennes fiches de compétences (5 critères, une note chacun) restent affichées et comparables.',
                         ])}` },
                     { id: 'radar', t: 'Suivre la progression (radar)', h: `
                         ${list([
-                            'Le <b>radar</b> superpose deux évaluations : choisissez-les dans <b>AVANT</b> et <b>MAINTENANT</b>. On compare l\'enfant à lui-même, jamais aux autres.',
+                            'Le <b>radar</b> superpose deux fiches de compétences : choisissez-les dans <b>AVANT</b> et <b>MAINTENANT</b>. On compare l\'enfant à lui-même, jamais aux autres.',
                             '<b>🎯 Critère par critère</b> (à déplier) détaille chaque axe : moyenne, évolution (▲ / ▼) et la note de chaque sous-critère (ancienne note barrée si elle a changé), puis les points forts, à améliorer et l\'objectif.',
-                            `<b>🗓️ Évaluations</b> liste toutes les évaluations ; chacune a ses boutons ${B.isoft('fa-pen')} (modifier) et ${B.isoft('fa-trash', true)} (supprimer). Modifier une ancienne évaluation la passe à la nouvelle grille (ses notes sont reprises sur chaque sous-critère).`,
+                            `<b>🗓️ Historique des compétences</b> liste toutes les fiches de compétences ; chacune a ses boutons ${B.isoft('fa-pen')} (modifier) et ${B.isoft('fa-trash', true)} (supprimer). Modifier une ancienne fiche de compétences la passe à la nouvelle grille (ses notes sont reprises sur chaque sous-critère).`,
                             'Dans la liste des joueurs, les lettres rappellent les axes : <b>C</b> Conduite • <b>P</b> Passe • <b>F</b> Frappe • <b>V</b> Vision • <b>E</b> Esprit d\'équipe • <b>Ph</b> Physique • <b>G</b> Gardien.',
                         ])}` },
+                    { id: 'fiches', t: 'Fiches d\'évaluation (exercices à cocher)', h: `
+                        <p>Les <b>compétences</b> notent un joueur sur des savoir-faire à un instant donné. Les <b>fiches d'évaluation</b> sont des <b>tests d'exercices</b> : on coche les consignes atteintes, et la même fiche se repasse plus tard pour suivre l'évolution.</p>
+                        ${list([
+                            '<b>Créer une fiche</b> (Coach admin et Admin) : liste des joueurs ➔ bandeau <b>📝 Fiches d\'évaluation</b> ➔ <b>Gérer</b> ➔ <b>➕ Fiche de la catégorie</b> (visible dans votre catégorie) ou <b>➕ Fiche du club</b> (partagée avec toutes les catégories du club, modifiable en ligne seulement).',
+                            'Une fiche contient des <b>catégories</b> (ex. Conduite de balle) et, dans chacune, des <b>exercices avec leur consigne</b> (ex. Slalom 6 plots : moins de 12 s). On règle aussi les <b>seuils</b> : Acquis à partir de 70 %, En cours à partir de 40 % (modifiables).',
+                            '<b>Passer une fiche</b> (tous les coachs) : fiche du joueur ➔ <b>📝 Fiches d\'évaluation</b> ➔ <b>➕ Passer une fiche</b>. Pour chaque exercice : <b>✓ Réussi</b>, <b>✗ Non atteint</b> ou <b>– Non passé</b> (absent, blessé : ne compte pas). Le pourcentage s\'affiche en direct.',
+                            '<b>Réussite</b> = exercices réussis ÷ (réussis + non atteints). Vert = Acquis, orange = En cours, rouge = Non acquis.',
+                            'Chaque fiche passée devient une <b>ligne à déplier</b> : le tableau des passages (une colonne par date), la ligne des pourcentages et la <b>courbe d\'évolution</b>. ✏️ et 🗑️ sous chaque date modifient ou suppriment un passage (le coach qui l\'a fait, ou un Coach admin).',
+                            '<b>🖨️ Imprimer</b> : la fiche du joueur avec ses 6 derniers passages et la courbe. <b>📄 Fiche vierge</b> (dans Gérer / Voir) : à imprimer pour le terrain. <b>⬇️ Extraire</b> : un fichier qui s\'ouvre dans Excel, pour un joueur ou pour toute la catégorie.',
+                            'Modifier une fiche ne change pas les passages déjà faits : un exercice retiré reste visible <b>barré</b>. <b>📦 Archiver</b> une fiche empêche de la repasser sans perdre les résultats.',
+                        ])}` },
                     { id: 'modif', t: 'Modifier ou supprimer un joueur', h: `
-                        <p>Dans la fiche du joueur : ${B.tiles([TILE.mod])} ouvre le même formulaire qu'à la création ; ${B.tiles([TILE.del])} supprime le joueur <b>et ses évaluations</b>, après confirmation. Ses matchs sont conservés.</p>` },
+                        <p>Dans la fiche du joueur : ${B.tiles([TILE.mod])} ouvre le même formulaire qu'à la création ; ${B.tiles([TILE.del])} supprime le joueur <b>et ses fiches de compétences</b>, après confirmation. Ses matchs sont conservés.</p>` },
                     { id: 'impr', t: 'Imprimer', h: `
-                        <p>${B.print()} en haut de l'onglet imprime la <b>liste des joueurs</b> (filtrée selon l'équipe choisie). ${B.tiles([TILE.prt])} dans une fiche imprime la <b>fiche complète</b> du joueur : radar, notes par axe (première et dernière évaluation), détail des sous-critères, points forts / à améliorer / objectif et historique de toutes les évaluations.</p>` },
+                        <p>${B.print()} en haut de l'onglet imprime la <b>liste des joueurs</b> (filtrée selon l'équipe choisie). ${B.tiles([TILE.prt])} dans une fiche imprime la <b>fiche complète</b> du joueur : radar, notes par axe (première et dernière fiche de compétences), détail des sous-critères, points forts / à améliorer / objectif et historique de toutes les fiches de compétences.</p>` },
                   ] },
 
                 { id: 'exercises', view: 'fiches', group: 'Les onglets', icon: '📋', title: 'Exercices',
@@ -1903,13 +1979,13 @@
                   tasks: [
                     { id: 'nom', t: 'Changer le nom de l\'équipe', h: `<p>Dans l'encart <b>🏷️</b>, touchez ${B.main('Modifier le nom', 'fa-pen')}. Le nom apparaît dans l'en-tête et en haut de toutes les impressions.</p>
                         ${tip('Connecté au serveur, c\'est le <b>nom du club</b> fixé par l\'administrateur qui s\'affiche (encart 🛡️) : il ne peut pas être modifié dans l\'application. Pour le changer, contactez l\'administrateur.')}` },
-                    { id: 'etat', t: 'Vérifier l\'état de l\'application', h: `<p><b>📊 État de l'application</b> compte vos joueurs, évaluations, matchs, entraînements, équipes, formations et exercices, et indique la date de la dernière modification et du dernier export.</p>` },
+                    { id: 'etat', t: 'Vérifier l\'état de l\'application', h: `<p><b>📊 État de l'application</b> compte vos joueurs, fiches de compétences, matchs, entraînements, équipes, formations et exercices, et indique la date de la dernière modification et du dernier export.</p>` },
                     { id: 'export', t: 'Exporter une sauvegarde', h: `
                         ${steps([
                             `Dans <b>📤 Exporter l'application complète</b>, touchez ${B.yellow('📁 Enregistrer sous… <span style="font-weight:400;font-size:.9em">(choisir le dossier)</span>')}.`,
-                            'Choisissez le dossier : un fichier <b>coachdefoot-sauvegarde-….json</b> est créé. Il contient joueurs, évaluations, matchs, entraînements, équipes, formations et réglages.',
+                            'Choisissez le dossier : un fichier <b>coachdefoot-sauvegarde-….json</b> est créé. Il contient joueurs, fiches de compétences, matchs, entraînements, équipes, formations et réglages.',
                         ])}
-                        ${tip('Sans connexion au serveur, ce fichier est votre <b>vraie sauvegarde</b> : exportez après chaque séance d\'évaluation ou chaque match. Connecté au serveur, les données sont déjà sauvegardées en ligne ; l\'export reste utile pour une copie personnelle.')}` },
+                        ${tip('Sans connexion au serveur, ce fichier est votre <b>vraie sauvegarde</b> : exportez après chaque séance de tests ou chaque match. Connecté au serveur, les données sont déjà sauvegardées en ligne ; l\'export reste utile pour une copie personnelle.')}` },
                     { id: 'import', t: 'Importer une sauvegarde', h: `
                         ${steps([
                             `Dans <b>📥 Importer une sauvegarde</b>, touchez ${B.main('📂 Choisir un fichier de sauvegarde')} et sélectionnez un fichier .json exporté depuis CoachDeFoot.`,
@@ -1925,7 +2001,7 @@
                     { id: 'suppr', t: 'Supprimer des données en masse', h: `
                         ${steps([
                             `Dans <b>🧹 Supprimer des données</b>, touchez <b>🗑️ Afficher les possibilités de suppression</b>.`,
-                            'Choisissez ce qu\'il faut supprimer : tous les joueurs (avec leurs évaluations), toutes les évaluations, tous les matchs, tous les entraînements, tous mes exercices créés, toutes les formations ou toutes les équipes. Chaque ligne précise ce qui est conservé.',
+                            'Choisissez ce qu\'il faut supprimer : tous les joueurs (avec leurs fiches de compétences), toutes les fiches de compétences, tous les matchs, tous les entraînements, tous mes exercices créés, toutes les formations ou toutes les équipes. Chaque ligne précise ce qui est conservé.',
                             'Confirmez (deux fois).',
                         ])}
                         ${warn('Exportez d\'abord si vous voulez garder une copie. Les 250 exercices fournis ne sont jamais supprimés.')}
@@ -1997,7 +2073,7 @@
                   ] },
 
                 { id: 'privacy', group: 'Au quotidien', icon: '🛡️', title: 'Données personnelles',
-                  sum: `CoachDeFoot contient des informations sur des <b>enfants</b> (nom, prénom, évaluations) et sur leurs <b>parents</b> (noms, téléphones). Quelques règles simples protègent tout le monde.`,
+                  sum: `CoachDeFoot contient des informations sur des <b>enfants</b> (nom, prénom, fiches de compétences) et sur leurs <b>parents</b> (noms, téléphones). Quelques règles simples protègent tout le monde.`,
                   can: [],
                   tasks: [
                     { id: 'regles', t: 'Les bons réflexes', h: `
@@ -2256,7 +2332,7 @@
                         <div class="hp-box" role="dialog" aria-modal="true" aria-label="Aide CoachDeFoot">
                             <div class="hp-head">
                                 <h2>❓ Aide CoachDeFoot</h2>
-                                <input class="hp-search" type="search" placeholder="🔍 Rechercher dans l'aide (ex. évaluation, imprimer, hors ligne…)" data-clr="1">
+                                <input class="hp-search" type="search" placeholder="🔍 Rechercher dans l'aide (ex. fiche de compétences, imprimer, hors ligne…)" data-clr="1">
                                 <button class="hp-x-btn" type="button" title="Fermer l'aide">✕</button>
                             </div>
                             <div class="hp-body"><nav class="hp-nav"></nav><div class="hp-main"></div></div>
@@ -4780,7 +4856,7 @@
 
 
         // =====================================================================
-        //                    ESPACE JOUEURS : profils + évaluations
+        //                    ESPACE JOUEURS : profils + fiches de compétences
         // =====================================================================
         const STORE_KEY = 'u9foot_joueurs_v1';
         const POSTES = ['Gardien', 'Défenseur', 'Milieu', 'Attaquant'];
@@ -4804,7 +4880,7 @@
             { v: 5, label: "Champion / Déjà à l'aise", emoji: '🏆', cls: 'bg-blue-100 text-blue-800 border-blue-300' }
         ];
         const MAXLV = LEVELS.length; // 5 niveaux
-        // ---------- Grilles d'évaluation (V1.5.5) ----------
+        // ---------- Grilles de compétences (V1.5.5) ----------
         // Les mêmes axes pour toutes les catégories ; des sous-critères adaptés à l'âge (3 paliers).
         // Chaque sous-critère : 1 à 5 ou « non observé » ; note de l'axe = moyenne des sous-critères notés.
         // ⚠️ Ne pas modifier le texte d'une grille existante : créer une nouvelle version (v) si besoin.
@@ -4876,10 +4952,10 @@
         }
         const gridName = id => EVAL_GRIDS[id] ? `${EVAL_GRIDS[id].name} (${gridAges(id)})` : 'Grille d\'origine (5 critères)';
         const axisLabel = (k, gridId) => (gridDef(gridId) || { labels: {} }).labels[k] || AXES[k].label;
-        // Pour une évaluation : noms enregistrés avec elle (copie), sinon ceux de la grille d'origine
+        // Pour une fiche de compétences : noms enregistrés avec elle (copie), sinon ceux de la grille d'origine
         const evAxisLabel = (e, k) => (e && e.axl && e.axl[k]) || (e && EVAL_GRIDS[e.grid] && EVAL_GRIDS[e.grid].labels[k]) || AXES[k].label;
         const evSubLabels = (e, k) => (e && e.lbl && Array.isArray(e.lbl[k]) && e.lbl[k]) || (e && EVAL_GRIDS[e.grid] && EVAL_GRIDS[e.grid].subs[k]) || [];
-        // Note d'un sous-critère d'une autre évaluation, retrouvé par son intitulé
+        // Note d'un sous-critère d'une autre fiche de compétences, retrouvé par son intitulé
         const evSubValue = (e, k, label) => { if (!e || !e.subs || !e.subs[k]) return null; const i = evSubLabels(e, k).indexOf(label); return i >= 0 ? (e.subs[k][i] ?? null) : null; };
         // Palier proposé d'après le nom de la catégorie (U9, U15, Seniors…)
         function palierFromName(n) {
@@ -4895,14 +4971,14 @@
         const canSetPalier = () => typeof Cloud === 'undefined' || !Cloud.loggedIn() || Cloud.can('delete');   // Admin et Coach admin
         const avgOf = arr => { const v = (arr || []).filter(x => x >= 1 && x <= MAXLV); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null; };
         const fmtN = v => v == null ? '—' : String(Math.round(v * 10) / 10).replace('.', ',');
-        // Axes notés dans une évaluation (anciennes évaluations : les 5 critères d'origine)
+        // Axes notés dans une fiche de compétences (anciennes fiches de compétences : les 5 critères d'origine)
         const evKeys = ev => !ev ? [] : ev.grid ? AXIS_ORDER.filter(k => ev.scores && ev.scores[k] != null) : LEGACY_KEYS;
         const unionKeys = (...evs) => { const u = AXIS_ORDER.filter(k => evs.some(e => e && evKeys(e).includes(k))); return u.length ? u : LEGACY_KEYS; };
         const sameGrid = (a, b) => !!(a && b && a.grid && a.grid === b.grid && (a.gv || 1) === (b.gv || 1));
 
         const LEVELS_TXT = LEVELS.map(l => `${l.v} = ${l.label}`).join(' • ');
 
-        // Conversion des anciennes évaluations (échelle 1-4) vers l'échelle 1-5
+        // Conversion des anciennes fiches de compétences (échelle 1-4) vers l'échelle 1-5
         // 1 En apprentissage → 1 • 2 En progrès → 2 • 3 Acquis → 4 • 4 Champion → 5
         const OLD_TO_NEW = { 1: 1, 2: 2, 3: 4, 4: 5 };
         function migrateEval(ev) {
@@ -4915,6 +4991,7 @@
         const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 
         let players = [];
+        let sheets = [];                                     // modèles de fiches d'évaluation de la catégorie (V1.6.0)
         let teamName = '';                                   // nom de mon équipe (saisi une fois)
         // Nom affiché de l'équipe : le club fixé sur le serveur (non modifiable) l'emporte sur le nom saisi
         const lockedTeam = () => {
@@ -4955,6 +5032,7 @@
                     let migrated = false;
                     players.forEach(p => (p.evaluations || []).forEach(ev => { if (migrateEval(ev)) migrated = true; }));
                     if (migrated) setTimeout(() => persist(false), 0);
+                    sheets = sanitizeSheets(data.sheets);
                     matches = sanitizeMatches(data.matches);
                     compos = sanitizeCompos(data.compos);
                     dayReports = sanitizeDayReports(data.dayReports);
@@ -4976,7 +5054,7 @@
             if (changed) meta.lastChange = new Date().toISOString();
             if (!storageOK) return;
             try {
-                localStorage.setItem(STORE_KEY, JSON.stringify({ players, matches, trainings, compos, formations, selLog, dayReports, teamName, evalPalier, ...meta }));
+                localStorage.setItem(STORE_KEY, JSON.stringify({ players, sheets, matches, trainings, compos, formations, selLog, dayReports, teamName, evalPalier, ...meta }));
             } catch (e) {
                 storageOK = false;
                 toast("⚠️ Enregistrement impossible sur cet appareil : pensez à exporter !");
@@ -5025,7 +5103,7 @@
         // ---------- Export / Import ----------
         function buildExport() {
             return JSON.stringify({ app: 'coach-foot-u9', appVersion: APP_VERSION, copyright: COPYRIGHT, type: 'sauvegarde-complete', version: 3, exportedAt: new Date().toISOString(),
-                settings: { ficheCategory: currentCategory, matchFilters: { ...mf } }, teamName, evalPalier, players, matches, trainings, compos, formations, selLog, dayReports }, null, 2);
+                settings: { ficheCategory: currentCategory, matchFilters: { ...mf } }, teamName, evalPalier, players, sheets, matches, trainings, compos, formations, selLog, dayReports }, null, 2);
         }
         function exportFileName() { return `coachdefoot-sauvegarde-${FILE_VERSION}-${todayISO()}.json`; }
 
@@ -5101,11 +5179,12 @@
                 parents: String(p.parents || '').trim().slice(0, 1000),
                 tels: (Array.isArray(p.tels) ? p.tels : []).map(t => ({ qui: String(t && t.qui || '').trim().slice(0, 30), num: String(t && t.num || '').trim().slice(0, 25) })).filter(t => t.num).slice(0, 2),
                 createdAt: p.createdAt || new Date().toISOString(),
-                evaluations: (Array.isArray(p.evaluations) ? p.evaluations : []).map(sanitizeEval)
+                evaluations: (Array.isArray(p.evaluations) ? p.evaluations : []).map(sanitizeEval),
+                sheetRuns: (Array.isArray(p.sheetRuns) ? p.sheetRuns : []).map(sanitizeRun).filter(r => r.sheet).slice(0, 300)
             }));
         }
 
-        // Évaluation : nouvelle grille (sous-critères, moyennes recalculées) ou ancienne (5 notes)
+        // Compétences : nouvelle grille (sous-critères, moyennes recalculées) ou ancienne (5 notes)
         function sanitizeEval(ev) {
             ev = ev || {};
             const txt = (v, n = 500) => String(v || '').slice(0, n);
@@ -5156,6 +5235,7 @@
                         dayReports: sanitizeDayReports(Array.isArray(data) ? null : data.dayReports),
                         teamName: cleanTeamName(Array.isArray(data) ? '' : data.teamName),
                         evalPalier: !Array.isArray(data) && GRID_IDS.includes(data.evalPalier) ? data.evalPalier : '',
+                        sheets: sanitizeSheets(Array.isArray(data) ? [] : data.sheets),
                         settings: (!Array.isArray(data) && data.settings && typeof data.settings === 'object') ? data.settings : null
                     };
                     if (!imported.players.length && !imported.matches.length && !imported.trainings.length) throw new Error('vide');
@@ -5171,7 +5251,7 @@
                     <p class="text-sm text-slate-600 mb-4">Le fichier contient <b>${imported.players.length} joueur(s)</b>, <b>${imported.matches.length} match(s)</b> et <b>${imported.trainings.length} entraînement(s)</b>.<br>Vous avez déjà <b>${players.length} joueur(s)</b>, <b>${matches.length} match(s)</b> et <b>${trainings.length} entraînement(s)</b>.</p>
                     <div class="space-y-2">
                         <button onclick="applyImport(pendingImport,'merge')" class="w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 hover:bg-emerald-100">
-                            <b class="text-emerald-800">🔀 Fusionner</b><br><span class="text-xs text-slate-600">Ajoute les joueurs, évaluations, matchs et entraînements manquants, sans rien effacer.${cloudOn ? ` Les ajouts seront partagés avec tous les coachs de la catégorie ${esc(Cloud.categoryName())}.` : ''}</span>
+                            <b class="text-emerald-800">🔀 Fusionner</b><br><span class="text-xs text-slate-600">Ajoute les joueurs, fiches de compétences, matchs et entraînements manquants, sans rien effacer.${cloudOn ? ` Les ajouts seront partagés avec tous les coachs de la catégorie ${esc(Cloud.categoryName())}.` : ''}</span>
                         </button>
                         ${cloudOn && !Cloud.isAdmin() ? `
                         <div class="w-full text-left p-3 rounded-xl border-2 border-slate-200 bg-slate-50 opacity-70 cursor-not-allowed">
@@ -5211,6 +5291,7 @@
             }
             if (mode === 'replace') {
                 players = imported.players;
+                sheets = imported.sheets || [];
                 matches = imported.matches;
                 trainings = imported.trainings;
                 compos = imported.compos;
@@ -5242,6 +5323,8 @@
                     if (!ex.equipe && ip.equipe) ex.equipe = ip.equipe;
                     if (ex.annees == null && ip.annees != null) ex.annees = ip.annees;
                     ip.evaluations.forEach(ev => { if (!ex.evaluations.some(e => e.id === ev.id)) ex.evaluations.push(ev); });
+                    if (!ex.sheetRuns) ex.sheetRuns = [];
+                    (ip.sheetRuns || []).forEach(r => { if (!ex.sheetRuns.some(x => x.id === r.id)) ex.sheetRuns.push(r); });
                 });
                 imported.matches.forEach(im => {
                     if (matches.some(m => m.id === im.id)) return;
@@ -5259,6 +5342,7 @@
                     compos.push(ic);
                 });
                 imported.formations.forEach(f => { if (!formations.some(x => x.id === f.id)) formations.push(f); });
+                if (canManageSheets()) (imported.sheets || []).forEach(x => { if (!sheets.some(y => y.id === x.id)) sheets.push(x); });
                 Object.entries(imported.selLog || {}).forEach(([k, e]) => {
                     if (selLog[k]) return;
                     selLog[k] = { date: e.date, joueurs: [...new Set(e.joueurs.map(id => idMap[id] || id))] };
@@ -5407,6 +5491,7 @@
                   !list.length ? `${teamsUsed ? teamTabs() : ''}<p class="text-center text-slate-500 py-8">Aucun joueur trouvé.</p>` : `
                     ${teamsUsed ? teamTabs() : ''}
                     ${palierBarHTML()}
+                    ${sheetsBarHTML()}
                     <p class="text-[11px] text-slate-500 mb-2 text-center sm:text-left">📊 Radar : ${AXIS_ORDER.map(k => `<b class="text-slate-700">${esc(AXES[k].ini)}</b> ${esc(AXES[k].short)}`).join(' • ')}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         ${list.map(p => {
@@ -5423,7 +5508,7 @@
                                         </div>
                                     </div>
                                     <div class="flex flex-wrap gap-1 mb-1.5">${posteBadges(p)}</div>
-                                    <div class="text-[11px] text-slate-500">${evs.length ? `${evs.length} évaluation(s) • dernière : ${esc(last.label || fmtDate(last.date))}` : 'Pas encore évalué'}</div>
+                                    <div class="text-[11px] text-slate-500">${evs.length ? `${evs.length} fiche(s) de compétences • dernière : ${esc(last.label || fmtDate(last.date))}` : 'Pas encore évalué'}</div>
                                 </div>
                                 <div class="w-24 shrink-0">${last ? radarSVG(null, last, { mini: true }) : `<div class="text-3xl text-center text-slate-300">📊</div>`}</div>
                                 </div>
@@ -5520,11 +5605,11 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <!-- Radar -->
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
-                        <h3 class="font-bold font-fun text-lg text-slate-800 mb-1">📊 Progression</h3>
+                        <h3 class="font-bold font-fun text-lg text-slate-800 mb-1">📊 Compétences</h3>
                         ${!evs.length ? `
                             <div class="text-center py-10 text-slate-500">
-                                <p class="mb-3">Aucune évaluation pour l'instant.</p>
-                                <button onclick="openEvalForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm">➕ Première évaluation</button>
+                                <p class="mb-3">Aucune fiche de compétences pour l'instant.</p>
+                                <button onclick="openEvalForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm">➕ Première fiche de compétences</button>
                                 <p class="text-xs text-slate-400 mt-3 max-w-xs mx-auto">Astuce : évaluez en début de saison (ex. Octobre), puis en fin de saison (ex. Juin) pour voir la progression sur le radar.</p>
                             </div>` : `
                             <p class="text-xs text-slate-500 mb-2">On compare l'enfant à lui-même, pas aux autres.</p>
@@ -5580,19 +5665,19 @@
                     </details>` : ''}
                 </div>
 
-                <!-- Historique (masqué tant qu'il n'y a aucune évaluation) -->
+                <!-- Historique (masqué tant qu'il n'y a aucune fiche de compétences) -->
                 ${evs.length ? `
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mt-4">
                     <div class="flex items-center justify-between mb-3">
-                        <h3 class="font-bold font-fun text-lg text-slate-800">🗓️ Évaluations (${evs.length})</h3>
-                        <button onclick="openEvalForm()" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl text-sm">➕ Nouvelle évaluation</button>
+                        <h3 class="font-bold font-fun text-lg text-slate-800">🗓️ Historique des compétences (${evs.length})</h3>
+                        <button onclick="openEvalForm()" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl text-sm">➕ Nouvelle fiche de compétences</button>
                     </div>
                     <div class="space-y-2">
                         ${[...evs].reverse().map(e => `
                             <div class="border border-slate-200 rounded-xl p-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <div>
-                                        <span class="font-bold text-slate-800">${esc(e.label || 'Évaluation')}</span>
+                                        <span class="font-bold text-slate-800">${esc(e.label || 'Compétences')}</span>
                                         <span class="text-xs text-slate-500 ml-1">${fmtDate(e.date)}</span>
                                     </div>
                                     <div class="flex gap-1 no-print">
@@ -5608,6 +5693,7 @@
                             </div>`).join('')}
                     </div>
                 </div>` : ''}
+                ${sheetsSectionHTML(p)}
             `;
         }
 
@@ -5729,15 +5815,15 @@
 
         function deletePlayer(id) {
             const p = players.find(x => x.id === id);
-            if (!confirm(`Supprimer définitivement ${fullName(p)} et ses ${p.evaluations.length} évaluation(s) ?\n\nSes matchs restent enregistrés (son nom y reste affiché).`)) return;
+            if (!confirm(`Supprimer définitivement ${fullName(p)} et ses ${p.evaluations.length} fiche(s) de compétences ?\n\nSes matchs restent enregistrés (son nom y reste affiché).`)) return;
             players = players.filter(x => x.id !== id);
             currentPlayerId = null;
             persist(); renderPlayers();
             toast('🗑️ Joueur supprimé');
         }
 
-        // ---------- Évaluations ----------
-        // Brouillon de l'évaluation en cours de saisie (les boutons modifient evDraft sans recharger le formulaire)
+        // ---------- Compétences ----------
+        // Brouillon de la fiche de compétences en cours de saisie (les boutons modifient evDraft sans recharger le formulaire)
         let evDraft = null;
         function openEvalForm(evId) {
             const p = players.find(x => x.id === currentPlayerId);
@@ -5759,14 +5845,14 @@
             const p = players.find(x => x.id === currentPlayerId);
             const src = evDraft.srcId ? p.evaluations.find(x => x.id === evDraft.srcId) : null;
             const g = gridDef(evDraft.grid);
-            const keepOwn = !!(src && src.grid === evDraft.grid);   // on modifie une évaluation : on garde ses propres sous-critères
+            const keepOwn = !!(src && src.grid === evDraft.grid);   // on modifie une fiche de compétences : on garde ses propres sous-critères
             AXIS_ORDER.forEach(k => {
                 const own = keepOwn && src.subs && Array.isArray(src.subs[k]) ? evSubLabels(src, k) : null;
                 evDraft.labels[k] = own && own.length ? own.slice() : g.subs[k].slice();
                 evDraft.axl[k] = keepOwn && src.subs && src.subs[k] ? evAxisLabel(src, k) : g.labels[k];
                 const n = evDraft.labels[k].length;
                 if (own && own.length) evDraft.subs[k] = Array.from({ length: n }, (_, i) => src.subs[k][i] || null);
-                else if (src && !src.grid && LEGACY_KEYS.includes(k) && src.scores && src.scores[k] != null) evDraft.subs[k] = Array(n).fill(Math.round(src.scores[k]));   // ancienne évaluation : note reprise sur chaque sous-critère
+                else if (src && !src.grid && LEGACY_KEYS.includes(k) && src.scores && src.scores[k] != null) evDraft.subs[k] = Array(n).fill(Math.round(src.scores[k]));   // ancienne fiche de compétences : note reprise sur chaque sous-critère
                 else evDraft.subs[k] = Array(n).fill(null);
             });
         }
@@ -5808,7 +5894,7 @@
             const keys = AXIS_ORDER.filter(k => k !== 'gardien' || evDraft.gk);
             const box = document.getElementById('pmodal-content'), scroll = box && box.closest('.overflow-y-auto') ? box.closest('.overflow-y-auto').scrollTop : 0;
             openPModal(`
-                <h3 class="text-xl font-bold font-fun text-slate-800">${evDraft.id ? '✏️ Modifier l\'évaluation' : '📝 Nouvelle évaluation'}</h3>
+                <h3 class="text-xl font-bold font-fun text-slate-800">${evDraft.id ? '✏️ Modifier la fiche de compétences' : '📝 Nouvelle fiche de compétences'}</h3>
                 <p class="text-sm text-slate-500 mb-3">${esc(fullName(p))}</p>
                 <form id="evf" onsubmit="saveEvalForm(event)" class="space-y-3">
                     <div class="grid grid-cols-2 gap-2">
@@ -5832,7 +5918,7 @@
                         <label>💪 Points forts<textarea rows="2" maxlength="500" oninput="evDraft.forts=this.value" placeholder="Ex. : très bonne conduite de balle, toujours motivé">${esc(evDraft.forts)}</textarea></label>
                         <label>🔧 À améliorer<textarea rows="2" maxlength="500" oninput="evDraft.ameliorer=this.value" placeholder="Ex. : lever la tête avant de passer">${esc(evDraft.ameliorer)}</textarea></label>
                         <label>🎯 Objectif pour la prochaine période<textarea rows="2" maxlength="500" oninput="evDraft.objectif=this.value" placeholder="Ex. : utiliser le pied gauche en match">${esc(evDraft.objectif)}</textarea></label>
-                        ${evDraft.comment ? `<label>💬 Commentaire (ancienne évaluation)<textarea rows="2" maxlength="500" oninput="evDraft.comment=this.value">${esc(evDraft.comment)}</textarea></label>` : ''}
+                        ${evDraft.comment ? `<label>💬 Commentaire (ancienne fiche de compétences)<textarea rows="2" maxlength="500" oninput="evDraft.comment=this.value">${esc(evDraft.comment)}</textarea></label>` : ''}
                     </div>
                     <p id="eval-error" class="text-xs text-rose-600 hidden"></p>
                     <div class="flex gap-2">
@@ -5860,7 +5946,7 @@
                 if (k === 'gardien' && !evDraft.gk) return;
                 const a = evDraft.subs[k];
                 if (a && a.some(x => x != null)) { subs[k] = a.slice(); scores[k] = avgOf(a); lbl[k] = evDraft.labels[k].slice(); axl[k] = evDraft.axl[k]; }
-            });   // l'évaluation garde une copie de ses sous-critères : modifier une grille ne la change pas
+            });   // la fiche de compétences garde une copie de ses sous-critères : modifier une grille ne la change pas
             const data = { date: evDraft.date || todayISO(), label: String(evDraft.label || '').trim().slice(0, 40), grid: evDraft.grid, gv: g.v, subs, scores, lbl, axl,
                 forts: evDraft.forts.trim().slice(0, 500), ameliorer: evDraft.ameliorer.trim().slice(0, 500), objectif: evDraft.objectif.trim().slice(0, 500),
                 comment: String(evDraft.comment || '').trim().slice(0, 500), echelle: MAXLV };
@@ -5873,7 +5959,7 @@
                 compareSel = { a: evs.length > 1 ? evs[0].id : null, b: evs[evs.length - 1].id };
             }
             persist(); closePModal(); renderPlayers();
-            toast('✅ Évaluation enregistrée');
+            toast('✅ Compétences enregistrées');
         }
 
         // Réglage de la grille de la catégorie (Admin et Coach admin)
@@ -5882,8 +5968,8 @@
             const auto = palierAuto();
             const opt = (v, title, sub) => `<button type="button" onclick="setPalier('${v}')" class="evp-opt ${evalPalier === v ? 'on' : ''}"><b>${title}</b><span>${sub}</span></button>`;
             openPModal(`
-                <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">📋 Grille d'évaluation de la catégorie</h3>
-                <p class="text-sm text-slate-500 mb-3">Les axes sont les mêmes pour toutes les catégories ; les sous-critères sont adaptés à l'âge. Le choix vaut pour tous les coachs de la catégorie. Les évaluations déjà faites gardent leur grille.${clubGrids && clubGrids.def ? ' <b>Grilles personnalisées par votre club.</b>' : ''}</p>
+                <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">📋 Grille de compétences de la catégorie</h3>
+                <p class="text-sm text-slate-500 mb-3">Les axes sont les mêmes pour toutes les catégories ; les sous-critères sont adaptés à l'âge. Le choix vaut pour tous les coachs de la catégorie. Les fiches de compétences déjà faites gardent leur grille.${clubGrids && clubGrids.def ? ' <b>Grilles personnalisées par votre club.</b>' : ''}</p>
                 <div class="space-y-2">
                     ${opt('auto', '🔄 Automatique', `D'après le nom de la catégorie : <b>${esc(gridName(auto))}</b>`)}
                     ${GRID_IDS.map(id => opt(id, '📋 ' + esc(gridName(id)), esc(gridDef(id).subs.conduite.slice(0, 2).join(' · ')) + '…')).join('')}
@@ -5900,11 +5986,11 @@
             toast(`📋 Grille : ${gridName(currentPalier())}${evalPalier === 'auto' ? ' (automatique)' : ''}`);
         }
         function palierBarHTML() {
-            if (adminPalier()) return `<div class="evp-bar no-print">📋 Grille d'évaluation : <b>${esc(gridName(currentPalier()))}</b> <span class="evp-auto">(fixée par l'administrateur)</span></div>`;
-            return `<div class="evp-bar no-print">📋 Grille d'évaluation : <b>${esc(gridName(currentPalier()))}</b>${evalPalier === 'auto' ? ' <span class="evp-auto">(automatique)</span>' : ''}
+            if (adminPalier()) return `<div class="evp-bar no-print">📋 Grille de compétences : <b>${esc(gridName(currentPalier()))}</b> <span class="evp-auto">(fixée par l'administrateur)</span></div>`;
+            return `<div class="evp-bar no-print">📋 Grille de compétences : <b>${esc(gridName(currentPalier()))}</b>${evalPalier === 'auto' ? ' <span class="evp-auto">(automatique)</span>' : ''}
                 ${canSetPalier() ? `<button type="button" onclick="openPalierPicker()">Changer</button>` : ''}</div>`;
         }
-        // Zones de texte d'une évaluation (et commentaire des anciennes évaluations)
+        // Zones de texte d'une fiche de compétences (et commentaire des anciennes fiches de compétences)
         function evNotesHTML(e, cls = 'evn') {
             const z = [['💪 Points forts', e.forts], ['🔧 À améliorer', e.ameliorer], ['🎯 Objectif', e.objectif], ['💬', e.comment]].filter(x => x[1]);
             return z.length ? `<div class="${cls}">${z.map(([t, v]) => `<p><b>${t}</b> ${esc(v)}</p>`).join('')}</div>` : '';
@@ -5913,9 +5999,492 @@
         function deleteEval(evId) {
             const p = players.find(x => x.id === currentPlayerId);
             const e = p.evaluations.find(x => x.id === evId);
-            if (!confirm(`Supprimer l'évaluation « ${e.label || fmtDate(e.date)} » ?`)) return;
+            if (!confirm(`Supprimer la fiche de compétences « ${e.label || fmtDate(e.date)} » ?`)) return;
             p.evaluations = p.evaluations.filter(x => x.id !== evId);
             persist(); renderPlayers();
+        }
+
+        // =====================================================================
+        //  FICHES D'ÉVALUATION (V1.6.0) : modèles (catégorie ou club) + passages sur les joueurs
+        //  Modèle : { id, title, desc, ok, mid, sections:[{ id, t, ex:[{ id, n, c, off? }] }], archived, trash }
+        //  Passage (dans le joueur, p.sheetRuns) : { id, sheet, title, date, label, res:{ exId: 'ok'|'ko'|'na' }, comment, by, byName }
+        // =====================================================================
+        const RUN_STATES = { ok: { t: 'Réussi', i: '✓', cls: 'shs-ok' }, ko: { t: 'Non atteint', i: '✗', cls: 'shs-ko' }, na: { t: 'Non passé', i: '–', cls: 'shs-na' } };
+        function sanitizeSheet(x) {
+            x = x || {};
+            const t = (v, n) => String(v || '').trim().slice(0, n);
+            const thr = (v, d) => { const n = parseInt(v, 10); return n >= 0 && n <= 100 ? n : d; };
+            const ok = thr(x.ok, 70), mid = Math.min(ok, thr(x.mid, 40));
+            return {
+                id: String(x.id || uid()).slice(0, 80), title: t(x.title, 80) || 'Fiche sans titre', desc: t(x.desc, 300), ok, mid,
+                sections: (Array.isArray(x.sections) ? x.sections : []).slice(0, 20).map(sec => ({
+                    id: String(sec && sec.id || uid()).slice(0, 80), t: t(sec && sec.t, 60) || 'Catégorie',
+                    ex: (Array.isArray(sec && sec.ex) ? sec.ex : []).slice(0, 40).map(e => ({ id: String(e && e.id || uid()).slice(0, 80), n: t(e && e.n, 90), c: t(e && e.c, 300), ...(e && e.off ? { off: 1 } : {}) })).filter(e => e.n),
+                })),
+                archived: !!x.archived, trash: !!x.trash, by: t(x.by, 60), at: String(x.at || '').slice(0, 30),
+            };
+        }
+        const sanitizeSheets = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === 'object').map(sanitizeSheet);
+        function sanitizeRun(r) {
+            r = r || {};
+            const res = {};
+            Object.entries(r.res && typeof r.res === 'object' ? r.res : {}).slice(0, 800).forEach(([k, v]) => { if (RUN_STATES[v]) res[String(k).slice(0, 80)] = v; });
+            return { id: String(r.id || uid()).slice(0, 80), sheet: String(r.sheet || '').slice(0, 80), title: String(r.title || '').slice(0, 80),
+                date: String(r.date || todayISO()).slice(0, 10), label: String(r.label || '').slice(0, 40), res,
+                comment: String(r.comment || '').slice(0, 500), by: r.by != null ? String(r.by).slice(0, 20) : '', byName: String(r.byName || '').slice(0, 60) };
+        }
+        const sheetRunsOf = p => [...((p && p.sheetRuns) || [])].sort((a, b) => (a.date || '').localeCompare(b.date || '') || 0);
+
+        // Modèles du club : téléchargés depuis le serveur, gardés sur l'appareil
+        const CLUB_SHEETS_KEY = 'cdf_club_sheets';
+        let clubSheets = { clubId: null, v: -1, list: [] };
+        try { const c = JSON.parse(localStorage.getItem(CLUB_SHEETS_KEY) || 'null'); if (c && Array.isArray(c.list)) clubSheets = c; } catch (e) {}
+        const saveClubSheetsCache = () => { try { localStorage.setItem(CLUB_SHEETS_KEY, JSON.stringify(clubSheets)); } catch (e) {} };
+        const clubSheetFromServer = r => ({ ...sanitizeSheet({ ...(r.data || {}), id: r.id }), trash: !!(r.deleted || (r.data && r.data.trash)), _v: r.version || 0, _by: r.updatedBy || '' });
+        const clubSheetsOn = () => typeof Cloud !== 'undefined' && Cloud.loggedIn() && !!Cloud.clubId() && !Cloud.isVisitor();
+        function allSheets() {
+            const club = clubSheetsOn() && clubSheets.clubId === Cloud.clubId() ? clubSheets.list : [];
+            return [...sheets.map(x => ({ ...x, scope: 'cat' })), ...club.map(x => ({ ...x, scope: 'club' }))];
+        }
+        const sheetById = id => allSheets().find(x => x.id === id) || null;
+        const activeSheets = () => allSheets().filter(x => !x.archived && !x.trash).sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+        const canManageSheets = () => canSetPalier();     // Admin et Coach admin (ou appli sans serveur)
+        const canFillSheets = () => typeof Cloud === 'undefined' || !Cloud.isVisitor();
+        const myUserId = () => typeof Cloud !== 'undefined' && Cloud.loggedIn() ? String(Cloud.userId() || '') : '';
+        const canEditRun = r => canManageSheets() || !r.by || r.by === myUserId();
+        const sheetExercises = (sh, withOff) => sh ? sh.sections.flatMap(sec => sec.ex.filter(e => withOff || !e.off)) : [];
+        const scopeBadge = sh => sh.scope === 'club' ? '<span class="shb shb-club">🏟️ Club</span>' : '<span class="shb shb-cat">📁 Catégorie</span>';
+
+        // Pourcentage : réussis / (réussis + non atteints). « Non passé » ne compte pas.
+        function runPct(r) {
+            let ok = 0, ko = 0;
+            Object.values(r.res || {}).forEach(v => { if (v === 'ok') ok++; else if (v === 'ko') ko++; });
+            return ok + ko ? Math.round(ok * 100 / (ok + ko)) : null;
+        }
+        function runCounts(r) { const c = { ok: 0, ko: 0, na: 0 }; Object.values(r.res || {}).forEach(v => { if (c[v] != null) c[v]++; }); return c; }
+        function pctLevel(pct, sh) {
+            const ok = sh ? sh.ok : 70, mid = sh ? sh.mid : 40;
+            if (pct == null) return { cls: 'shp-none', t: '—', name: 'non noté' };
+            return pct >= ok ? { cls: 'shp-ok', t: pct + ' %', name: 'Acquis' } : pct >= mid ? { cls: 'shp-mid', t: pct + ' %', name: 'En cours' } : { cls: 'shp-ko', t: pct + ' %', name: 'Non acquis' };
+        }
+        const pctPill = (pct, sh, big) => { const l = pctLevel(pct, sh); return `<span class="shp ${l.cls}${big ? ' shp-big' : ''}" title="${l.name}">${l.t}</span>`; };
+        const runName = r => esc(r.label ? `${r.label} (${fmtDate(r.date)})` : fmtDate(r.date));
+
+        // Courbe d'évolution (SVG) avec les seuils
+        function sheetChartSVG(runs, sh, w = 340, h = 130, mini = false) {
+            const pts = runs.map(r => runPct(r)).map((v, i) => ({ v, i })).filter(x => x.v != null);
+            if (mini) {
+                if (pts.length < 2) return '';
+                const X = i => 3 + i * (64 / Math.max(1, runs.length - 1)), Y = v => 19 - v * 0.16;
+                return `<svg width="70" height="22" viewBox="0 0 70 22" aria-hidden="true" class="shrink-0"><polyline points="${pts.map(p => `${X(p.i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ')}" fill="none" stroke="#059669" stroke-width="2"/><circle cx="${X(pts[pts.length - 1].i).toFixed(1)}" cy="${Y(pts[pts.length - 1].v).toFixed(1)}" r="2.5" fill="#059669"/></svg>`;
+            }
+            const L = 30, R = 10, T = 10, B = 26, iw = w - L - R, ih = h - T - B;
+            const X = i => L + (runs.length > 1 ? i * iw / (runs.length - 1) : iw / 2), Y = v => T + ih - v * ih / 100;
+            const thr = (v, col, t) => `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-dasharray="4 3" stroke-width="1"/><text x="${w - R}" y="${Y(v) - 2}" text-anchor="end" font-size="9" fill="${col}">${t} ${v} %</text>`;
+            return `<svg viewBox="0 0 ${w} ${h}" class="sh-chart" role="img" aria-label="Évolution du pourcentage de réussite">
+                ${[0, 50, 100].map(v => `<line x1="${L}" x2="${w - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text x="${L - 4}" y="${Y(v) + 3}" text-anchor="end" font-size="9" fill="#64748b">${v}</text>`).join('')}
+                ${sh ? thr(sh.ok, '#059669', 'Acquis') + (sh.mid < sh.ok ? thr(sh.mid, '#d97706', 'En cours') : '') : ''}
+                ${pts.length > 1 ? `<polyline points="${pts.map(p => `${X(p.i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ')}" fill="none" stroke="#059669" stroke-width="2.5"/>` : ''}
+                ${pts.map(p => `<circle cx="${X(p.i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.5" fill="#059669"/><text x="${X(p.i).toFixed(1)}" y="${(Y(p.v) - 6).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">${p.v}</text>`).join('')}
+                ${runs.map((r, i) => `<text x="${X(i).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9" fill="#64748b">${esc((r.date || '').slice(8, 10) + '/' + (r.date || '').slice(5, 7) + '/' + (r.date || '').slice(2, 4))}</text>`).join('')}
+            </svg>`;
+        }
+
+        // Lignes du tableau : exercices du modèle (+ exercices retirés s'ils ont été notés)
+        function sheetGridRows(sh, runs) {
+            if (!sh) return [];
+            const used = new Set(runs.flatMap(r => Object.keys(r.res || {})));
+            return sh.sections.map(sec => ({ sec, ex: sec.ex.filter(e => !e.off || used.has(e.id)) })).filter(x => x.ex.length);
+        }
+        const cellHTML = v => v ? `<span class="shc ${RUN_STATES[v].cls}" title="${RUN_STATES[v].t}">${RUN_STATES[v].i}</span>` : '<span class="shc shs-none" title="Pas noté">·</span>';
+
+        // ---------- Encadré « Fiches d'évaluation » de la fiche joueur ----------
+        const sheetOpen = new Set();
+        function sheetsSectionHTML(p) {
+            if (!canFillSheets()) return '';
+            const runs = sheetRunsOf(p);
+            const groups = [...new Set(runs.map(r => r.sheet))].map(id => ({ id, sh: sheetById(id), runs: runs.filter(r => r.sheet === id) }))
+                .sort((a, b) => (b.runs[b.runs.length - 1].date || '').localeCompare(a.runs[a.runs.length - 1].date || ''));
+            const avail = activeSheets().length;
+            return `
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mt-4" id="sheets-box">
+                    <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                        <h3 class="font-bold font-fun text-lg text-slate-800">📝 Fiches d'évaluation${groups.length ? ` (${groups.length})` : ''}</h3>
+                        ${avail ? `<button onclick="openRunForm('${p.id}')" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-xl text-sm">➕ Passer une fiche</button>` : ''}
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-2">Des exercices à réaliser : on coche les consignes atteintes, la fiche se repasse plus tard pour voir l'évolution.</p>
+                    ${!groups.length ? `<p class="text-sm text-slate-500 py-3 text-center">${avail ? 'Aucune fiche passée pour l\'instant.' : `Aucune fiche d'évaluation disponible.${canManageSheets() ? ` <button onclick="openSheetManager()" class="font-semibold text-emerald-700 underline">Créer une fiche</button>` : ' Un Coach admin les crée.'}`}</p>` : ''}
+                    <div class="space-y-2">${groups.map(g => sheetGroupHTML(p, g)).join('')}</div>
+                </div>`;
+        }
+        function sheetGroupHTML(p, g) {
+            const sh = g.sh, runs = g.runs, last = runs[runs.length - 1], key = p.id + '|' + g.id;
+            const title = sh ? sh.title : (last.title || 'Fiche supprimée');
+            const rows = sheetGridRows(sh, runs);
+            const cols = runs.length;
+            return `
+                <details class="sh-group border border-slate-200 rounded-xl" ${sheetOpen.has(key) ? 'open' : ''} ontoggle="this.open?sheetOpen.add('${key}'):sheetOpen.delete('${key}')">
+                    <summary class="cursor-pointer select-none px-3 py-2.5 flex items-center gap-2">
+                        <span class="sh-chev">▸</span>
+                        <span class="flex-1 min-w-0"><b class="text-slate-800">${esc(title)}</b>${sh ? ' ' + scopeBadge(sh) : ''}${sh && sh.trash ? ' <span class="shb">supprimée</span>' : sh && sh.archived ? ' <span class="shb">archivée</span>' : ''}
+                            <span class="block text-[11px] text-slate-500">${cols} passage${cols > 1 ? 's' : ''} • dernier : ${runName(last)}</span></span>
+                        ${sheetChartSVG(runs, sh, 0, 0, true)}
+                        ${pctPill(runPct(last), sh)}
+                    </summary>
+                    <div class="px-3 pb-3">
+                        ${sh ? `<div class="sh-scroll"><table class="sh-grid">
+                            <tr><th class="sh-exh">Exercice</th>${runs.map(r => `<th><div class="sh-d">${fmtDate(r.date)}</div>${r.label ? `<div class="sh-l">${esc(r.label)}</div>` : ''}
+                                ${canEditRun(r) && canFillSheets() ? `<div class="sh-acts no-print"><button onclick="openRunForm('${p.id}','${g.id}','${r.id}')" title="Modifier ce passage">✏️</button><button onclick="deleteRun('${p.id}','${r.id}')" title="Supprimer ce passage">🗑️</button></div>` : ''}</th>`).join('')}</tr>
+                            ${rows.map(({ sec, ex }) => `<tr class="sh-sec"><td colspan="${cols + 1}">${esc(sec.t)}</td></tr>` + ex.map(e => `<tr><td class="sh-ex${e.off ? ' sh-off' : ''}"><b>${esc(e.n)}</b>${e.c ? `<span>${esc(e.c)}</span>` : ''}</td>${runs.map(r => `<td>${cellHTML(r.res[e.id])}</td>`).join('')}</tr>`).join('')).join('')}
+                            <tr class="sh-tot"><td>Réussite</td>${runs.map(r => `<td>${pctPill(runPct(r), sh)}</td>`).join('')}</tr>
+                        </table></div>` : `<p class="text-sm text-slate-500">Le modèle de cette fiche n'est plus disponible : seuls les pourcentages sont affichés.</p>
+                            <div class="flex flex-wrap gap-2 mt-2">${runs.map(r => `<span class="text-xs">${runName(r)} ${pctPill(runPct(r), null)}</span>`).join('')}</div>`}
+                        ${runs.length > 1 ? `<div class="mt-3"><p class="text-[11px] font-bold text-slate-500 uppercase mb-1">📈 Évolution</p>${sheetChartSVG(runs, sh)}</div>` : ''}
+                        ${runs.filter(r => r.comment).length ? `<div class="mt-2 space-y-1">${runs.filter(r => r.comment).map(r => `<p class="text-xs text-slate-600">💬 <b>${fmtDate(r.date)}</b> : ${esc(r.comment)}</p>`).join('')}</div>` : ''}
+                        <p class="text-[11px] text-slate-500 mt-2">${sh ? `Seuils : <b class="text-emerald-700">Acquis ≥ ${sh.ok} %</b> • <b class="text-amber-600">En cours ≥ ${sh.mid} %</b> • ` : ''}✓ Réussi • ✗ Non atteint • – Non passé (ne compte pas)</p>
+                        <div class="flex flex-wrap gap-1.5 mt-2 no-print">
+                            ${sh && !sh.trash && !sh.archived && canFillSheets() ? `<button onclick="openRunForm('${p.id}','${g.id}')" class="sh-btn sh-btn-main">➕ Nouveau passage</button>` : ''}
+                            <button onclick="printPlayerSheet('${p.id}','${g.id}')" class="sh-btn sh-btn-print">🖨️ Imprimer</button>
+                            <button onclick="exportPlayerSheetCSV('${p.id}','${g.id}')" class="sh-btn">⬇️ Extraire (Excel)</button>
+                        </div>
+                    </div>
+                </details>`;
+        }
+
+        // ---------- Passer une fiche (tout coach) ----------
+        let runDraft = null;
+        function openRunForm(pid, sheetId, runId) {
+            if (!canFillSheets()) { Cloud.denied('edit'); return; }
+            const p = players.find(x => x.id === pid); if (!p) return;
+            if (!sheetId) {        // choix de la fiche
+                const list = activeSheets();
+                openPModal(`
+                    <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">📝 Passer une fiche d'évaluation</h3>
+                    <p class="text-sm text-slate-500 mb-3">${esc(fullName(p))} • choisissez la fiche :</p>
+                    <div class="space-y-2">${list.map(sh => { const n = sheetRunsOf(p).filter(r => r.sheet === sh.id).length; return `
+                        <button onclick="openRunForm('${pid}','${sh.id}')" class="w-full text-left border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50 rounded-xl px-3 py-2.5">
+                            <b class="text-slate-800">${esc(sh.title)}</b> ${scopeBadge(sh)}
+                            <span class="block text-xs text-slate-500">${sheetExercises(sh).length} exercice(s)${n ? ` • déjà passée ${n} fois` : ''}${sh.desc ? ' • ' + esc(sh.desc) : ''}</span>
+                        </button>`; }).join('') || '<p class="text-sm text-slate-500">Aucune fiche disponible.</p>'}</div>
+                    <div class="flex justify-end mt-4"><button onclick="closePModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Annuler</button></div>`);
+                return;
+            }
+            const sh = sheetById(sheetId); if (!sh) { toast('Fiche introuvable.'); return; }
+            const src = runId ? (p.sheetRuns || []).find(r => r.id === runId) : null;
+            if (src && !canEditRun(src)) { toast('🔒 Seul le coach qui a fait ce passage (ou un Coach admin) peut le modifier.'); return; }
+            const res = {};
+            sheetExercises(sh).forEach(e => { res[e.id] = src ? (src.res[e.id] || '') : 'ko'; });
+            if (src) Object.entries(src.res).forEach(([k, v]) => { res[k] = v; });      // exercices retirés depuis : gardés
+            runDraft = { pid, sheet: sh.id, id: src ? src.id : null, date: src ? src.date : todayISO(), label: src ? src.label : '', comment: src ? src.comment : '', res };
+            renderRunForm();
+        }
+        function renderRunForm() {
+            const d = runDraft, sh = sheetById(d.sheet), p = players.find(x => x.id === d.pid);
+            const rows = sh.sections.map(sec => ({ sec, ex: sec.ex.filter(e => !e.off || d.res[e.id]) })).filter(x => x.ex.length);
+            openPModal(`
+                <h3 class="text-xl font-bold font-fun text-slate-800">${d.id ? '✏️ Modifier le passage' : '📝 Nouveau passage'}</h3>
+                <p class="text-sm text-slate-500 mb-3"><b>${esc(sh.title)}</b> • ${esc(fullName(p))}</p>
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                    <label class="text-xs font-bold text-slate-500">📅 Date<input type="date" value="${esc(d.date)}" onchange="runDraft.date=this.value" class="mt-0.5 w-full border border-slate-300 rounded-lg px-2 py-1.5 text-sm font-normal text-slate-800"></label>
+                    <label class="text-xs font-bold text-slate-500">🏷️ Nom (facultatif)<input type="text" maxlength="40" value="${esc(d.label)}" oninput="runDraft.label=this.value" placeholder="ex. Fin de saison" class="mt-0.5 w-full border border-slate-300 rounded-lg px-2 py-1.5 text-sm font-normal text-slate-800"></label>
+                </div>
+                <div id="run-rows">${rows.map(({ sec, ex }) => `
+                    <div class="sh-fsec"><span>${esc(sec.t)}</span><button type="button" onclick="runAll('${sec.id}')" class="sh-all">✓ Tout réussi</button></div>
+                    ${ex.map(e => `<div class="sh-frow${e.off ? ' sh-off' : ''}">
+                        <div class="min-w-0 flex-1"><div class="font-semibold text-sm text-slate-800">${esc(e.n)}</div>${e.c ? `<div class="text-xs text-slate-500">🎯 ${esc(e.c)}</div>` : ''}</div>
+                        <div class="sh-tri" role="group" aria-label="${esc(e.n)}">${Object.entries(RUN_STATES).map(([k, s]) => `<button type="button" data-ex="${e.id}" data-v="${k}" onclick="runSet('${e.id}','${k}')" class="${s.cls}${d.res[e.id] === k ? ' on' : ''}" aria-pressed="${d.res[e.id] === k}" title="${s.t}">${s.i}<span>${s.t}</span></button>`).join('')}</div>
+                    </div>`).join('')}`).join('')}</div>
+                <label class="block text-xs font-bold text-slate-500 mt-3">💬 Commentaire (facultatif)<textarea rows="2" maxlength="500" oninput="runDraft.comment=this.value" class="mt-0.5 w-full border border-slate-300 rounded-lg px-2 py-1.5 text-sm font-normal text-slate-800">${esc(d.comment)}</textarea></label>
+                <div class="sh-live" id="run-live" aria-live="polite" aria-atomic="true"></div>
+                <div class="flex justify-end gap-2 mt-3">
+                    <button onclick="closePModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Annuler</button>
+                    <button onclick="saveRun()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Enregistrer</button>
+                </div>`);
+            updateRunLive();
+        }
+        function runSet(exId, v) {
+            runDraft.res[exId] = v;
+            document.querySelectorAll(`#run-rows button[data-ex="${CSS.escape(exId)}"]`).forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+            updateRunLive();
+        }
+        function runAll(secId) {
+            const sh = sheetById(runDraft.sheet), sec = sh && sh.sections.find(s => s.id === secId);
+            if (sec) sec.ex.filter(e => !e.off).forEach(e => runSet(e.id, 'ok'));
+        }
+        function updateRunLive() {
+            const el = document.getElementById('run-live'); if (!el) return;
+            const sh = sheetById(runDraft.sheet), r = { res: runDraft.res }, pct = runPct(r), c = runCounts(r), l = pctLevel(pct, sh);
+            const p = players.find(x => x.id === runDraft.pid);
+            const prev = sheetRunsOf(p).filter(x => x.sheet === runDraft.sheet && x.id !== runDraft.id && (x.date || '') <= (runDraft.date || '')).pop();
+            const pp = prev ? runPct(prev) : null, diff = pct != null && pp != null ? pct - pp : null;
+            el.innerHTML = `<div class="sh-bar"><div class="${l.cls}" style="width:${pct || 0}%"></div></div>
+                <div class="flex items-center gap-2 flex-wrap">${pctPill(pct, sh, true)}<span class="text-xs text-slate-600"><b>${l.name}</b> • ${c.ok} réussi(s) sur ${c.ok + c.ko}${c.na ? ` • ${c.na} non passé(s)` : ''}${diff != null ? ` • <b class="${diff >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diff >= 0 ? '+' : ''}${diff} pts</b> depuis le ${fmtDate(prev.date)}` : ''}</span></div>`;
+        }
+        function saveRun() {
+            const d = runDraft, p = players.find(x => x.id === d.pid), sh = sheetById(d.sheet);
+            if (!p || !sh) return;
+            if (!d.date) { toast('Indiquez la date.'); return; }
+            const res = {}; Object.entries(d.res).forEach(([k, v]) => { if (RUN_STATES[v]) res[k] = v; });
+            if (!Object.keys(res).length) { toast('Notez au moins un exercice.'); return; }
+            if (!p.sheetRuns) p.sheetRuns = [];
+            const data = { sheet: sh.id, title: sh.title, date: d.date, label: String(d.label || '').trim().slice(0, 40), res, comment: String(d.comment || '').trim().slice(0, 500) };
+            if (d.id) Object.assign(p.sheetRuns.find(r => r.id === d.id), data);
+            else p.sheetRuns.push(sanitizeRun({ id: uid(), ...data, by: myUserId(), byName: typeof Cloud !== 'undefined' && Cloud.loggedIn() ? Cloud.userName() : '' }));
+            sheetOpen.add(p.id + '|' + sh.id);
+            persist(); closePModal(); renderPlayers();
+            toast(`✅ Passage enregistré : ${runPct({ res }) ?? '—'} %`);
+            setTimeout(() => document.getElementById('sheets-box')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+        function deleteRun(pid, runId) {
+            const p = players.find(x => x.id === pid), r = p && (p.sheetRuns || []).find(x => x.id === runId);
+            if (!r) return;
+            if (!canEditRun(r)) { toast('🔒 Seul le coach qui a fait ce passage (ou un Coach admin) peut le supprimer.'); return; }
+            if (!confirm(`Supprimer le passage du ${fmtDate(r.date)} (${runPct(r) ?? '—'} %) ?`)) return;
+            p.sheetRuns = p.sheetRuns.filter(x => x.id !== runId);
+            persist(); renderPlayers(); toast('🗑️ Passage supprimé');
+        }
+
+        // ---------- Gestion des modèles (Coach admin, Admin) ----------
+        const sheetUses = id => players.reduce((n, p) => n + (p.sheetRuns || []).filter(r => r.sheet === id).length, 0);
+        function sheetsBarHTML() {
+            if (!canFillSheets()) return '';
+            const n = activeSheets().length;
+            return `<div class="evp-bar no-print">📝 Fiches d'évaluation : <b>${n}</b> disponible${n > 1 ? 's' : ''}
+                <button type="button" onclick="openSheetManager()">${canManageSheets() ? 'Gérer' : 'Voir'}</button></div>`;
+        }
+        let smShowArch = false;
+        function openSheetManager() {
+            const all = allSheets().filter(x => !x.trash), man = canManageSheets();
+            const list = scope => all.filter(x => x.scope === scope && (smShowArch || !x.archived)).sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+            const nArch = all.filter(x => x.archived).length;
+            const row = sh => `
+                <div class="border border-slate-200 rounded-xl p-2.5 ${sh.archived ? 'bg-slate-50 opacity-80' : ''}">
+                    <div class="flex items-start gap-2">
+                        <div class="flex-1 min-w-0"><b class="text-slate-800">${esc(sh.title)}</b>${sh.archived ? ' <span class="shb">archivée</span>' : ''}
+                            <span class="block text-[11px] text-slate-500">${sh.sections.length} catégorie(s) • ${sheetExercises(sh).length} exercice(s) • Acquis ≥ ${sh.ok} % • En cours ≥ ${sh.mid} %${sheetUses(sh.id) ? ` • ${sheetUses(sh.id)} passage(s) ici` : ''}</span></div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        ${man ? `<button onclick="openSheetEditor('${sh.id}')" class="sh-btn sh-btn-main">✏️ Modifier</button>
+                        <button onclick="duplicateSheet('${sh.id}')" class="sh-btn">⧉ Dupliquer</button>
+                        <button onclick="archiveSheet('${sh.id}')" class="sh-btn">${sh.archived ? '📤 Réactiver' : '📦 Archiver'}</button>` : ''}
+                        <button onclick="printBlankSheet('${sh.id}')" class="sh-btn sh-btn-print">📄 Fiche vierge</button>
+                        <button onclick="exportSheetCSV('${sh.id}')" class="sh-btn">⬇️ Résultats (Excel)</button>
+                        ${man ? `<button onclick="deleteSheet('${sh.id}')" class="sh-btn sh-btn-del">🗑️</button>` : ''}
+                    </div>
+                </div>`;
+            const block = (scope, t, hint) => { const l = list(scope); return `
+                <div class="mb-4"><p class="text-sm font-bold text-slate-700 mb-1">${t}</p><p class="text-[11px] text-slate-500 mb-2">${hint}</p>
+                    <div class="space-y-2">${l.map(row).join('') || '<p class="text-xs text-slate-400 italic">Aucune fiche.</p>'}</div></div>`; };
+            openPModal(`
+                <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">📝 Fiches d'évaluation</h3>
+                <p class="text-sm text-slate-500 mb-3">Des catégories d'exercices avec leurs consignes, cochées à chaque passage. ${man ? 'Vous pouvez créer et modifier les fiches.' : 'Les fiches sont créées par les Coach admin ; vous pouvez les remplir depuis la fiche d\'un joueur.'}</p>
+                ${man ? `<div class="flex flex-wrap gap-2 mb-4"><button onclick="openSheetEditor(null,'cat')" class="sh-btn sh-btn-main">➕ Fiche de la catégorie</button>${clubSheetsOn() ? `<button onclick="openSheetEditor(null,'club')" class="sh-btn sh-btn-main">➕ Fiche du club</button>` : ''}</div>` : ''}
+                ${block('cat', `📁 Fiches de la catégorie${typeof Cloud !== 'undefined' && Cloud.categoryName() ? ' ' + esc(Cloud.categoryName()) : ''}`, 'Visibles seulement dans cette catégorie.')}
+                ${clubSheetsOn() ? block('club', `🏟️ Fiches du club${Cloud.clubName() ? ' ' + esc(Cloud.clubName()) : ''}`, 'Partagées avec toutes les catégories du club. Connexion au serveur nécessaire pour les modifier.') : ''}
+                ${nArch ? `<label class="text-xs text-slate-600 flex items-center gap-1.5"><input type="checkbox" ${smShowArch ? 'checked' : ''} onchange="smShowArch=this.checked;openSheetManager()"> Afficher les fiches archivées (${nArch})</label>` : ''}
+                <div class="flex justify-end mt-4"><button onclick="closePModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Fermer</button></div>`);
+        }
+
+        // Éditeur : le brouillon est modifié directement par les champs ; on ne redessine qu'en cas d'ajout / retrait / déplacement
+        let sheetDraft = null;
+        function openSheetEditor(id, scope, copyFrom) {
+            if (!canManageSheets()) { toast('🔒 Réservé aux Coach admin et aux Admin.'); return; }
+            const src = id ? sheetById(id) : copyFrom || null;
+            const fresh = () => ({ id: uid(), n: '', c: '', _new: 1 });
+            sheetDraft = src ? JSON.parse(JSON.stringify({ ...src, id: id ? src.id : uid() })) : { id: uid(), title: '', desc: '', ok: 70, mid: 40, sections: [{ id: uid(), t: '', ex: [fresh()] }] };
+            sheetDraft.scope = id ? src.scope : (scope || (src && src.scope) || 'cat');
+            sheetDraft.isNew = !id;
+            if (!id) sheetDraft.sections.forEach(s => s.ex.forEach(e => { e._new = 1; }));
+            renderSheetEditor();
+        }
+        function renderSheetEditor() {
+            const d = sheetDraft;
+            const inp = (val, oninput, ph, cls = '', max = 90) => `<input type="text" maxlength="${max}" value="${esc(val)}" oninput="${oninput}" placeholder="${ph}" class="sh-in ${cls}">`;
+            openPModal(`
+                <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">${d.isNew ? '➕ Nouvelle fiche d\'évaluation' : '✏️ Modifier la fiche'} ${d.scope === 'club' ? '<span class="shb shb-club">🏟️ Club</span>' : '<span class="shb shb-cat">📁 Catégorie</span>'}</h3>
+                <p class="text-xs text-slate-500 mb-3">${d.scope === 'club' ? 'Partagée avec toutes les catégories du club.' : 'Visible dans cette catégorie seulement.'} Un exercice retiré reste visible (barré) dans les passages déjà faits.</p>
+                <label class="block text-xs font-bold text-slate-500">Titre de la fiche${inp(d.title, 'sheetDraft.title=this.value', 'ex. Tests techniques U13', 'w-full mt-0.5 font-semibold', 80)}</label>
+                <label class="block text-xs font-bold text-slate-500 mt-2">Description (facultatif)<textarea rows="2" maxlength="300" oninput="sheetDraft.desc=this.value" class="sh-in w-full mt-0.5" placeholder="Matériel, déroulement…">${esc(d.desc)}</textarea></label>
+                <div class="grid grid-cols-2 gap-2 mt-2">
+                    <label class="text-xs font-bold text-emerald-700">✅ Acquis à partir de<span class="flex items-center gap-1 mt-0.5"><input type="number" min="0" max="100" step="5" value="${d.ok}" oninput="sheetDraft.ok=this.value" class="sh-in w-20"> %</span></label>
+                    <label class="text-xs font-bold text-amber-600">🟠 En cours à partir de<span class="flex items-center gap-1 mt-0.5"><input type="number" min="0" max="100" step="5" value="${d.mid}" oninput="sheetDraft.mid=this.value" class="sh-in w-20"> %</span></label>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">En dessous : 🔴 Non acquis. Le pourcentage = consignes réussies ÷ exercices passés (« Non passé » ne compte pas).</p>
+                <div class="mt-3 space-y-3">${d.sections.map((sec, si) => `
+                    <div class="border border-slate-200 rounded-xl p-2.5 bg-slate-50/60">
+                        <div class="flex items-center gap-1.5">${inp(sec.t, `sheetDraft.sections[${si}].t=this.value`, 'Catégorie (ex. Conduite de balle)', 'flex-1 font-semibold', 60)}
+                            <button type="button" class="sh-ib" onclick="sdMove('s',${si},-1)" title="Monter" ${si ? '' : 'disabled'}>↑</button><button type="button" class="sh-ib" onclick="sdMove('s',${si},1)" title="Descendre" ${si < d.sections.length - 1 ? '' : 'disabled'}>↓</button><button type="button" class="sh-ib sh-ib-del" onclick="sdDelSec(${si})" title="Retirer la catégorie">✕</button></div>
+                        <div class="space-y-1.5 mt-2">${sec.ex.map((e, ei) => e.off ? '' : `
+                            <div class="sh-erow">
+                                <div class="flex-1 min-w-0 grid gap-1 sm:grid-cols-[38%_1fr]">${inp(e.n, `sheetDraft.sections[${si}].ex[${ei}].n=this.value`, 'Exercice', '', 90)}${inp(e.c, `sheetDraft.sections[${si}].ex[${ei}].c=this.value`, 'Consigne à atteindre (ex. moins de 12 s)', '', 300)}</div>
+                                <div class="flex gap-0.5 shrink-0"><button type="button" class="sh-ib" onclick="sdMove('e',${si},-1,${ei})" title="Monter">↑</button><button type="button" class="sh-ib" onclick="sdMove('e',${si},1,${ei})" title="Descendre">↓</button><button type="button" class="sh-ib sh-ib-del" onclick="sdDelEx(${si},${ei})" title="Retirer l'exercice">✕</button></div>
+                            </div>`).join('')}</div>
+                        ${sec.ex.some(e => e.off) ? `<p class="text-[11px] text-slate-500 mt-1.5">Retirés : ${sec.ex.map((e, ei) => e.off ? `<span class="line-through">${esc(e.n)}</span> <button type="button" onclick="sdRestore(${si},${ei})" class="text-emerald-700 font-semibold">↩</button>` : '').filter(Boolean).join(' • ')}</p>` : ''}
+                        <button type="button" onclick="sdAddEx(${si})" class="sh-btn mt-2">➕ Exercice</button>
+                    </div>`).join('')}</div>
+                <button type="button" onclick="sdAddSec()" class="sh-btn mt-2">➕ Catégorie</button>
+                <div id="sd-err" class="text-sm text-rose-600 mt-2" aria-live="polite"></div>
+                <div class="flex justify-end gap-2 mt-3">
+                    <button onclick="openSheetManager()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-700">Annuler</button>
+                    <button onclick="saveSheet()" id="sd-save" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Enregistrer</button>
+                </div>`);
+        }
+        function sdMove(kind, si, dir, ei) {
+            const arr = kind === 's' ? sheetDraft.sections : sheetDraft.sections[si].ex, i = kind === 's' ? si : ei, j = i + dir;
+            if (j < 0 || j >= arr.length) return;
+            [arr[i], arr[j]] = [arr[j], arr[i]]; renderSheetEditor();
+        }
+        function sdAddEx(si) { sheetDraft.sections[si].ex.push({ id: uid(), n: '', c: '', _new: 1 }); renderSheetEditor(); }
+        function sdAddSec() { sheetDraft.sections.push({ id: uid(), t: '', ex: [{ id: uid(), n: '', c: '', _new: 1 }] }); renderSheetEditor(); }
+        function sdDelEx(si, ei) { const e = sheetDraft.sections[si].ex[ei]; if (e._new || !e.n) sheetDraft.sections[si].ex.splice(ei, 1); else e.off = 1; renderSheetEditor(); }
+        function sdRestore(si, ei) { delete sheetDraft.sections[si].ex[ei].off; renderSheetEditor(); }
+        function sdDelSec(si) {
+            const sec = sheetDraft.sections[si];
+            if (sec.ex.some(e => !e._new && e.n)) { if (!confirm(`Retirer la catégorie « ${sec.t || 'sans nom'} » ? Ses exercices resteront visibles (barrés) dans les passages déjà faits.`)) return; sec.ex.forEach(e => { e.off = 1; }); sec.hidden = 1; }
+            else sheetDraft.sections.splice(si, 1);
+            renderSheetEditor();
+        }
+        async function saveSheet() {
+            const d = sheetDraft, err = document.getElementById('sd-err');
+            d.sections.forEach(s => { s.ex = s.ex.filter(e => e.off || String(e.n || '').trim()); });
+            const clean = sanitizeSheet({ ...d, by: d.by || (typeof Cloud !== 'undefined' && Cloud.loggedIn() ? Cloud.userName() : ''), at: new Date().toISOString() });
+            clean.sections = clean.sections.filter((s, i) => s.ex.length);
+            if (!String(d.title || '').trim()) { err.textContent = 'Donnez un titre à la fiche.'; return; }
+            if (!sheetExercises(clean).length) { err.textContent = 'Ajoutez au moins un exercice.'; return; }
+            if (clean.mid > clean.ok) { err.textContent = 'Le seuil « En cours » doit être inférieur ou égal au seuil « Acquis ».'; return; }
+            if (d.scope === 'club') {
+                const cur = clubSheets.list.find(x => x.id === clean.id);
+                const btn = document.getElementById('sd-save'); btn.disabled = true; btn.textContent = 'Enregistrement…';
+                try {
+                    const r = await Cloud.saveClubSheet(clean.id, clean, cur ? cur._v : 0);
+                    const item = { ...clean, _v: r.version };
+                    clubSheets.list = [...clubSheets.list.filter(x => x.id !== clean.id), item];
+                    saveClubSheetsCache();
+                } catch (e) {
+                    btn.disabled = false; btn.textContent = 'Enregistrer';
+                    err.textContent = e.status === 409 ? '⚠️ ' + e.message + ' Rouvrez la fiche pour voir la dernière version.' : '⚠️ ' + e.message;
+                    if (e.status === 409) Cloud.refreshClubSheets().catch(() => {});
+                    return;
+                }
+            } else {
+                const i = sheets.findIndex(x => x.id === clean.id);
+                if (i >= 0) sheets[i] = clean; else sheets.push(clean);
+                persist();
+            }
+            toast('✅ Fiche enregistrée');
+            openSheetManager();
+            if (currentView === 'players') renderPlayers();
+        }
+        async function writeSheetFlags(id, patch, okMsg) {
+            const sh = sheetById(id); if (!sh) return;
+            if (sh.scope === 'club') {
+                try {
+                    const clean = sanitizeSheet({ ...sh, ...patch });
+                    const r = patch.trash ? await Cloud.saveClubSheet(id, null, sh._v) : await Cloud.saveClubSheet(id, clean, sh._v);
+                    clubSheets.list = clubSheets.list.map(x => x.id === id ? { ...clean, _v: r.version, trash: !!patch.trash } : x);
+                    saveClubSheetsCache();
+                } catch (e) { toast('⚠️ ' + e.message); if (e.status === 409) Cloud.refreshClubSheets().catch(() => {}); return; }
+            } else {
+                const i = sheets.findIndex(x => x.id === id);
+                if (patch.trash && !sheetUses(id)) sheets.splice(i, 1);    // jamais utilisée : vraie suppression
+                else sheets[i] = sanitizeSheet({ ...sheets[i], ...patch });
+                persist();
+            }
+            toast(okMsg); openSheetManager(); if (currentView === 'players') renderPlayers();
+        }
+        function archiveSheet(id) { const sh = sheetById(id); if (sh) writeSheetFlags(id, { archived: !sh.archived }, sh.archived ? '📤 Fiche réactivée' : '📦 Fiche archivée : elle ne peut plus être passée, les résultats restent.'); }
+        function deleteSheet(id) {
+            const sh = sheetById(id); if (!sh) return;
+            const n = sheetUses(id);
+            if (!confirm(`Supprimer la fiche « ${sh.title} » ?\n\n${n ? `Elle a ${n} passage(s) dans cette catégorie : ils restent sur les fiches des joueurs (lecture seule). ` : ''}${sh.scope === 'club' ? 'Elle disparaîtra pour toutes les catégories du club.' : ''}\nAstuce : « Archiver » la garde de côté sans la supprimer.`)) return;
+            writeSheetFlags(id, { trash: true }, '🗑️ Fiche supprimée');
+        }
+        function duplicateSheet(id) {
+            const sh = sheetById(id); if (!sh) return;
+            const copy = JSON.parse(JSON.stringify(sh));
+            copy.title = (sh.title + ' (copie)').slice(0, 80); copy.archived = false; copy.trash = false;
+            copy.sections = copy.sections.map(s => ({ ...s, id: uid(), ex: s.ex.filter(e => !e.off).map(e => ({ ...e, id: uid() })) })).filter(s => s.ex.length);
+            openSheetEditor(null, sh.scope, copy);
+        }
+
+        // ---------- Impression ----------
+        function sheetPrintTable(sh, runs) {
+            const rows = sheetGridRows(sh, runs), cols = runs.length;
+            return `<table class="rpt-sheet">
+                <tr><th>Exercice</th>${runs.map(r => `<th style="text-align:center">${fmtDate(r.date)}${r.label ? `<br><span style="font-weight:400">${esc(r.label)}</span>` : ''}</th>`).join('')}</tr>
+                ${rows.map(({ sec, ex }) => `<tr class="rpt-axis"><td colspan="${cols + 1}">${esc(sec.t)}</td></tr>` + ex.map(e => `<tr><td${e.off ? ' style="text-decoration:line-through;color:#64748b"' : ''}><b>${esc(e.n)}</b>${e.c ? `<br><span class="rpt-muted">${esc(e.c)}</span>` : ''}</td>${runs.map(r => `<td style="text-align:center;font-size:13px">${r.res[e.id] ? RUN_STATES[r.res[e.id]].i : ''}</td>`).join('')}</tr>`).join('')).join('')}
+                <tr><td><b>Réussite</b></td>${runs.map(r => { const v = runPct(r), l = pctLevel(v, sh); return `<td style="text-align:center"><b>${l.t}</b><br><span class="rpt-muted">${l.name}</span></td>`; }).join('')}</tr>
+            </table>`;
+        }
+        function printPlayerSheet(pid, sheetId) {
+            const p = players.find(x => x.id === pid), sh = sheetById(sheetId); if (!p) return;
+            const all = sheetRunsOf(p).filter(r => r.sheet === sheetId), runs = all.slice(-6);
+            const title = sh ? sh.title : (all[0] && all[0].title) || 'Fiche';
+            printReport(`
+                <h1>📝 Fiche d'évaluation — ${esc(title)}</h1>
+                <div class="rpt-card">
+                    <h2>${esc(p.prenom)} ${esc((p.nom || '').toUpperCase())}</h2>
+                    ${sh && sh.desc ? `<p class="rpt-muted">${esc(sh.desc)}</p>` : ''}
+                    <p class="rpt-muted">${all.length} passage(s)${all.length > runs.length ? ` — les ${runs.length} derniers sont imprimés` : ''}${sh ? ` — Seuils : Acquis ≥ ${sh.ok} % • En cours ≥ ${sh.mid} %` : ''} — ✓ Réussi • ✗ Non atteint • – Non passé (ne compte pas)</p>
+                    ${sh ? sheetPrintTable(sh, runs) : ''}
+                    ${runs.length > 1 ? `<h3>Évolution</h3><div style="max-width:460px">${sheetChartSVG(runs, sh, 460, 160)}</div>` : ''}
+                    ${runs.filter(r => r.comment).map(r => `<p class="rpt-muted">💬 <b>${fmtDate(r.date)}</b> : ${esc(r.comment)}</p>`).join('')}
+                </div>`, ['Fiche évaluation', fullName(p), title], p.equipe, { onePage: true });
+        }
+        function printBlankSheet(sheetId) {
+            const sh = sheetById(sheetId); if (!sh) return;
+            printReport(`
+                <h1>📝 ${esc(sh.title)}</h1>
+                <div class="rpt-card">
+                    <p style="margin:4px 0 10px">Joueur : ______________________________ &nbsp; Date : ____ / ____ / ________</p>
+                    ${sh.desc ? `<p class="rpt-muted">${esc(sh.desc)}</p>` : ''}
+                    <table class="rpt-sheet">
+                        <tr><th>Exercice et consigne</th><th style="text-align:center;width:62px">✓ Réussi</th><th style="text-align:center;width:62px">✗ Non atteint</th><th style="text-align:center;width:62px">– Non passé</th></tr>
+                        ${sh.sections.map(sec => { const ex = sec.ex.filter(e => !e.off); return ex.length ? `<tr class="rpt-axis"><td colspan="4">${esc(sec.t)}</td></tr>` + ex.map(e => `<tr><td><b>${esc(e.n)}</b>${e.c ? `<br><span class="rpt-muted">${esc(e.c)}</span>` : ''}</td><td class="rpt-box">☐</td><td class="rpt-box">☐</td><td class="rpt-box">☐</td></tr>`).join('') : ''; }).join('')}
+                    </table>
+                    <p class="rpt-muted" style="margin-top:8px">Réussite = ✓ ÷ (✓ + ✗) × 100 = ______ % — Acquis ≥ ${sh.ok} % • En cours ≥ ${sh.mid} %</p>
+                    <p class="rpt-muted">Commentaire : ____________________________________________________________________________</p>
+                </div>`, ['Fiche vierge', sh.title], 0, { onePage: true });
+        }
+
+        // ---------- Extraction (fichier CSV qui s'ouvre dans Excel) ----------
+        function downloadCSV(name, rows) {
+            const cell = v => { const s = String(v ?? ''); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+            const csv = '\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n');
+            const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+            const a = document.createElement('a'); a.href = url; a.download = name.replace(/[\\/:*?"<>|]+/g, '-');
+            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+            toast('⬇️ Fichier téléchargé : ' + a.download);
+        }
+        const stateTxt = v => v ? RUN_STATES[v].t : '';
+        function exportPlayerSheetCSV(pid, sheetId) {
+            const p = players.find(x => x.id === pid), sh = sheetById(sheetId); if (!p) return;
+            const runs = sheetRunsOf(p).filter(r => r.sheet === sheetId);
+            const rows = [['Joueur', fullName(p)], ['Fiche', sh ? sh.title : (runs[0] && runs[0].title) || ''], [],
+                ['Catégorie', 'Exercice', 'Consigne', ...runs.map(r => fmtDate(r.date) + (r.label ? ' ' + r.label : ''))]];
+            sheetGridRows(sh, runs).forEach(({ sec, ex }) => ex.forEach(e => rows.push([sec.t, e.n + (e.off ? ' (retiré)' : ''), e.c, ...runs.map(r => stateTxt(r.res[e.id]))])));
+            rows.push(['', 'Réussite (%)', '', ...runs.map(r => runPct(r) ?? '')], ['', 'Niveau', '', ...runs.map(r => pctLevel(runPct(r), sh).name)], ['', 'Commentaire', '', ...runs.map(r => r.comment)]);
+            downloadCSV(`${fullName(p)} - ${sh ? sh.title : 'fiche'} - ${todayISO()}.csv`, rows);
+        }
+        function exportSheetCSV(sheetId) {
+            const sh = sheetById(sheetId); if (!sh) return;
+            const ex = sheetExercises(sh, true);
+            const rows = [['Joueur', 'Équipe', 'Date', 'Nom du passage', 'Réussite (%)', 'Niveau', 'Réussis', 'Non atteints', 'Non passés', ...ex.map(e => e.n + (e.off ? ' (retiré)' : '')), 'Commentaire']];
+            [...players].sort((a, b) => fullName(a).localeCompare(fullName(b), 'fr')).forEach(p => sheetRunsOf(p).filter(r => r.sheet === sheetId).forEach(r => {
+                const c = runCounts(r);
+                rows.push([fullName(p), p.equipe || '', fmtDate(r.date), r.label, runPct(r) ?? '', pctLevel(runPct(r), sh).name, c.ok, c.ko, c.na, ...ex.map(e => stateTxt(r.res[e.id])), r.comment]);
+            }));
+            if (rows.length === 1) { toast('Aucun passage pour cette fiche dans la catégorie.'); return; }
+            downloadCSV(`${sh.title} - résultats - ${todayISO()}.csv`, rows);
+        }
+        // Résumé pour la fiche joueur imprimée
+        function sheetsReportHTML(p) {
+            const runs = sheetRunsOf(p); if (!runs.length) return '';
+            const ids = [...new Set(runs.map(r => r.sheet))];
+            return `<h3>Fiches d'évaluation</h3><table><tr><th>Fiche</th><th>Passages</th><th>Premier</th><th>Dernier</th><th>Niveau</th></tr>
+                ${ids.map(id => { const sh = sheetById(id), rs = runs.filter(r => r.sheet === id), f = rs[0], l = rs[rs.length - 1], lv = pctLevel(runPct(l), sh);
+                    return `<tr><td><b>${esc(sh ? sh.title : l.title || 'Fiche')}</b></td><td style="text-align:center">${rs.length}</td><td>${fmtDate(f.date)} : <b>${runPct(f) ?? '—'} %</b></td><td>${fmtDate(l.date)} : <b>${runPct(l) ?? '—'} %</b></td><td>${lv.name}</td></tr>`; }).join('')}
+            </table>`;
         }
 
 
@@ -7567,7 +8136,7 @@
                 ${card('📊 État de l\'application', `
                     <div class="grid grid-cols-4 gap-1 bg-emerald-900/10 rounded-xl p-1 mb-3">
                         ${stat(players.length, 'Joueurs', '👥')}
-                        ${stat(nbEvals, 'Évaluations', '📝')}
+                        ${stat(nbEvals, 'Compétences', '📝')}
                         ${stat(matches.length, 'Matchs', '⚽')}
                         ${stat(trainings.length, 'Entraînements', '🗓️')}
                         ${stat(compos.length, 'Équipes', '👕')}
@@ -7589,7 +8158,7 @@
                     <p class="text-sm text-slate-600 mb-3">Crée un fichier <code class="bg-slate-100 px-1 rounded">${exportFileName()}</code> (${sizeTxt}) qui contient <b>tout</b> :</p>
                     <ul class="text-sm text-slate-700 space-y-1 mb-4 ml-1">
                         <li>👥 les joueurs et leurs postes</li>
-                        <li>📝 toutes les évaluations (radars)</li>
+                        <li>📝 toutes les fiches de compétences (radars)</li>
                         <li>⚽ tous les matchs</li>
                         <li>🗓️ tous les entraînements</li>
                         <li>⚙️ vos réglages (filtres des exercices et des matchs)</li>
@@ -7621,7 +8190,7 @@
                         <li>Copiez sur le nouvel appareil les <b>2 fichiers</b> : <code class="bg-slate-100 px-1 rounded">CoachDeFoot_V1_4_1.html</code> et la sauvegarde <code class="bg-slate-100 px-1 rounded">.json</code>.</li>
                         <li>Ouvrez l'application sur le nouvel appareil, onglet <b>💾 Données</b>, puis <b>📂 Choisir un fichier de sauvegarde</b>.</li>
                     </ol>
-                    <p class="text-xs text-slate-500 mt-3">Les données sont gardées automatiquement dans le navigateur de chaque appareil. Vider les données du navigateur ou changer de navigateur les fait disparaître : le fichier .json est votre vraie sauvegarde. Exportez après chaque séance d'évaluation ou chaque match.</p>
+                    <p class="text-xs text-slate-500 mt-3">Les données sont gardées automatiquement dans le navigateur de chaque appareil. Vider les données du navigateur ou changer de navigateur les fait disparaître : le fichier .json est votre vraie sauvegarde. Exportez après chaque séance de compétences ou chaque match.</p>
                 `)}
 
                 ${typeof Cloud !== 'undefined' && !Cloud.can('delete') ? lockedCard(card, 'Supprimer des données', 'Admin et Coach admin') : card('🧹 Supprimer des données', `
@@ -7630,15 +8199,15 @@
                         <summary class="cursor-pointer select-none px-3 py-2.5 font-bold text-rose-700 hover:bg-rose-50 rounded-xl">🗑️ Afficher les possibilités de suppression <span class="font-normal text-xs text-slate-500">(7)</span></summary>
                     <div class="space-y-2 px-2 pb-2">
                         <button onclick="deleteAllPlayers()" class="w-full text-left bg-white hover:bg-rose-50 border border-rose-200 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
-                            <span><b class="text-rose-700">👥 Supprimer tous les joueurs</b><br><span class="text-xs text-slate-500">avec leurs évaluations • les matchs sont conservés</span></span>
+                            <span><b class="text-rose-700">👥 Supprimer tous les joueurs</b><br><span class="text-xs text-slate-500">avec leurs fiches de compétences • les matchs sont conservés</span></span>
                             <span class="text-sm font-bold text-slate-500 whitespace-nowrap">${players.length}</span>
                         </button>
                         <button onclick="deleteAllEvaluations()" class="w-full text-left bg-white hover:bg-rose-50 border border-rose-200 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
-                            <span><b class="text-rose-700">📝 Supprimer toutes les évaluations</b><br><span class="text-xs text-slate-500">les joueurs et les matchs sont conservés</span></span>
+                            <span><b class="text-rose-700">📝 Supprimer toutes les fiches de compétences</b><br><span class="text-xs text-slate-500">les joueurs et les matchs sont conservés</span></span>
                             <span class="text-sm font-bold text-slate-500 whitespace-nowrap">${nbEvals}</span>
                         </button>
                         <button onclick="deleteAllMatches()" class="w-full text-left bg-white hover:bg-rose-50 border border-rose-200 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
-                            <span><b class="text-rose-700">⚽ Supprimer tous les matchs</b><br><span class="text-xs text-slate-500">les joueurs et les évaluations sont conservés</span></span>
+                            <span><b class="text-rose-700">⚽ Supprimer tous les matchs</b><br><span class="text-xs text-slate-500">les joueurs et les fiches de compétences sont conservés</span></span>
                             <span class="text-sm font-bold text-slate-500 whitespace-nowrap">${matches.length}</span>
                         </button>
                         <button onclick="deleteAllTrainings()" class="w-full text-left bg-white hover:bg-rose-50 border border-rose-200 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
@@ -7748,7 +8317,7 @@
         }
 
         const lvlTxt = v => v != null ? `${levelOf(v).emoji} ${fmtN(v)} · ${esc(levelOf(v).label)}` : '—';
-        // Détail des sous-critères de la dernière évaluation (et de la première si même grille)
+        // Détail des sous-critères de la dernière fiche de compétences (et de la première si même grille)
         function evSubsTableHTML(first, last) {
             if (!last || !last.grid || !EVAL_GRIDS[last.grid]) return '';
             const fa = first && first.grid ? first : null;
@@ -7773,7 +8342,7 @@
                             <p class="rpt-muted">Poste(s) : <b>${esc(p.postes.join(', ') || 'à définir')}</b>${p.equipe ? ` — Équipe : <b>${p.equipe}</b>` : ''}${p.annees != null ? ` — <b>${anneesTxt(p.annees)}</b>` : ''}${p.licence ? ` — Licence n° <b>${esc(p.licence)}</b>` : ''}</p>
                             ${detailed && p.tels && p.tels.length ? `<p class="rpt-muted">📞 <b>Téléphones :</b> ${p.tels.map(t => (t.qui ? esc(t.qui) + ' : ' : '') + esc(fmtTel(t.num))).join(' • ')}</p>` : ''}
                             ${detailed && p.parents ? `<p class="rpt-muted" style="white-space:pre-line">👪 <b>Parents :</b> ${esc(p.parents)}</p>` : ''}
-                            <p class="rpt-muted">Matchs joués : <b>${pm.length}</b>${pm.length ? ` (${st.V} V • ${st.N} N • ${st.D} D)` : ''} — Buts : <b>${goalsOfPlayer(p.id)}</b> — Évaluations : <b>${evs.length}</b></p>
+                            <p class="rpt-muted">Matchs joués : <b>${pm.length}</b>${pm.length ? ` (${st.V} V • ${st.N} N • ${st.D} D)` : ''} — Buts : <b>${goalsOfPlayer(p.id)}</b> — Compétences : <b>${evs.length}</b></p>
                             ${last ? `
                             <table>
                                 <tr><th>Axe</th>${first ? `<th>${esc(first.label || fmtDate(first.date))}</th>` : ''}<th>${esc(last.label || fmtDate(last.date))}</th></tr>
@@ -7789,13 +8358,14 @@
             if (detailed && evs.length) {
                 const hk = unionKeys(...evs);
                 h += evSubsTableHTML(first, last);
-                h += `<h3>Historique des évaluations</h3>
+                h += `<h3>Historique des fiches de compétences</h3>
                     <table>
-                        <tr><th>Évaluation</th>${hk.map(k => `<th>${esc(AXES[k].short)}</th>`).join('')}<th>Notes</th></tr>
-                        ${[...evs].reverse().map(e => `<tr><td><b>${esc(e.label || 'Évaluation')}</b><br><span class="rpt-muted">${fmtDate(e.date)}</span></td>${hk.map(k => `<td style="text-align:center">${fmtN(e.scores[k] ?? null)}</td>`).join('')}<td>${evNotesHTML(e, 'rpt-notes rpt-notes-sm')}</td></tr>`).join('')}
+                        <tr><th>Compétences</th>${hk.map(k => `<th>${esc(AXES[k].short)}</th>`).join('')}<th>Notes</th></tr>
+                        ${[...evs].reverse().map(e => `<tr><td><b>${esc(e.label || 'Compétences')}</b><br><span class="rpt-muted">${fmtDate(e.date)}</span></td>${hk.map(k => `<td style="text-align:center">${fmtN(e.scores[k] ?? null)}</td>`).join('')}<td>${evNotesHTML(e, 'rpt-notes rpt-notes-sm')}</td></tr>`).join('')}
                     </table>
                     <p class="rpt-muted" style="margin-top:4px">${esc(LEVELS_TXT)}</p>`;
             }
+            if (detailed) h += sheetsReportHTML(p);
             if (detailed && pm.length) {
                 h += `<h3>Matchs joués</h3>${matchTableHTML([...pm].sort(byDateDescEq), false)}`;
             }
@@ -7920,7 +8490,7 @@
             if (typeof Cloud !== 'undefined' && !Cloud.can('delete')) { Cloud.denied('delete'); return; }
             if (!players.length) { toast('Aucun joueur à supprimer.'); return; }
             const nbE = players.reduce((a, p) => a + p.evaluations.length, 0);
-            if (!confirmTwice(`Supprimer les ${players.length} joueur(s) et leurs ${nbE} évaluation(s) ?\n\nLes matchs sont conservés (les noms des joueurs y restent affichés).`)) return;
+            if (!confirmTwice(`Supprimer les ${players.length} joueur(s) et leurs ${nbE} fiche(s) de compétences ?\n\nLes matchs sont conservés (les noms des joueurs y restent affichés).`)) return;
             matches.forEach(m => m.joueurs.forEach(id => { const p = players.find(x => x.id === id); if (p) { m.noms = m.noms || {}; m.noms[id] = fullName(p); } }));
             compos.forEach(c => c.joueurs.forEach(id => { const p = players.find(x => x.id === id); if (p) { c.noms = c.noms || {}; c.noms[id] = fullName(p); } }));
             players = [];
@@ -7929,15 +8499,15 @@
         function deleteAllEvaluations() {
             if (typeof Cloud !== 'undefined' && !Cloud.can('delete')) { Cloud.denied('delete'); return; }
             const nbE = players.reduce((a, p) => a + p.evaluations.length, 0);
-            if (!nbE) { toast('Aucune évaluation à supprimer.'); return; }
-            if (!confirmTwice(`Supprimer les ${nbE} évaluation(s) de tous les joueurs ?\n\nLes joueurs et les matchs sont conservés.`)) return;
+            if (!nbE) { toast('Aucune fiche de compétences à supprimer.'); return; }
+            if (!confirmTwice(`Supprimer les ${nbE} fiche(s) de compétences de tous les joueurs ?\n\nLes joueurs et les matchs sont conservés.`)) return;
             players.forEach(p => p.evaluations = []);
-            afterDelete('🗑️ Évaluations supprimées');
+            afterDelete('🗑️ Compétences supprimées');
         }
         function deleteAllMatches() {
             if (typeof Cloud !== 'undefined' && !Cloud.can('delete')) { Cloud.denied('delete'); return; }
             if (!matches.length) { toast('Aucun match à supprimer.'); return; }
-            if (!confirmTwice(`Supprimer les ${matches.length} match(s) ?\n\nLes joueurs et leurs évaluations sont conservés.`)) return;
+            if (!confirmTwice(`Supprimer les ${matches.length} match(s) ?\n\nLes joueurs et leurs fiches de compétences sont conservés.`)) return;
             matches = []; dayReports = {};
             afterDelete('🗑️ Matchs supprimés');
         }
@@ -8842,7 +9412,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     ${tile('players', '👥', 'Joueurs', players.length,
-                        players.length ? `<p>${nbEvals} évaluation(s) • radars de progression</p>` : `<p>Créez vos profils de joueurs et suivez leur progression.</p>`,
+                        players.length ? `<p>${nbEvals} fiche(s) de compétences • radars de progression</p>` : `<p>Créez vos profils de joueurs et suivez leur progression.</p>`,
                         'bg-blue-100', act("showView('players');openPlayerForm()", '➕ Nouveau joueur'))}
                     ${tile('fiches', '📋', 'Exercices', exercisesData.length,
                         `<p>Échauffements, coordination, passes, conduite, frappes, combinés, jeux à thème et ${exercisesData.filter(e => e.category === 'gardien' || e.category === 'gbechauf').length} exercices pour le gardien</p>`,
