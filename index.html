@@ -231,7 +231,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.6</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.7</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -1418,6 +1418,11 @@
                 if (isClubWide()) { const c = viewCats().find(x => x.id === st.viewCat); return c ? c.name : ''; }
                 return st.user && st.user.category ? st.user.category.name : '';
             };
+            // Grille d'évaluation imposée à la catégorie dans l'outil d'administration (V1.5.7) ; null = automatique / choix dans l'appli
+            const categoryPalier = () => {
+                if (isClubWide()) { const c = viewCats().find(x => x.id === st.viewCat); return (c && c.palier) || null; }
+                return (st.user && st.user.category && st.user.category.palier) || null;
+            };
             async function loadCategories() {
                 const r = await api('GET', '/api/categories');
                 st.cats = r.categories || [];
@@ -1448,7 +1453,7 @@
             }
 
             return {
-                active, loggedIn, isAdmin, categoryName, clubName, isVisitor, isClubWide, viewCats, switchCategory, loadCategories,
+                active, loggedIn, isAdmin, categoryName, categoryPalier, clubName, isVisitor, isClubWide, viewCats, switchCategory, loadCategories,
                 trainingAuthor, canEditTraining, sync, can, role, roleLabel, blockWrite, denied, start, changed, logout, confirmLogout, syncNow,
                 _submit: submit, _choose: c => afterLogin(c), idleMin, previewPicker, previewClub, previewEnd, previewLogin, previewLoginClose,
                 _debug: () => ({ st, shadow, pendingRemote, status }),
@@ -1461,7 +1466,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.5.6';
+        const APP_VERSION = 'V1.5.7';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1683,8 +1688,9 @@
                             ['📋 Formation & adultes (U14 à Seniors)', 'Ex. : première touche sous pression, lecture du jeu, leadership, force dans les duels…'],
                         ])}
                         ${list([
-                            'La grille est choisie <b>automatiquement</b> d\'après le nom de la catégorie (U9, U15, Seniors…).',
+                            'La grille est choisie <b>automatiquement</b> d\'après le nom de la catégorie : un nom avec <b>U + âge</b> (U9, U15…) suit les âges des grilles ; tout autre nom (Seniors, Réserve, Futsal, Vétérans…) prend <b>Formation & adultes</b>.',
                             'Les comptes <b>Admin</b> et <b>Coach admin</b> peuvent la changer : bandeau <b>📋 Grille d\'évaluation</b> en haut de la liste des joueurs ➔ <b>Changer</b>. Le choix vaut pour toute la catégorie.',
+                            'L\'<b>administrateur</b> peut aussi <b>imposer la grille</b> d\'une catégorie : le bandeau indique alors « fixée par l\'administrateur » et le bouton Changer disparaît.',
                             'L\'<b>administrateur</b> peut personnaliser les grilles de votre club (sous-critères, noms des axes, âges des paliers) : elles arrivent automatiquement sur tous les appareils du club.',
                             'Chaque évaluation <b>garde la grille utilisée</b> ce jour-là ; les anciennes évaluations (5 critères, une note chacun) restent affichées et comparables.',
                         ])}` },
@@ -4880,12 +4886,12 @@
             n = String(n || '');
             const m = n.match(/\bU\s?(\d{1,2})\b/i);
             if (m) { const a = parseInt(m[1], 10), b = gridBounds(); return a <= b.anim ? 'anim' : a <= b.preform ? 'preform' : 'form'; }
-            if (/senior|v[ée]t[ée]ran|loisir|adulte|f[ée]minines? ?s[ée]n/i.test(n)) return 'form';
-            return 'anim';
+            return 'form';            // pas de « U + âge » (Seniors, Réserve, Futsal, Vétérans…) : Formation & adultes (V1.5.7)
         }
         let evalPalier = 'auto';      // réglage de la catégorie (synchronisé) : 'auto' ou un palier
         const palierAuto = () => palierFromName((typeof Cloud !== 'undefined' && Cloud.categoryName && Cloud.categoryName()) || teamName || '');
-        const currentPalier = () => GRID_IDS.includes(evalPalier) ? evalPalier : palierAuto();
+        const adminPalier = () => { const p = typeof Cloud !== 'undefined' && Cloud.categoryPalier ? Cloud.categoryPalier() : null; return GRID_IDS.includes(p) ? p : null; };
+        const currentPalier = () => adminPalier() || (GRID_IDS.includes(evalPalier) ? evalPalier : palierAuto());
         const canSetPalier = () => typeof Cloud === 'undefined' || !Cloud.loggedIn() || Cloud.can('delete');   // Admin et Coach admin
         const avgOf = arr => { const v = (arr || []).filter(x => x >= 1 && x <= MAXLV); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null; };
         const fmtN = v => v == null ? '—' : String(Math.round(v * 10) / 10).replace('.', ',');
@@ -5872,7 +5878,7 @@
 
         // Réglage de la grille de la catégorie (Admin et Coach admin)
         function openPalierPicker() {
-            if (!canSetPalier()) return;
+            if (!canSetPalier() || adminPalier()) return;
             const auto = palierAuto();
             const opt = (v, title, sub) => `<button type="button" onclick="setPalier('${v}')" class="evp-opt ${evalPalier === v ? 'on' : ''}"><b>${title}</b><span>${sub}</span></button>`;
             openPModal(`
@@ -5888,12 +5894,13 @@
                 <button type="button" onclick="closePModal()" class="mt-4 w-full bg-slate-100 hover:bg-slate-200 font-semibold rounded-xl py-2.5 text-slate-700">Fermer</button>`);
         }
         function setPalier(v) {
-            if (!canSetPalier()) return;
+            if (!canSetPalier() || adminPalier()) return;
             evalPalier = GRID_IDS.includes(v) ? v : 'auto';
             persist(); closePModal(); renderPlayers();
             toast(`📋 Grille : ${gridName(currentPalier())}${evalPalier === 'auto' ? ' (automatique)' : ''}`);
         }
         function palierBarHTML() {
+            if (adminPalier()) return `<div class="evp-bar no-print">📋 Grille d'évaluation : <b>${esc(gridName(currentPalier()))}</b> <span class="evp-auto">(fixée par l'administrateur)</span></div>`;
             return `<div class="evp-bar no-print">📋 Grille d'évaluation : <b>${esc(gridName(currentPalier()))}</b>${evalPalier === 'auto' ? ' <span class="evp-auto">(automatique)</span>' : ''}
                 ${canSetPalier() ? `<button type="button" onclick="openPalierPicker()">Changer</button>` : ''}</div>`;
         }
