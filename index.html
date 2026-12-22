@@ -17,6 +17,51 @@
         /* Écusson du club à la place du ballon */
         #hdr-logo.hdr-crest{padding:.2rem;width:3rem;height:3rem;display:flex;align-items:center;justify-content:center}
         #hdr-logo.hdr-crest img{max-width:100%;max-height:100%;object-fit:contain}
+
+        /* Fenêtres : centrées si elles tiennent à l'écran, sinon défilables depuis le haut (jamais coupées) */
+        #pmodal{align-items:flex-start!important}
+        #pmodal > div{margin-top:auto;margin-bottom:auto}
+        /* ===== Évaluations : grilles et sous-critères (V1.5.5) ===== */
+        .evp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:7px 10px;margin-bottom:8px}
+        .evp-bar b{color:#1e293b}.evp-auto{color:#94a3b8}
+        .evp-bar button{margin-left:auto;background:#ecfdf5;color:#047857;font-weight:700;border:1px solid #a7f3d0;border-radius:9px;padding:3px 10px}
+        .evp-opt{display:block;width:100%;text-align:left;border:2px solid #e2e8f0;border-radius:12px;padding:8px 11px;background:#fff}
+        .evp-opt b{display:block;color:#1e293b;font-size:14px}.evp-opt span{font-size:12px;color:#64748b}
+        .evp-opt.on{border-color:#059669;background:#ecfdf5}
+        .evp-detail{margin-top:8px;font-size:12px;color:#475569;line-height:1.45}.evp-detail b{display:block;color:#1e293b;margin-bottom:2px}.evp-detail u{text-decoration:none;font-weight:700;color:#334155}
+        .evf-grid{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px}
+        .evf-grid label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#334155}
+        .evf-grid select{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:9px;padding:5px 8px;font-weight:600;background:#fff}
+        .evf-grid p{font-size:11px;color:#64748b;margin-top:4px}
+        .evf-chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#334155}
+        .evf-tip{font-size:11px;color:#64748b;line-height:1.45}
+        .evf-axis{border:1px solid #e2e8f0;border-radius:12px;padding:6px 9px 8px;position:relative}
+        .evf-axis legend{padding:0 4px;font-size:14px;font-weight:700;color:#1e293b}
+        .evf-opt{font-weight:400;color:#94a3b8;font-size:12px}
+        .evf-avg{margin:0 0 4px}
+        .evf-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #f1f5f9}
+        .evf-quick{border-top:0;background:#f8fafc;border-radius:8px;padding:3px 4px}
+        .evf-lbl{flex:1;min-width:0;font-size:12.5px;color:#334155;line-height:1.25}
+        .evf-quick .evf-lbl{font-weight:700;color:#0f766e;font-size:12px}
+        .evf-btns{display:flex;gap:3px;flex:none}
+        .evf-b{width:30px;height:30px;border-radius:8px;border:2px solid #e2e8f0;background:#fff;font-weight:800;font-size:13px;color:#64748b;padding:0}
+        .evf-na{color:#94a3b8}
+        .evf-b.on{border-color:currentColor}
+        .evf-b.on.evf-na{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
+        .lv1{background:#ffedd5!important;color:#9a3412!important}.lv2{background:#fef9c3!important;color:#854d0e!important}.lv3{background:#ecfccb!important;color:#3f6212!important}
+        .lv4{background:#d1fae5!important;color:#065f46!important}.lv5{background:#dbeafe!important;color:#1e40af!important}
+        .evf-chip{display:inline-block;font-size:12px;font-weight:700;border-radius:9999px;padding:2px 9px}
+        .evf-none{font-size:12px;color:#94a3b8;font-style:italic}
+        .evf-notes{display:grid;gap:8px}
+        .evf-notes label{display:block;font-size:13px;font-weight:700;color:#334155}
+        .evf-notes textarea{display:block;margin-top:3px;width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:7px 10px;font-size:13px;font-weight:400}
+        .evs-list{margin-top:6px;border-top:1px dashed #e2e8f0;padding-top:4px}
+        .evs-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#475569;padding:2px 0}
+        .evs-v{white-space:nowrap;color:#94a3b8}.evs-v s{color:#94a3b8}
+        .evs-n{display:inline-block;min-width:20px;text-align:center;border-radius:6px;padding:0 4px;font-weight:800}
+        .evn{margin-top:6px;font-size:12px;color:#475569;line-height:1.4}.evn p{margin-top:2px}.evn b{color:#334155}
+        .evn-box{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px 9px}
+        @media (max-width:420px){.evf-b{width:27px;height:29px;font-size:12px}.evf-btns{gap:2px}.evf-lbl{font-size:12px}}
 </style>
     
     <style>
@@ -97,6 +142,11 @@
         .rpt-radar { width: 250px; flex: 0 0 250px; }
         .rpt-radar svg { width: 100%; height: auto; }
         .rpt-muted { color: #475569; font-size: 11px; margin: 2px 0; }
+        .rpt-notes { font-size: 11px; color: #334155; margin-top: 5px; }
+        .rpt-notes p { margin: 1px 0; }
+        .rpt-notes-sm { font-size: 10px; margin: 0; }
+        .rpt-subs td, .rpt-subs th { font-size: 10.5px; padding: 2px 6px; }
+        .rpt-subs .rpt-axis td { background: #f1f5f9; font-weight: 700; font-size: 11px; }
         .rpt-legend { font-size: 10px; color: #475569; text-align: center; margin: 0; }
         .rpt-dash { display: inline-block; width: 16px; border-top: 2px dashed #64748b; vertical-align: middle; }
         .rpt-fill { display: inline-block; width: 14px; height: 8px; background: rgba(16,185,129,.4); border: 2px solid #059669; vertical-align: middle; }
@@ -181,7 +231,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.4</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.5.6</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -564,6 +614,7 @@
                 for (const [coll, [get]] of Object.entries(ARRAYS)) (get() || []).forEach(x => { if (x && x.id != null) out.set(coll + SEP + x.id, x); });
                 for (const [coll, [get]] of Object.entries(MAPS)) Object.entries(get() || {}).forEach(([k, v]) => out.set(coll + SEP + k, v));
                 if (teamName) out.set('meta' + SEP + 'teamName', teamName);
+                if (GRID_IDS.includes(evalPalier)) out.set('meta' + SEP + 'evalPalier', evalPalier);   // grille d'évaluation de la catégorie
                 return out;
             }
             const localCount = () => players.length + matches.length + trainings.length + compos.length + formations.length + myExercises.length;
@@ -584,6 +635,8 @@
                     set(m);
                 } else if (coll === 'meta' && id === 'teamName') {
                     teamName = data === null ? '' : String(data);
+                } else if (coll === 'meta' && id === 'evalPalier') {
+                    evalPalier = GRID_IDS.includes(data) ? data : 'auto';
                 }
             }
 
@@ -633,7 +686,7 @@
                 trainingOwners = {}; saveOwners();
                 for (const [, [, set]] of Object.entries(ARRAYS)) set([]);
                 for (const [, [, set]] of Object.entries(MAPS)) set({});
-                teamName = '';
+                teamName = ''; evalPalier = 'auto';
                 sharedExercises = []; saveShared();
                 shadow = {}; saveShadow();
                 st.rev = 0; saveSt();
@@ -697,6 +750,19 @@
                 try { localStorage.setItem(THEME_KEY, JSON.stringify(t)); } catch (e) {}
                 if (preview) return;            // aperçu d'un autre club en cours : ses couleurs restent affichées
                 ClubTheme.apply(t);
+            }
+
+            // ---------- Grilles d'évaluation du club (V1.5.6) ----------
+            async function checkGrids() {
+                const k = st.user && st.user.club;
+                if (!k) return;
+                const v = k.gridsV || 0;
+                if (clubGrids && clubGrids.clubId === k.id && clubGrids.v === v) return;
+                let def = null;
+                if (v) { const r = await api('GET', '/api/club?grids=1'); def = r.grids || null; }
+                clubGrids = { clubId: k.id, v, def };
+                try { localStorage.setItem(CLUB_GRIDS_KEY, JSON.stringify(clubGrids)); } catch (e) {}
+                try { if (currentView === 'players') renderPlayers(); } catch (e) {}
             }
 
             function handleAuthError(e) {
@@ -847,6 +913,7 @@
                     await push();
                     await pull();
                     checkTheme().catch(() => {});
+                    checkGrids().catch(() => {});
                     if (preview) previewRefresh().catch(() => {});   // aperçu : suit les changements faits dans l'outil d'administration
                     lastSync = new Date(); lastError = '';
                     setStatus(pendingCount() ? 'pending' : 'ok');
@@ -1394,7 +1461,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.5.4';
+        const APP_VERSION = 'V1.5.6';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1567,7 +1634,7 @@
                 // =========================== LES ONGLETS ===========================
                 { id: 'players', view: 'players', group: 'Les onglets', icon: '👥', title: 'Joueurs',
                   sum: `L'onglet <b>Joueurs</b> est le fichier de votre effectif : une fiche par enfant avec ses postes, son équipe, les coordonnées des parents, ses matchs et buts, et ses <b>évaluations</b> qui dessinent un radar de progression.`,
-                  can: [['➕', 'Ajouter un joueur', 'ajout'], ['🔍', 'Retrouver un joueur (recherche, équipes)', 'trouver'], ['🪪', 'Consulter la fiche d\'un joueur', 'fiche'], ['📞', 'Appeler un parent en un geste', 'appel'], ['📝', 'Évaluer un joueur', 'eval'], ['📊', 'Suivre la progression (radar)', 'radar'], ['✏️', 'Modifier ou supprimer un joueur', 'modif'], ['🖨️', 'Imprimer la liste ou une fiche', 'impr']],
+                  can: [['➕', 'Ajouter un joueur', 'ajout'], ['🔍', 'Retrouver un joueur (recherche, équipes)', 'trouver'], ['🪪', 'Consulter la fiche d\'un joueur', 'fiche'], ['📞', 'Appeler un parent en un geste', 'appel'], ['📝', 'Évaluer un joueur', 'eval'], ['📋', 'Grilles d\'évaluation selon l\'âge', 'grilles'], ['📊', 'Suivre la progression (radar)', 'radar'], ['✏️', 'Modifier ou supprimer un joueur', 'modif'], ['🖨️', 'Imprimer la liste ou une fiche', 'impr']],
                   tasks: [
                     { id: 'ajout', t: 'Ajouter un joueur', h: `
                         ${steps([
@@ -1600,29 +1667,38 @@
                     { id: 'eval', t: 'Évaluer un joueur', h: `
                         ${steps([
                             `Ouvrez la fiche du joueur, puis dans 📊 Progression touchez ${B.main('➕ Nouvelle évaluation')}.`,
-                            `Le <b>Nom</b> de l'évaluation est proposé automatiquement (ex. « Octobre 2026 ») ; vérifiez la <b>Date</b>.`,
-                            `Pour chacun des <b>5 critères</b>, touchez le niveau observé :<br>${B.choice('🌱 1 · En apprentissage')} ${B.choice('📈 2 · En progrès')} ${B.choice('🔜 3 · Presque acquis', true)} ${B.choice('✅ 4 · Acquis')} ${B.choice('🏆 5 · Champion / Déjà à l\'aise')}`,
-                            `Ajoutez un <b>commentaire</b> si besoin, puis ${B.save()}.`,
+                            `Le <b>Nom</b> de l'évaluation est proposé automatiquement (ex. « Octobre 2026 ») ; vérifiez la <b>Date</b>. La <b>📋 Grille</b> est celle de la catégorie (voir « Grilles selon l'âge »).`,
+                            `Chaque <b>axe</b> (Conduite, Passe, Frappe, Vision, Esprit d'équipe, Physique et, pour un gardien, Gardien) contient <b>3 ou 4 sous-critères</b>. Pour chacun, touchez le niveau observé de <b>1 à 5</b>, ou <b>–</b> s'il n'a pas été observé (il ne compte pas) :<br>${B.choice('🌱 1 · En apprentissage')} ${B.choice('📈 2 · En progrès')} ${B.choice('🔜 3 · Presque acquis', true)} ${B.choice('✅ 4 · Acquis')} ${B.choice('🏆 5 · Champion / Déjà à l\'aise')}`,
+                            `<b>⚡ Tout l'axe</b> note d'un coup tous les sous-critères d'un axe : ajustez ensuite ceux qui diffèrent. C'est le plus rapide sur téléphone.`,
+                            `La <b>note de l'axe</b> est la <b>moyenne</b> de ses sous-critères notés (ex. 3,4 ➔ 🔜 Presque acquis) ; elle s'affiche en direct.`,
+                            `Remplissez si besoin <b>💪 Points forts</b>, <b>🔧 À améliorer</b> et <b>🎯 Objectif pour la prochaine période</b>, puis ${B.save()}.`,
                         ])}
-                        ${legend([
-                            ['1. Conduite de balle & Dribble', 'Avancer avec le ballon proche du pied et changer de direction.'],
-                            ['2. Passe & Contrôle', 'Stopper la balle et la donner à un coéquipier à courte distance.'],
-                            ['3. Tir & Frappe', 'Cadrer sa frappe et mettre de la force pour marquer.'],
-                            ['4. Prise d\'information / Vision', 'Lever la tête quand il a le ballon, plutôt que regarder ses pieds.'],
-                            ['5. Esprit d\'équipe & Écoute', 'Respect des consignes, encouragement des copains, assiduité.'],
-                        ])}
+                        ${tip('Les 5 premiers axes sont obligatoires (au moins un sous-critère noté) ; Physique et Gardien sont facultatifs. Pour un joueur qui n\'est pas gardien, cochez « 🧤 Évaluer aussi comme gardien » si besoin.')}
                         ${tip('Évaluez en début de saison (octobre) puis en fin de saison (juin) : la progression saute aux yeux sur le radar.')}` },
+                    { id: 'grilles', t: 'Grilles selon l\'âge', h: `
+                        <p>Les <b>axes</b> sont les mêmes pour toutes les catégories (on suit un joueur d'une saison à l'autre) ; les <b>sous-critères</b> sont adaptés à l'âge, en 3 paliers :</p>
+                        ${legend([
+                            ['📋 Foot animation (U6 à U9)', 'Ex. : garde le ballon près du pied, ose le 1 contre 1, lève la tête, coordination…'],
+                            ['📋 Préformation (U10 à U13)', 'Ex. : conduite tête levée, contrôle orienté, démarquage, endurance…'],
+                            ['📋 Formation & adultes (U14 à Seniors)', 'Ex. : première touche sous pression, lecture du jeu, leadership, force dans les duels…'],
+                        ])}
+                        ${list([
+                            'La grille est choisie <b>automatiquement</b> d\'après le nom de la catégorie (U9, U15, Seniors…).',
+                            'Les comptes <b>Admin</b> et <b>Coach admin</b> peuvent la changer : bandeau <b>📋 Grille d\'évaluation</b> en haut de la liste des joueurs ➔ <b>Changer</b>. Le choix vaut pour toute la catégorie.',
+                            'L\'<b>administrateur</b> peut personnaliser les grilles de votre club (sous-critères, noms des axes, âges des paliers) : elles arrivent automatiquement sur tous les appareils du club.',
+                            'Chaque évaluation <b>garde la grille utilisée</b> ce jour-là ; les anciennes évaluations (5 critères, une note chacun) restent affichées et comparables.',
+                        ])}` },
                     { id: 'radar', t: 'Suivre la progression (radar)', h: `
                         ${list([
                             'Le <b>radar</b> superpose deux évaluations : choisissez-les dans <b>AVANT</b> et <b>MAINTENANT</b>. On compare l\'enfant à lui-même, jamais aux autres.',
-                            '<b>🎯 Critère par critère</b> (à déplier) détaille l\'évolution de chaque critère.',
-                            `<b>🗓️ Évaluations</b> liste toutes les évaluations ; chacune a ses boutons ${B.isoft('fa-pen')} (modifier) et ${B.isoft('fa-trash', true)} (supprimer).`,
-                            'Dans la liste des joueurs, les lettres rappellent les critères : <b>C</b> Conduite • <b>P</b> Passe • <b>F</b> Frappe • <b>V</b> Vision • <b>E</b> Esprit d\'équipe.',
+                            '<b>🎯 Critère par critère</b> (à déplier) détaille chaque axe : moyenne, évolution (▲ / ▼) et la note de chaque sous-critère (ancienne note barrée si elle a changé), puis les points forts, à améliorer et l\'objectif.',
+                            `<b>🗓️ Évaluations</b> liste toutes les évaluations ; chacune a ses boutons ${B.isoft('fa-pen')} (modifier) et ${B.isoft('fa-trash', true)} (supprimer). Modifier une ancienne évaluation la passe à la nouvelle grille (ses notes sont reprises sur chaque sous-critère).`,
+                            'Dans la liste des joueurs, les lettres rappellent les axes : <b>C</b> Conduite • <b>P</b> Passe • <b>F</b> Frappe • <b>V</b> Vision • <b>E</b> Esprit d\'équipe • <b>Ph</b> Physique • <b>G</b> Gardien.',
                         ])}` },
                     { id: 'modif', t: 'Modifier ou supprimer un joueur', h: `
                         <p>Dans la fiche du joueur : ${B.tiles([TILE.mod])} ouvre le même formulaire qu'à la création ; ${B.tiles([TILE.del])} supprime le joueur <b>et ses évaluations</b>, après confirmation. Ses matchs sont conservés.</p>` },
                     { id: 'impr', t: 'Imprimer', h: `
-                        <p>${B.print()} en haut de l'onglet imprime la <b>liste des joueurs</b> (filtrée selon l'équipe choisie). ${B.tiles([TILE.prt])} dans une fiche imprime la <b>fiche complète</b> du joueur avec son radar.</p>` },
+                        <p>${B.print()} en haut de l'onglet imprime la <b>liste des joueurs</b> (filtrée selon l'équipe choisie). ${B.tiles([TILE.prt])} dans une fiche imprime la <b>fiche complète</b> du joueur : radar, notes par axe (première et dernière évaluation), détail des sous-critères, points forts / à améliorer / objectif et historique de toutes les évaluations.</p>` },
                   ] },
 
                 { id: 'exercises', view: 'fiches', group: 'Les onglets', icon: '📋', title: 'Exercices',
@@ -4722,6 +4798,102 @@
             { v: 5, label: "Champion / Déjà à l'aise", emoji: '🏆', cls: 'bg-blue-100 text-blue-800 border-blue-300' }
         ];
         const MAXLV = LEVELS.length; // 5 niveaux
+        // ---------- Grilles d'évaluation (V1.5.5) ----------
+        // Les mêmes axes pour toutes les catégories ; des sous-critères adaptés à l'âge (3 paliers).
+        // Chaque sous-critère : 1 à 5 ou « non observé » ; note de l'axe = moyenne des sous-critères notés.
+        // ⚠️ Ne pas modifier le texte d'une grille existante : créer une nouvelle version (v) si besoin.
+        const AXES = {
+            conduite: { short: 'Conduite', ini: 'C', icon: '⚽', label: 'Conduite de balle & Dribble' },
+            passe:    { short: 'Passe', ini: 'P', icon: '🎯', label: 'Passe & Contrôle' },
+            tir:      { short: 'Frappe', ini: 'F', icon: '🥅', label: 'Tir & Finition' },
+            vision:   { short: 'Vision', ini: 'V', icon: '👀', label: 'Vision & Tactique' },
+            equipe:   { short: "Esprit d'équipe", ini: 'E', icon: '🤝', label: "Mental & Esprit d'équipe" },
+            physique: { short: 'Physique', ini: 'Ph', icon: '🏃', label: 'Physique' },
+            gardien:  { short: 'Gardien', ini: 'G', icon: '🧤', label: 'Gardien de but' },
+        };
+        const AXIS_ORDER = ['conduite', 'passe', 'tir', 'vision', 'equipe', 'physique', 'gardien'];
+        const LEGACY_KEYS = ['conduite', 'passe', 'tir', 'vision', 'equipe'];   // 5 axes d'origine (obligatoires)
+        const OPTIONAL_AXES = ['physique', 'gardien'];
+        const EVAL_GRIDS = {
+            anim: { name: 'Foot animation', ages: 'U6 à U9', v: 1,
+                labels: { tir: 'Tir & Frappe', vision: "Prise d'information / Vision", equipe: "Esprit d'équipe & Écoute", physique: 'Motricité' },
+                subs: {
+                    conduite: ['Garde le ballon près du pied en avançant', 'Change de direction et de rythme avec le ballon', 'Utilise ses deux pieds', 'Ose et réussit le 1 contre 1 (feinte, dribble)'],
+                    passe:    ['Arrête le ballon (contrôle)', 'Passe courte précise (intérieur du pied)', 'Dose la force de sa passe', 'Passe au bon moment, sans garder le ballon trop longtemps'],
+                    tir:      ['Cadre sa frappe', 'Frappe avec force (coup de pied du lacet)', 'Frappe vite, sans trop préparer', 'Ose tirer quand il est en position'],
+                    vision:   ['Lève la tête avec le ballon', "Repère le coéquipier libre ou l'espace libre", 'Se démarque, sans faire la « grappe » autour du ballon', 'Comprend quand attaquer et quand défendre (revient aider)'],
+                    equipe:   ['Écoute et applique les consignes', 'Respecte et encourage coéquipiers, adversaires et arbitre', 'Assiduité et ponctualité', 'Envie et effort, ne baisse pas les bras après une erreur'],
+                    physique: ['Coordination (courir, sauter, enchaîner)', 'Équilibre', 'Vitesse de réaction', 'Agilité (changements de direction sans ballon)'],
+                    gardien:  ['Attrape le ballon (prise de balle)', 'Se jette sans peur', 'Relance à la main'],
+                } },
+            preform: { name: 'Préformation', ages: 'U10 à U13', v: 1,
+                labels: {},
+                subs: {
+                    conduite: ['Conduite tête levée', 'Feintes et crochets', 'Utilise son pied faible', 'Élimine en 1 contre 1'],
+                    passe:    ['Contrôle orienté', 'Passe courte et moyenne précise', 'Passe dans la course du partenaire', 'Jeu à une ou deux touches'],
+                    tir:      ['Précision de la frappe', 'Frappe de près et de loin', 'Frappe en mouvement', 'Sang-froid face au gardien'],
+                    vision:   ["Prise d'information avant de recevoir", 'Démarquage et appels de balle', 'Placement selon le poste', 'Repli et effort défensif'],
+                    equipe:   ['Concentration', 'Fair-play', 'Entraide et communication', 'Réaction après une erreur'],
+                    physique: ['Vitesse', 'Agilité et appuis', 'Endurance', 'Coordination avec ballon'],
+                    gardien:  ['Prise de balle', 'Placement', 'Plongeon', 'Relance au pied'],
+                } },
+            form: { name: 'Formation & adultes', ages: 'U14 à Seniors', v: 1,
+                labels: {},
+                subs: {
+                    conduite: ['Conduite à haute vitesse', 'Dribble en espace réduit', 'Maîtrise du pied faible', 'Protection du ballon'],
+                    passe:    ['Première touche sous pression', 'Jeu long et jeu croisé', 'Passe qui casse les lignes', 'Qualité technique sous pression'],
+                    tir:      ['Finition des deux pieds', 'Jeu de tête', 'Frappe de loin', 'Efficacité devant le but'],
+                    vision:   ['Lecture du jeu', 'Vitesse de prise de décision', 'Respect du bloc et des rôles', 'Coups de pied arrêtés'],
+                    equipe:   ['Leadership', 'Gestion de la pression', 'Capacité à être coaché', 'Exigence et constance'],
+                    physique: ['Vitesse et accélération', 'Endurance', 'Force dans les duels', 'Détente'],
+                    gardien:  ['Prise de balle', 'Sorties aériennes', 'Jeu au pied', 'Organisation de la défense'],
+                } },
+        };
+        const GRID_IDS = ['anim', 'preform', 'form'];
+        // Grilles propres au club (éditées dans l'outil d'administration, V1.5.6) : { bounds: {anim, preform}, grids: {palier: {labels, subs}} }
+        const CLUB_GRIDS_KEY = 'cdf_club_grids';
+        let clubGrids = null;     // { clubId, v, def }  (def = null : grilles d'origine)
+        try { clubGrids = JSON.parse(localStorage.getItem(CLUB_GRIDS_KEY) || 'null'); } catch (e) { clubGrids = null; }
+        const DEFAULT_BOUNDS = { anim: 9, preform: 13 };
+        const gridBounds = () => (clubGrids && clubGrids.def && clubGrids.def.bounds) || DEFAULT_BOUNDS;
+        const gridAges = id => { const b = gridBounds(); return id === 'anim' ? `U6 à U${b.anim}` : id === 'preform' ? `U${b.anim + 1} à U${b.preform}` : `U${b.preform + 1} à Seniors`; };
+        // Définition en vigueur d'un palier : celle du club si elle existe, sinon celle de l'appli
+        function gridDef(id) {
+            const base = EVAL_GRIDS[id]; if (!base) return null;
+            const c = clubGrids && clubGrids.def && clubGrids.def.grids && clubGrids.def.grids[id];
+            const labels = {}, subs = {};
+            AXIS_ORDER.forEach(k => {
+                labels[k] = (c && c.labels && c.labels[k]) || base.labels[k] || AXES[k].label;
+                subs[k] = (c && Array.isArray(c.subs && c.subs[k]) && c.subs[k].length) ? c.subs[k] : base.subs[k];
+            });
+            return { name: base.name, ages: gridAges(id), labels, subs, custom: !!c };
+        }
+        const gridName = id => EVAL_GRIDS[id] ? `${EVAL_GRIDS[id].name} (${gridAges(id)})` : 'Grille d\'origine (5 critères)';
+        const axisLabel = (k, gridId) => (gridDef(gridId) || { labels: {} }).labels[k] || AXES[k].label;
+        // Pour une évaluation : noms enregistrés avec elle (copie), sinon ceux de la grille d'origine
+        const evAxisLabel = (e, k) => (e && e.axl && e.axl[k]) || (e && EVAL_GRIDS[e.grid] && EVAL_GRIDS[e.grid].labels[k]) || AXES[k].label;
+        const evSubLabels = (e, k) => (e && e.lbl && Array.isArray(e.lbl[k]) && e.lbl[k]) || (e && EVAL_GRIDS[e.grid] && EVAL_GRIDS[e.grid].subs[k]) || [];
+        // Note d'un sous-critère d'une autre évaluation, retrouvé par son intitulé
+        const evSubValue = (e, k, label) => { if (!e || !e.subs || !e.subs[k]) return null; const i = evSubLabels(e, k).indexOf(label); return i >= 0 ? (e.subs[k][i] ?? null) : null; };
+        // Palier proposé d'après le nom de la catégorie (U9, U15, Seniors…)
+        function palierFromName(n) {
+            n = String(n || '');
+            const m = n.match(/\bU\s?(\d{1,2})\b/i);
+            if (m) { const a = parseInt(m[1], 10), b = gridBounds(); return a <= b.anim ? 'anim' : a <= b.preform ? 'preform' : 'form'; }
+            if (/senior|v[ée]t[ée]ran|loisir|adulte|f[ée]minines? ?s[ée]n/i.test(n)) return 'form';
+            return 'anim';
+        }
+        let evalPalier = 'auto';      // réglage de la catégorie (synchronisé) : 'auto' ou un palier
+        const palierAuto = () => palierFromName((typeof Cloud !== 'undefined' && Cloud.categoryName && Cloud.categoryName()) || teamName || '');
+        const currentPalier = () => GRID_IDS.includes(evalPalier) ? evalPalier : palierAuto();
+        const canSetPalier = () => typeof Cloud === 'undefined' || !Cloud.loggedIn() || Cloud.can('delete');   // Admin et Coach admin
+        const avgOf = arr => { const v = (arr || []).filter(x => x >= 1 && x <= MAXLV); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null; };
+        const fmtN = v => v == null ? '—' : String(Math.round(v * 10) / 10).replace('.', ',');
+        // Axes notés dans une évaluation (anciennes évaluations : les 5 critères d'origine)
+        const evKeys = ev => !ev ? [] : ev.grid ? AXIS_ORDER.filter(k => ev.scores && ev.scores[k] != null) : LEGACY_KEYS;
+        const unionKeys = (...evs) => { const u = AXIS_ORDER.filter(k => evs.some(e => e && evKeys(e).includes(k))); return u.length ? u : LEGACY_KEYS; };
+        const sameGrid = (a, b) => !!(a && b && a.grid && a.grid === b.grid && (a.gv || 1) === (b.gv || 1));
+
         const LEVELS_TXT = LEVELS.map(l => `${l.v} = ${l.label}`).join(' • ');
 
         // Conversion des anciennes évaluations (échelle 1-4) vers l'échelle 1-5
@@ -4729,7 +4901,8 @@
         const OLD_TO_NEW = { 1: 1, 2: 2, 3: 4, 4: 5 };
         function migrateEval(ev) {
             if (ev.echelle === MAXLV) return false;
-            CRITERIA.forEach(c => { ev.scores[c.key] = OLD_TO_NEW[ev.scores[c.key]] || 1; });
+            if (ev.grid) { ev.echelle = MAXLV; return false; }
+            LEGACY_KEYS.forEach(k => { ev.scores[k] = OLD_TO_NEW[ev.scores[k]] || 1; });
             ev.echelle = MAXLV;
             return true;
         }
@@ -4755,7 +4928,7 @@
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
         const fmtDate = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleDateString('fr-FR'); };
-        const levelOf = v => LEVELS.find(l => l.v === v);
+        const levelOf = v => LEVELS.find(l => l.v === Math.min(MAXLV, Math.max(1, Math.round(v || 1))));   // moyennes (3,4) ➔ niveau arrondi
         const sortedEvals = p => [...(p.evaluations || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
         const fullName = p => `${p.prenom} ${p.nom || ''}`.trim();
 
@@ -4784,6 +4957,7 @@
                     logAllCompos();
                     trainings = sanitizeTrainings(data.trainings);
                     teamName = cleanTeamName(data.teamName);
+                    evalPalier = GRID_IDS.includes(data.evalPalier) ? data.evalPalier : 'auto';
                     meta = { lastChange: data.lastChange || null, lastExport: data.lastExport || null };
                 }
             } catch (e) {
@@ -4796,7 +4970,7 @@
             if (changed) meta.lastChange = new Date().toISOString();
             if (!storageOK) return;
             try {
-                localStorage.setItem(STORE_KEY, JSON.stringify({ players, matches, trainings, compos, formations, selLog, dayReports, teamName, ...meta }));
+                localStorage.setItem(STORE_KEY, JSON.stringify({ players, matches, trainings, compos, formations, selLog, dayReports, teamName, evalPalier, ...meta }));
             } catch (e) {
                 storageOK = false;
                 toast("⚠️ Enregistrement impossible sur cet appareil : pensez à exporter !");
@@ -4845,7 +5019,7 @@
         // ---------- Export / Import ----------
         function buildExport() {
             return JSON.stringify({ app: 'coach-foot-u9', appVersion: APP_VERSION, copyright: COPYRIGHT, type: 'sauvegarde-complete', version: 3, exportedAt: new Date().toISOString(),
-                settings: { ficheCategory: currentCategory, matchFilters: { ...mf } }, teamName, players, matches, trainings, compos, formations, selLog, dayReports }, null, 2);
+                settings: { ficheCategory: currentCategory, matchFilters: { ...mf } }, teamName, evalPalier, players, matches, trainings, compos, formations, selLog, dayReports }, null, 2);
         }
         function exportFileName() { return `coachdefoot-sauvegarde-${FILE_VERSION}-${todayISO()}.json`; }
 
@@ -4921,16 +5095,38 @@
                 parents: String(p.parents || '').trim().slice(0, 1000),
                 tels: (Array.isArray(p.tels) ? p.tels : []).map(t => ({ qui: String(t && t.qui || '').trim().slice(0, 30), num: String(t && t.num || '').trim().slice(0, 25) })).filter(t => t.num).slice(0, 2),
                 createdAt: p.createdAt || new Date().toISOString(),
-                evaluations: (Array.isArray(p.evaluations) ? p.evaluations : []).map(ev => {
-                    const scores = {};
-                    const newScale = ev?.echelle === MAXLV;
-                    CRITERIA.forEach(c => {
-                        const v = parseInt(ev?.scores?.[c.key], 10);
-                        scores[c.key] = newScale ? (v >= 1 && v <= MAXLV ? v : 1) : (OLD_TO_NEW[v] || 1);
-                    });
-                    return { id: String(ev.id || uid()), date: String(ev.date || todayISO()).slice(0, 10), label: String(ev.label || '').slice(0, 40), scores, comment: String(ev.comment || '').slice(0, 500), echelle: MAXLV };
-                })
+                evaluations: (Array.isArray(p.evaluations) ? p.evaluations : []).map(sanitizeEval)
             }));
+        }
+
+        // Évaluation : nouvelle grille (sous-critères, moyennes recalculées) ou ancienne (5 notes)
+        function sanitizeEval(ev) {
+            ev = ev || {};
+            const txt = (v, n = 500) => String(v || '').slice(0, n);
+            const base = { id: String(ev.id || uid()), date: String(ev.date || todayISO()).slice(0, 10), label: txt(ev.label, 40),
+                comment: txt(ev.comment), forts: txt(ev.forts), ameliorer: txt(ev.ameliorer), objectif: txt(ev.objectif), echelle: MAXLV };
+            const g = EVAL_GRIDS[ev.grid];
+            if (g) {
+                const subs = {}, scores = {}, lbl = {}, axl = {};
+                AXIS_ORDER.forEach(k => {
+                    const own = Array.isArray(ev.lbl && ev.lbl[k]) ? ev.lbl[k].map(t => String(t || '').slice(0, 90)).filter(Boolean).slice(0, 6) : null;
+                    const labels = own && own.length ? own : g.subs[k];
+                    const src = Array.isArray(ev.subs && ev.subs[k]) ? ev.subs[k] : [];
+                    const arr = labels.map((_, i) => { const v = parseInt(src[i], 10); return v >= 1 && v <= MAXLV ? v : null; });
+                    if (arr.some(x => x != null)) {
+                        subs[k] = arr; scores[k] = avgOf(arr);
+                        if (own && own.length) lbl[k] = own;
+                        if (ev.axl && ev.axl[k]) axl[k] = String(ev.axl[k]).slice(0, 40);
+                    }
+                });
+                if (LEGACY_KEYS.every(k => scores[k] != null)) return { ...base, grid: ev.grid, gv: g.v, subs, scores, ...(Object.keys(lbl).length ? { lbl } : {}), ...(Object.keys(axl).length ? { axl } : {}) };
+            }
+            const scores = {}, newScale = ev.echelle === MAXLV;
+            LEGACY_KEYS.forEach(k => {
+                const v = parseInt(ev.scores && ev.scores[k], 10);
+                scores[k] = newScale ? (v >= 1 && v <= MAXLV ? v : 1) : (OLD_TO_NEW[v] || 1);
+            });
+            return { ...base, scores };
         }
 
         function handleImportFile(input) {
@@ -4953,6 +5149,7 @@
                         selLog: sanitizeSelLog(Array.isArray(data) ? null : data.selLog),
                         dayReports: sanitizeDayReports(Array.isArray(data) ? null : data.dayReports),
                         teamName: cleanTeamName(Array.isArray(data) ? '' : data.teamName),
+                        evalPalier: !Array.isArray(data) && GRID_IDS.includes(data.evalPalier) ? data.evalPalier : '',
                         settings: (!Array.isArray(data) && data.settings && typeof data.settings === 'object') ? data.settings : null
                     };
                     if (!imported.players.length && !imported.matches.length && !imported.trainings.length) throw new Error('vide');
@@ -5015,6 +5212,7 @@
                 selLog = imported.selLog || {};
                 dayReports = imported.dayReports || {};
                 teamName = imported.teamName || '';
+                if (imported.evalPalier) evalPalier = imported.evalPalier;
                 logAllCompos();
                 const st = imported.settings;
                 if (st) { // réglages restaurés avec l'état complet
@@ -5076,7 +5274,7 @@
             const big = !opts.mini;
             const W = big ? 430 : 120, H = big ? 290 : 110;
             const cx = W / 2, cy = big ? 152 : 57, R = big ? 100 : 36;
-            const n = CRITERIA.length;
+            const KEYS = unionKeys(evA, evB), n = KEYS.length;
             const pt = (i, r) => {
                 const a = (-90 + i * 360 / n) * Math.PI / 180;
                 return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
@@ -5084,16 +5282,17 @@
             let s = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Diagramme radar">`;
             // anneaux 1..4
             for (let lv = MAXLV; lv >= 1; lv--) {
-                const ring = CRITERIA.map((_, i) => pt(i, R * lv / MAXLV).join(',')).join(' ');
+                const ring = KEYS.map((_, i) => pt(i, R * lv / MAXLV).join(',')).join(' ');
                 s += `<polygon points="${ring}" fill="${lv % 2 ? '#f8fafc' : '#f1f5f9'}" stroke="#cbd5e1" stroke-width="1"/>`;
                 if (big) { const [lx, ly] = pt(0, R * lv / MAXLV); s += `<text x="${lx + 4}" y="${ly + 3}" font-size="9" fill="#94a3b8">${lv}</text>`; }
             }
-            CRITERIA.forEach((c, i) => {
+            KEYS.forEach((k, i) => {
+                const c = AXES[k];
                 const [x, y] = pt(i, R);
                 s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#cbd5e1" stroke-width="1"/>`;
                 if (!big) { // initiale du critère (C, P, F, V, E)
                     const [lx, ly] = pt(i, R + 10);
-                    s += `<text x="${lx}" y="${ly + 3.5}" font-size="10" font-weight="700" fill="#475569" text-anchor="middle"><title>${esc(c.label)}</title>${esc(c.short[0])}</text>`;
+                    s += `<text x="${lx}" y="${ly + 3.5}" font-size="10" font-weight="700" fill="#475569" text-anchor="middle"><title>${esc(c.label)}</title>${esc(c.ini)}</text>`;
                 }
                 if (big) {
                     const [lx, ly] = pt(i, R + 16);
@@ -5103,7 +5302,7 @@
             });
             const poly = (ev, stroke, fill, dash) => {
                 if (!ev) return '';
-                const pts = CRITERIA.map((c, i) => pt(i, R * (ev.scores[c.key] || 0) / MAXLV));
+                const pts = KEYS.map((k, i) => pt(i, R * (ev.scores[k] || 0) / MAXLV));
                 let out = `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${big ? 2.5 : 1.8}" ${dash ? 'stroke-dasharray="5,4"' : ''}/>`;
                 if (big) pts.forEach(([x, y]) => out += `<circle cx="${x}" cy="${y}" r="3.5" fill="${stroke}" stroke="white" stroke-width="1"/>`);
                 return out;
@@ -5201,7 +5400,8 @@
                     </div>` :
                   !list.length ? `${teamsUsed ? teamTabs() : ''}<p class="text-center text-slate-500 py-8">Aucun joueur trouvé.</p>` : `
                     ${teamsUsed ? teamTabs() : ''}
-                    <p class="text-[11px] text-slate-500 mb-2 text-center sm:text-left">📊 Radar : ${CRITERIA.map(c => `<b class="text-slate-700">${esc(c.short[0])}</b> ${esc(c.short)}`).join(' • ')}</p>
+                    ${palierBarHTML()}
+                    <p class="text-[11px] text-slate-500 mb-2 text-center sm:text-left">📊 Radar : ${AXIS_ORDER.map(k => `<b class="text-slate-700">${esc(AXES[k].ini)}</b> ${esc(AXES[k].short)}`).join(' • ')}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         ${list.map(p => {
                             const evs = sortedEvals(p); const last = evs[evs.length - 1];
@@ -5344,25 +5544,32 @@
                     <details ${critOpen ? 'open' : ''} ontoggle="critOpen=this.open" class="bg-white rounded-2xl border border-slate-200 shadow-sm">
                         <summary class="cursor-pointer select-none px-4 py-3 font-bold font-fun text-lg text-slate-800">🎯 Critère par critère</summary>
                         <div class="space-y-2.5 px-4 pb-4">
-                            ${CRITERIA.map(c => {
-                                const b = evB.scores[c.key], a = evA ? evA.scores[c.key] : null;
-                                const lb = levelOf(b);
-                                const trend = a == null ? '' : b > a ? `<span class="text-emerald-600 font-bold" title="En progrès">▲ +${b - a}</span>` : b < a ? `<span class="text-rose-500 font-bold" title="En baisse">▼ ${b - a}</span>` : `<span class="text-slate-400">=</span>`;
+                            <p class="text-[11px] text-slate-500">📋 ${esc(gridName(evB.grid))}${evA && evA.grid !== evB.grid ? ` • comparée avec : ${esc(gridName(evA.grid))} (moyennes par axe)` : ''}</p>
+                            ${unionKeys(evA, evB).map(k => {
+                                const c = AXES[k];
+                                const b = evB.scores[k] ?? null, a = evA ? (evA.scores[k] ?? null) : null;
+                                const d = a != null && b != null ? Math.round((b - a) * 10) / 10 : null;
+                                const trend = d == null ? '' : d > 0 ? `<span class="text-emerald-600 font-bold" title="En progrès">▲ +${fmtN(d)}</span>` : d < 0 ? `<span class="text-rose-500 font-bold" title="En baisse">▼ ${fmtN(d)}</span>` : `<span class="text-slate-400">=</span>`;
+                                const subsB = evB.grid && evB.subs ? evB.subs[k] : null;
                                 return `
                                 <div class="border border-slate-100 rounded-xl p-2.5 bg-slate-50">
                                     <div class="flex items-start justify-between gap-2">
                                         <div class="min-w-0">
-                                            <div class="font-semibold text-sm text-slate-800">${esc(c.label)}</div>
-                                            <div class="text-[11px] text-slate-500 italic">${esc(c.cat)}</div>
+                                            <div class="font-semibold text-sm text-slate-800">${c.icon} ${esc(evB.grid ? evAxisLabel(evB, k) : evAxisLabel(evA, k))}</div>
                                         </div>
                                         <div class="text-xs whitespace-nowrap">${trend}</div>
                                     </div>
                                     <div class="mt-1.5 flex items-center gap-2 flex-wrap">
-                                        ${a != null && a !== b ? `<span class="text-[11px] px-2 py-0.5 rounded-full border bg-white text-slate-500 line-through decoration-slate-300">${levelOf(a).emoji} ${esc(levelOf(a).label)}</span><span class="text-slate-400 text-xs">➔</span>` : ''}
-                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${lb.cls}">${lb.emoji} ${esc(lb.label)}</span>
+                                        ${a != null && a !== b ? `<span class="text-[11px] px-2 py-0.5 rounded-full border bg-white text-slate-500 line-through decoration-slate-300">${levelOf(a).emoji} ${fmtN(a)}</span><span class="text-slate-400 text-xs">➔</span>` : ''}
+                                        ${b != null ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${levelOf(b).cls}">${levelOf(b).emoji} ${fmtN(b)} · ${esc(levelOf(b).label)}</span>` : '<span class="text-[11px] text-slate-400">non évalué</span>'}
                                     </div>
+                                    ${subsB ? `<div class="evs-list">${evSubLabels(evB, k).map((t, j) => {
+                                        const vb = subsB[j], va = evA && evA.grid ? evSubValue(evA, k, t) : null;
+                                        return `<div class="evs-row"><span>${esc(t)}</span><span class="evs-v">${va != null && va !== vb ? `<s>${va}</s> ➔ ` : ''}${vb != null ? `<b class="evs-n lv${vb}">${vb}</b>` : '<i>–</i>'}</span></div>`;
+                                    }).join('')}</div>` : ''}
                                 </div>`;
                             }).join('')}
+                            ${evNotesHTML(evB, 'evn evn-box')}
                         </div>
                     </details>` : ''}
                 </div>
@@ -5387,10 +5594,11 @@
                                         <button onclick="deleteEval('${e.id}')" class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600" title="Supprimer"><i class="fas fa-trash text-xs"></i></button>
                                     </div>
                                 </div>
+                                <div class="text-[11px] text-slate-500 mt-1">📋 ${esc(gridName(e.grid))}</div>
                                 <div class="flex flex-wrap gap-1 mt-2">
-                                    ${CRITERIA.map(c => `<span class="text-[11px] px-2 py-0.5 rounded-full border ${levelOf(e.scores[c.key]).cls}">${esc(c.short)} : ${e.scores[c.key]}</span>`).join('')}
+                                    ${evKeys(e).map(k => `<span class="text-[11px] px-2 py-0.5 rounded-full border ${levelOf(e.scores[k]).cls}">${esc(AXES[k].short)} : ${fmtN(e.scores[k])}</span>`).join('')}
                                 </div>
-                                ${e.comment ? `<p class="text-xs text-slate-600 mt-2 italic">💬 ${esc(e.comment)}</p>` : ''}
+                                ${evNotesHTML(e)}
                             </div>`).join('')}
                     </div>
                 </div>` : ''}
@@ -5523,65 +5731,135 @@
         }
 
         // ---------- Évaluations ----------
+        // Brouillon de l'évaluation en cours de saisie (les boutons modifient evDraft sans recharger le formulaire)
+        let evDraft = null;
         function openEvalForm(evId) {
             const p = players.find(x => x.id === currentPlayerId);
             const now = new Date();
-            const e = evId ? p.evaluations.find(x => x.id === evId)
-                           : { label: `${MOIS[now.getMonth()]} ${now.getFullYear()}`, date: todayISO(), scores: {}, comment: '' };
+            const src = evId ? p.evaluations.find(x => x.id === evId) : null;
+            evDraft = {
+                id: evId || '', srcId: evId || '',
+                label: src ? (src.label || '') : `${MOIS[now.getMonth()]} ${now.getFullYear()}`,
+                date: src ? src.date : todayISO(),
+                grid: src && EVAL_GRIDS[src.grid] ? src.grid : currentPalier(),
+                subs: {}, labels: {}, axl: {}, forts: src ? (src.forts || '') : '', ameliorer: src ? (src.ameliorer || '') : '', objectif: src ? (src.objectif || '') : '',
+                comment: src ? (src.comment || '') : '',
+                gk: (p.postes || []).includes('Gardien') || !!(src && src.scores && src.scores.gardien != null),
+            };
+            fillDraftSubs();
+            renderEvalForm();
+        }
+        function fillDraftSubs() {
+            const p = players.find(x => x.id === currentPlayerId);
+            const src = evDraft.srcId ? p.evaluations.find(x => x.id === evDraft.srcId) : null;
+            const g = gridDef(evDraft.grid);
+            const keepOwn = !!(src && src.grid === evDraft.grid);   // on modifie une évaluation : on garde ses propres sous-critères
+            AXIS_ORDER.forEach(k => {
+                const own = keepOwn && src.subs && Array.isArray(src.subs[k]) ? evSubLabels(src, k) : null;
+                evDraft.labels[k] = own && own.length ? own.slice() : g.subs[k].slice();
+                evDraft.axl[k] = keepOwn && src.subs && src.subs[k] ? evAxisLabel(src, k) : g.labels[k];
+                const n = evDraft.labels[k].length;
+                if (own && own.length) evDraft.subs[k] = Array.from({ length: n }, (_, i) => src.subs[k][i] || null);
+                else if (src && !src.grid && LEGACY_KEYS.includes(k) && src.scores && src.scores[k] != null) evDraft.subs[k] = Array(n).fill(Math.round(src.scores[k]));   // ancienne évaluation : note reprise sur chaque sous-critère
+                else evDraft.subs[k] = Array(n).fill(null);
+            });
+        }
+        function evSetGrid(id) {
+            if (!EVAL_GRIDS[id]) return;
+            evDraft.grid = id; fillDraftSubs(); renderEvalForm();
+        }
+        const evAvgBadge = avg => avg == null ? '<span class="evf-none">non noté</span>'
+            : `<span class="evf-chip lv${Math.round(avg)}">${levelOf(avg).emoji} ${fmtN(avg)} · ${esc(levelOf(avg).label.split(' /')[0])}</span>`;
+        function evBtnCls(cur, v) { return 'evf-b' + (v == null ? ' evf-na' : '') + (cur === v ? (v == null ? ' on' : ' on lv' + v) : ''); }
+        function evBtns(k, j, cur) {
+            return [1, 2, 3, 4, 5].map(v => `<button type="button" data-a="${k}" data-i="${j}" data-v="${v}" class="${evBtnCls(cur, v)}" onclick="evSet('${k}',${j},${v})" title="${esc(LEVELS[v - 1].label)}">${v}</button>`).join('')
+                + `<button type="button" data-a="${k}" data-i="${j}" data-v="" class="${evBtnCls(cur, null)}" onclick="evSet('${k}',${j},null)" title="Non observé (ne compte pas)">–</button>`;
+        }
+        function evAxisHTML(k, i) {
+            const vals = evDraft.subs[k];
+            return `
+                <fieldset class="evf-axis" data-axis="${k}">
+                    <legend>${AXES[k].icon} ${i + 1}. ${esc(evDraft.axl[k])}${OPTIONAL_AXES.includes(k) ? ' <span class="evf-opt">(facultatif)</span>' : ''}</legend>
+                    <div class="evf-avg" id="evf-avg-${k}">${evAvgBadge(avgOf(vals))}</div>
+                    <div class="evf-row evf-quick"><span class="evf-lbl">⚡ Tout l'axe</span><span class="evf-btns">${[1, 2, 3, 4, 5].map(v => `<button type="button" class="evf-b" onclick="evQuick('${k}',${v})" title="Noter tous les sous-critères ${v}">${v}</button>`).join('')}<button type="button" class="evf-b evf-na" onclick="evQuick('${k}',null)" title="Tout effacer">–</button></span></div>
+                    ${evDraft.labels[k].map((t, j) => `<div class="evf-row"><span class="evf-lbl">${esc(t)}</span><span class="evf-btns">${evBtns(k, j, vals[j])}</span></div>`).join('')}
+                </fieldset>`;
+        }
+        function evUpdateAxis(k) {
+            document.querySelectorAll(`#evf [data-a="${k}"]`).forEach(b => {
+                const j = +b.dataset.i, v = b.dataset.v === '' ? null : +b.dataset.v;
+                b.className = evBtnCls(evDraft.subs[k][j], v);
+            });
+            const a = document.getElementById('evf-avg-' + k); if (a) a.innerHTML = evAvgBadge(avgOf(evDraft.subs[k]));
+            document.getElementById('eval-error')?.classList.add('hidden');
+        }
+        function evSet(k, j, v) { evDraft.subs[k][j] = v; evUpdateAxis(k); }
+        function evQuick(k, v) { evDraft.subs[k] = evDraft.subs[k].map(() => v); evUpdateAxis(k); }
+        function evToggleGk(on) { evDraft.gk = on; renderEvalForm(); }
+
+        function renderEvalForm() {
+            const p = players.find(x => x.id === currentPlayerId);
+            const keys = AXIS_ORDER.filter(k => k !== 'gardien' || evDraft.gk);
+            const box = document.getElementById('pmodal-content'), scroll = box && box.closest('.overflow-y-auto') ? box.closest('.overflow-y-auto').scrollTop : 0;
             openPModal(`
-                <h3 class="text-xl font-bold font-fun text-slate-800">${evId ? '✏️ Modifier l\'évaluation' : '📝 Nouvelle évaluation'}</h3>
-                <p class="text-sm text-slate-500 mb-4">${esc(fullName(p))}</p>
-                <form onsubmit="saveEvalForm(event, '${evId || ''}')" class="space-y-4">
+                <h3 class="text-xl font-bold font-fun text-slate-800">${evDraft.id ? '✏️ Modifier l\'évaluation' : '📝 Nouvelle évaluation'}</h3>
+                <p class="text-sm text-slate-500 mb-3">${esc(fullName(p))}</p>
+                <form id="evf" onsubmit="saveEvalForm(event)" class="space-y-3">
                     <div class="grid grid-cols-2 gap-2">
                         <label class="text-sm font-semibold text-slate-700">Nom
-                            <input name="label" value="${esc(e.label)}" maxlength="40" placeholder="ex. Novembre" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <input name="label" value="${esc(evDraft.label)}" oninput="evDraft.label=this.value" maxlength="40" placeholder="ex. Novembre" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </label>
                         <label class="text-sm font-semibold text-slate-700">Date
-                            <input name="date" type="date" value="${esc(e.date)}" required class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                            <input name="date" type="date" value="${esc(evDraft.date)}" oninput="evDraft.date=this.value" required class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
                         </label>
                     </div>
-                    ${CRITERIA.map((c, i) => `
-                        <fieldset class="border border-slate-200 rounded-xl p-3">
-                            <legend class="px-1 text-sm font-bold text-slate-800">${i + 1}. ${esc(c.label)} <span class="font-normal italic text-slate-500 text-xs">(${esc(c.cat)})</span></legend>
-                            <p class="text-[11px] text-slate-500 mb-2">${esc(c.desc)}</p>
-                            <div class="grid grid-cols-2 gap-1.5">
-                                ${LEVELS.map(l => `
-                                    <label class="cursor-pointer ${l.v === MAXLV ? 'col-span-2' : ''}">
-                                        <input type="radio" name="${c.key}" value="${l.v}" ${e.scores[c.key] === l.v ? 'checked' : ''} class="peer sr-only">
-                                        <span class="block text-center text-xs font-semibold border-2 border-slate-200 rounded-lg px-1.5 py-2 text-slate-600 peer-checked:${l.cls.split(' ').join(' peer-checked:')} peer-checked:border-current">
-                                            ${l.emoji} ${l.v} · ${esc(l.label)}
-                                        </span>
-                                    </label>`).join('')}
-                            </div>
-                        </fieldset>`).join('')}
-                    <label class="block text-sm font-semibold text-slate-700">Commentaire <span class="font-normal text-slate-500">(facultatif)</span>
-                        <textarea name="comment" rows="2" maxlength="500" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" placeholder="Ex. : de gros progrès sur le pied gauche !">${esc(e.comment)}</textarea>
-                    </label>
-                    <p id="eval-error" class="text-xs text-rose-600 hidden">Choisissez un niveau pour chacun des 5 critères.</p>
+                    <div class="evf-grid">
+                        <label>📋 Grille
+                            <select onchange="evSetGrid(this.value)">${GRID_IDS.map(id => `<option value="${id}" ${id === evDraft.grid ? 'selected' : ''}>${esc(gridName(id))}</option>`).join('')}</select>
+                        </label>
+                        <p>Proposée d'après la catégorie. Changer de grille efface les notes saisies dans ce formulaire.</p>
+                    </div>
+                    ${(p.postes || []).includes('Gardien') ? '' : `<label class="evf-chk"><input type="checkbox" ${evDraft.gk ? 'checked' : ''} onchange="evToggleGk(this.checked)"> 🧤 Évaluer aussi comme gardien</label>`}
+                    <p class="evf-tip">Touchez <b>1 à 5</b> pour chaque sous-critère, ou <b>–</b> s'il n'a pas été observé (il ne compte pas). <b>⚡ Tout l'axe</b> note d'un coup tous les sous-critères : ajustez ensuite ceux qui diffèrent.<br>${LEVELS.map(l => `${l.v} = ${l.emoji} ${esc(l.label.split(' /')[0])}`).join(' • ')}</p>
+                    ${keys.map((k, i) => evAxisHTML(k, i)).join('')}
+                    <div class="evf-notes">
+                        <label>💪 Points forts<textarea rows="2" maxlength="500" oninput="evDraft.forts=this.value" placeholder="Ex. : très bonne conduite de balle, toujours motivé">${esc(evDraft.forts)}</textarea></label>
+                        <label>🔧 À améliorer<textarea rows="2" maxlength="500" oninput="evDraft.ameliorer=this.value" placeholder="Ex. : lever la tête avant de passer">${esc(evDraft.ameliorer)}</textarea></label>
+                        <label>🎯 Objectif pour la prochaine période<textarea rows="2" maxlength="500" oninput="evDraft.objectif=this.value" placeholder="Ex. : utiliser le pied gauche en match">${esc(evDraft.objectif)}</textarea></label>
+                        ${evDraft.comment ? `<label>💬 Commentaire (ancienne évaluation)<textarea rows="2" maxlength="500" oninput="evDraft.comment=this.value">${esc(evDraft.comment)}</textarea></label>` : ''}
+                    </div>
+                    <p id="eval-error" class="text-xs text-rose-600 hidden"></p>
                     <div class="flex gap-2">
                         <button type="button" onclick="closePModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 font-semibold rounded-xl py-2.5 text-slate-700">Annuler</button>
                         <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-2.5">Enregistrer</button>
                     </div>
                 </form>`);
+            const box2 = document.getElementById('pmodal-content'), sc = box2 && box2.closest('.overflow-y-auto');
+            if (sc && scroll) sc.scrollTop = scroll;
         }
 
-        function saveEvalForm(ev, evId) {
+        function saveEvalForm(ev) {
             ev.preventDefault();
-            const f = ev.target;
-            const scores = {};
-            for (const c of CRITERIA) {
-                const r = f.querySelector(`input[name="${c.key}"]:checked`);
-                if (!r) {
-                    document.getElementById('eval-error').classList.remove('hidden');
-                    f.querySelector(`input[name="${c.key}"]`).closest('fieldset').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    return;
-                }
-                scores[c.key] = parseInt(r.value, 10);
+            const missing = LEGACY_KEYS.filter(k => avgOf(evDraft.subs[k]) == null);
+            if (missing.length) {
+                const err = document.getElementById('eval-error');
+                err.textContent = `Notez au moins un sous-critère pour : ${missing.map(k => evDraft.axl[k]).join(', ')}.`;
+                err.classList.remove('hidden');
+                document.querySelector(`#evf fieldset[data-axis="${missing[0]}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
             }
             const p = players.find(x => x.id === currentPlayerId);
-            const data = { date: f.date.value, label: f.label.value.trim(), scores, comment: f.comment.value.trim(), echelle: MAXLV };
-            if (evId) {
-                Object.assign(p.evaluations.find(x => x.id === evId), data);
+            const g = EVAL_GRIDS[evDraft.grid], subs = {}, scores = {}, lbl = {}, axl = {};
+            AXIS_ORDER.forEach(k => {
+                if (k === 'gardien' && !evDraft.gk) return;
+                const a = evDraft.subs[k];
+                if (a && a.some(x => x != null)) { subs[k] = a.slice(); scores[k] = avgOf(a); lbl[k] = evDraft.labels[k].slice(); axl[k] = evDraft.axl[k]; }
+            });   // l'évaluation garde une copie de ses sous-critères : modifier une grille ne la change pas
+            const data = { date: evDraft.date || todayISO(), label: String(evDraft.label || '').trim().slice(0, 40), grid: evDraft.grid, gv: g.v, subs, scores, lbl, axl,
+                forts: evDraft.forts.trim().slice(0, 500), ameliorer: evDraft.ameliorer.trim().slice(0, 500), objectif: evDraft.objectif.trim().slice(0, 500),
+                comment: String(evDraft.comment || '').trim().slice(0, 500), echelle: MAXLV };
+            if (evDraft.id) {
+                Object.assign(p.evaluations.find(x => x.id === evDraft.id), data);
             } else {
                 const e = { id: uid(), ...data };
                 p.evaluations.push(e);
@@ -5590,6 +5868,39 @@
             }
             persist(); closePModal(); renderPlayers();
             toast('✅ Évaluation enregistrée');
+        }
+
+        // Réglage de la grille de la catégorie (Admin et Coach admin)
+        function openPalierPicker() {
+            if (!canSetPalier()) return;
+            const auto = palierAuto();
+            const opt = (v, title, sub) => `<button type="button" onclick="setPalier('${v}')" class="evp-opt ${evalPalier === v ? 'on' : ''}"><b>${title}</b><span>${sub}</span></button>`;
+            openPModal(`
+                <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">📋 Grille d'évaluation de la catégorie</h3>
+                <p class="text-sm text-slate-500 mb-3">Les axes sont les mêmes pour toutes les catégories ; les sous-critères sont adaptés à l'âge. Le choix vaut pour tous les coachs de la catégorie. Les évaluations déjà faites gardent leur grille.${clubGrids && clubGrids.def ? ' <b>Grilles personnalisées par votre club.</b>' : ''}</p>
+                <div class="space-y-2">
+                    ${opt('auto', '🔄 Automatique', `D'après le nom de la catégorie : <b>${esc(gridName(auto))}</b>`)}
+                    ${GRID_IDS.map(id => opt(id, '📋 ' + esc(gridName(id)), esc(gridDef(id).subs.conduite.slice(0, 2).join(' · ')) + '…')).join('')}
+                </div>
+                <details class="mt-3 text-sm"><summary class="cursor-pointer font-semibold text-slate-700">Voir tous les sous-critères</summary>
+                    ${GRID_IDS.map(id => `<div class="evp-detail"><b>${esc(gridName(id))}</b>${AXIS_ORDER.map(k => `<div><u>${AXES[k].icon} ${esc(axisLabel(k, id))}</u> : ${esc(gridDef(id).subs[k].join(' · '))}</div>`).join('')}</div>`).join('')}
+                </details>
+                <button type="button" onclick="closePModal()" class="mt-4 w-full bg-slate-100 hover:bg-slate-200 font-semibold rounded-xl py-2.5 text-slate-700">Fermer</button>`);
+        }
+        function setPalier(v) {
+            if (!canSetPalier()) return;
+            evalPalier = GRID_IDS.includes(v) ? v : 'auto';
+            persist(); closePModal(); renderPlayers();
+            toast(`📋 Grille : ${gridName(currentPalier())}${evalPalier === 'auto' ? ' (automatique)' : ''}`);
+        }
+        function palierBarHTML() {
+            return `<div class="evp-bar no-print">📋 Grille d'évaluation : <b>${esc(gridName(currentPalier()))}</b>${evalPalier === 'auto' ? ' <span class="evp-auto">(automatique)</span>' : ''}
+                ${canSetPalier() ? `<button type="button" onclick="openPalierPicker()">Changer</button>` : ''}</div>`;
+        }
+        // Zones de texte d'une évaluation (et commentaire des anciennes évaluations)
+        function evNotesHTML(e, cls = 'evn') {
+            const z = [['💪 Points forts', e.forts], ['🔧 À améliorer', e.ameliorer], ['🎯 Objectif', e.objectif], ['💬', e.comment]].filter(x => x[1]);
+            return z.length ? `<div class="${cls}">${z.map(([t, v]) => `<p><b>${t}</b> ${esc(v)}</p>`).join('')}</div>` : '';
         }
 
         function deleteEval(evId) {
@@ -6095,7 +6406,7 @@
         }
 
 
-        const FILE_VERSION = 'V1_5_4';   // version écrite dans les noms de fichiers
+        const FILE_VERSION = 'V1_5_6';   // version écrite dans les noms de fichiers
         const COPYRIGHT = '© 2026 FERRONI R. – CoachDeFoot. Tous droits réservés. Reproduction et diffusion interdites sans autorisation de l\'auteur.';
         // =====================================================================
         //   ÉQUIPES DU WEEK-END : composer son équipe à l'avance
@@ -7429,7 +7740,18 @@
             window.print();
         }
 
-        const lvlTxt = v => v ? `${levelOf(v).emoji} ${v} · ${esc(levelOf(v).label)}` : '—';
+        const lvlTxt = v => v != null ? `${levelOf(v).emoji} ${fmtN(v)} · ${esc(levelOf(v).label)}` : '—';
+        // Détail des sous-critères de la dernière évaluation (et de la première si même grille)
+        function evSubsTableHTML(first, last) {
+            if (!last || !last.grid || !EVAL_GRIDS[last.grid]) return '';
+            const fa = first && first.grid ? first : null;
+            return `<h3>Détail des sous-critères — ${esc(last.label || fmtDate(last.date))}</h3>
+                <table class="rpt-subs">
+                    <tr><th>Sous-critère</th>${fa ? `<th>${esc(fa.label || fmtDate(fa.date))}</th>` : ''}<th>${esc(last.label || fmtDate(last.date))}</th></tr>
+                    ${evKeys(last).map(k => `<tr class="rpt-axis"><td colspan="${fa ? 3 : 2}">${AXES[k].icon} ${esc(evAxisLabel(last, k))} — moyenne <b>${fmtN(last.scores[k])}</b>${fa && fa.scores[k] != null ? ` (avant ${fmtN(fa.scores[k])})` : ''}</td></tr>`
+                        + evSubLabels(last, k).map((t, j) => `<tr><td>${esc(t)}</td>${fa ? `<td style="text-align:center">${evSubValue(fa, k, t) ?? '–'}</td>` : ''}<td style="text-align:center"><b>${last.subs[k] && last.subs[k][j] != null ? last.subs[k][j] : '–'}</b></td></tr>`).join('')).join('')}
+                </table>`;
+        }
 
         function playerReportHTML(p, detailed) {
             const evs = sortedEvals(p);
@@ -7447,20 +7769,23 @@
                             <p class="rpt-muted">Matchs joués : <b>${pm.length}</b>${pm.length ? ` (${st.V} V • ${st.N} N • ${st.D} D)` : ''} — Buts : <b>${goalsOfPlayer(p.id)}</b> — Évaluations : <b>${evs.length}</b></p>
                             ${last ? `
                             <table>
-                                <tr><th>Critère</th>${first ? `<th>${esc(first.label || fmtDate(first.date))}</th>` : ''}<th>${esc(last.label || fmtDate(last.date))}</th></tr>
-                                ${CRITERIA.map(c => `<tr><td>${esc(c.label)}</td>${first ? `<td>${lvlTxt(first.scores[c.key])}</td>` : ''}<td><b>${lvlTxt(last.scores[c.key])}</b></td></tr>`).join('')}
+                                <tr><th>Axe</th>${first ? `<th>${esc(first.label || fmtDate(first.date))}</th>` : ''}<th>${esc(last.label || fmtDate(last.date))}</th></tr>
+                                ${unionKeys(first, last).map(k => `<tr><td>${AXES[k].icon} ${esc(last.grid ? evAxisLabel(last, k) : evAxisLabel(first, k))}</td>${first ? `<td>${lvlTxt(first.scores[k])}</td>` : ''}<td><b>${lvlTxt(last.scores[k])}</b></td></tr>`).join('')}
                             </table>
-                            ${last.comment ? `<p class="rpt-muted" style="margin-top:6px">💬 ${esc(last.comment)}</p>` : ''}`
+                            <p class="rpt-muted" style="margin-top:3px">📋 ${esc(gridName(last.grid))} — note de l'axe = moyenne de ses sous-critères</p>
+                            ${evNotesHTML(last, 'rpt-notes')}`
                             : `<p class="rpt-muted"><i>Pas encore évalué.</i></p>`}
                         </div>
                         ${last ? `<div class="rpt-radar">${radarSVG(first, last)}
                             <p class="rpt-legend">${first ? `<span class="rpt-dash"></span> ${esc(first.label || fmtDate(first.date))} &nbsp; ` : ''}<span class="rpt-fill"></span> ${esc(last.label || fmtDate(last.date))}</p></div>` : ''}
                     </div>`;
             if (detailed && evs.length) {
+                const hk = unionKeys(...evs);
+                h += evSubsTableHTML(first, last);
                 h += `<h3>Historique des évaluations</h3>
                     <table>
-                        <tr><th>Évaluation</th>${CRITERIA.map(c => `<th>${esc(c.short)}</th>`).join('')}<th>Commentaire</th></tr>
-                        ${[...evs].reverse().map(e => `<tr><td><b>${esc(e.label || 'Évaluation')}</b><br><span class="rpt-muted">${fmtDate(e.date)}</span></td>${CRITERIA.map(c => `<td style="text-align:center">${e.scores[c.key]}</td>`).join('')}<td>${esc(e.comment)}</td></tr>`).join('')}
+                        <tr><th>Évaluation</th>${hk.map(k => `<th>${esc(AXES[k].short)}</th>`).join('')}<th>Notes</th></tr>
+                        ${[...evs].reverse().map(e => `<tr><td><b>${esc(e.label || 'Évaluation')}</b><br><span class="rpt-muted">${fmtDate(e.date)}</span></td>${hk.map(k => `<td style="text-align:center">${fmtN(e.scores[k] ?? null)}</td>`).join('')}<td>${evNotesHTML(e, 'rpt-notes rpt-notes-sm')}</td></tr>`).join('')}
                     </table>
                     <p class="rpt-muted" style="margin-top:4px">${esc(LEVELS_TXT)}</p>`;
             }
