@@ -1679,7 +1679,7 @@
                   sum: `Ce qui a changé à chaque mise à jour de CoachDeFoot (version actuelle : <b>${APP_VERSION}</b>). Après une mise à jour, ce résumé s'affiche une fois à l'ouverture.`,
                   can: [], get tasks() { try { return News.helpNewsTasks(); } catch (e) { return []; } } },
                 { id: 'messages', group: 'Quoi de neuf', icon: '📢', title: 'Messages',
-                  sum: `Les informations envoyées par l'administrateur à votre club. Chacune s'affiche une fois, puis reste ici pendant sa durée d'affichage. Un message <b>🔴 important</b> est aussi épinglé en haut de l'accueil.`,
+                  sum: `Les informations de l'administrateur de CoachDeFoot sur l'application et son fonctionnement (maintenance, problème connu, conseil…). Chacune s'affiche une fois, puis reste ici pendant sa durée d'affichage. Un message <b>🔴 important</b> est aussi épinglé en haut de l'accueil.`,
                   can: [], get tasks() { try { return News.helpMsgTasks(); } catch (e) { return []; } } },
                 // =========================== POUR COMMENCER ===========================
                 { id: 'start', group: 'Pour commencer', icon: '🚀', title: 'Bien démarrer',
@@ -6598,7 +6598,7 @@
         const RELEASE_NOTES = [
             { v: '1.7.0', date: '2026-12-30', items: [
                 { who: 'all', t: '🆕 <b>Cette fenêtre</b> : à chaque mise à jour, un résumé de ce qui a changé. Vous la retrouvez dans l\'aide (?) ➔ <b>Nouveautés</b>.' },
-                { who: 'all', t: '📢 <b>Messages</b> : l\'administrateur peut vous envoyer une information (entraînement annulé, rappel…). Elle s\'affiche une fois, puis reste lisible dans l\'aide ➔ <b>Messages</b>. Un message <b>important</b> est aussi épinglé en haut de l\'accueil.' },
+                { who: 'all', t: '📢 <b>Messages</b> : l\'administrateur de CoachDeFoot peut vous informer sur l\'application (maintenance prévue, problème connu, conseil d\'utilisation…). Elle s\'affiche une fois, puis reste lisible dans l\'aide ➔ <b>Messages</b>. Un message <b>important</b> est aussi épinglé en haut de l\'accueil.' },
                 { who: 'admin', t: '🛠️ Outil d\'administration : nouvel onglet <b>📢 Messages</b> (clubs et rôles visés, période d\'affichage, important, aperçu, « vu par »).' },
             ] },
             { v: '1.6.1', date: '2026-12-28', items: [
