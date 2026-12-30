@@ -46,6 +46,30 @@
         .evf-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid #f1f5f9}
         .evf-quick{border-top:0;background:#f8fafc;border-radius:8px;padding:3px 4px}
         .evf-lbl{flex:1;min-width:0;font-size:12.5px;color:#334155;line-height:1.25}
+        /* ===== Nouveautés et messages (V1.7.0) ===== */
+        #nw-ov{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.72);display:flex;align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto;animation:nwIn .2s ease}
+        @keyframes nwIn{from{opacity:0}to{opacity:1}}
+        .nw-card{background:#fff;border-radius:1.25rem;max-width:520px;width:100%;margin:auto 0;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+        .nw-imp{outline:3px solid #f43f5e}
+        .nw-head{display:flex!important;align-items:center;gap:.8rem;padding:1rem 1.1rem!important}
+        .nw-head h2{margin:0;font-family:Fredoka,ui-sans-serif,system-ui,sans-serif;font-size:1.3rem;font-weight:700;white-space:normal!important;display:block!important}
+        .nw-head p{margin:.1rem 0 0;font-size:.8rem;opacity:.9}
+        .nw-ic{font-size:2rem;line-height:1}
+        .nw-body{padding:1rem 1.15rem;max-height:60vh;overflow-y:auto;color:#1e293b;font-size:.92rem;line-height:1.5}
+        .nw-v+.nw-v{margin-top:.9rem;padding-top:.8rem;border-top:1px solid #e2e8f0}
+        .nw-vh{font-weight:800;color:#047857;margin-bottom:.35rem}.nw-vh span{font-weight:500;color:#64748b;font-size:.8rem}
+        .nw-body ul{margin:0;padding-left:1.1rem}.nw-body li{margin:.3rem 0}
+        .nw-t{margin:0 0 .5rem;font-size:1.1rem;font-weight:800;color:#0f172a}
+        .nw-msg{white-space:normal;word-wrap:break-word}
+        .nw-foot-note{margin:.9rem 0 0;font-size:.75rem;color:#64748b}
+        .nw-acts{display:flex;justify-content:flex-end;gap:.5rem;padding:.8rem 1.1rem;border-top:1px solid #e2e8f0;background:#f8fafc}
+        .nw-ok{background:#059669;color:#fff;font-weight:800;padding:.6rem 1.2rem;border-radius:.8rem}.nw-ok:hover{background:#047857}
+        .nw-sec{background:#fff;border:1px solid #cbd5e1;color:#334155;font-weight:700;padding:.6rem 1rem;border-radius:.8rem}
+        #nw-banner{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+        .nw-ban{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:#fff1f2;border:2px solid #fda4af;border-radius:1rem;padding:.7rem .9rem;color:#881337}
+        .nw-ban:hover{background:#ffe4e6}.nw-ban-i{font-size:1.3rem}
+        .nw-ban-t{flex:1;min-width:0;display:flex;flex-direction:column}.nw-ban-t span{font-size:.8rem;color:#9f1239;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .nw-ban-go{font-weight:800;font-size:.8rem;background:#e11d48;color:#fff;border-radius:.6rem;padding:.3rem .7rem}
         /* ===== Fiches d'évaluation (V1.6.0) ===== */
         .shb{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#f1f5f9;color:#475569;vertical-align:1px}
         .shb-club{background:#ede9fe;color:#5b21b6}.shb-cat{background:#e0f2fe;color:#075985}
@@ -276,7 +300,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.6.1</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.7.0</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -831,6 +855,30 @@
                 try { if (currentView === 'players') renderPlayers(); } catch (e) {}
             }
 
+            // ---------- Messages de l'administrateur et nouveautés vues (V1.7.0) ----------
+            const MSG_KEY = 'cdf_messages';
+            let msgCache = (() => { try { return JSON.parse(localStorage.getItem(MSG_KEY) || 'null') || { uid: null, v: -1, list: [] }; } catch (e) { return { uid: null, v: -1, list: [] }; } })();
+            const cleanMsg = m => (m && Number.isInteger(m.id) && m.id > 0) ? { id: m.id, title: String(m.title || '').slice(0, 80), body: String(m.body || '').slice(0, 2000),
+                important: !!m.important, startsAt: String(m.startsAt || ''), endsAt: String(m.endsAt || ''), from: String(m.from || '').slice(0, 60), seen: !!m.seen } : null;
+            async function checkMessages(force) {
+                if (!st.user) return;
+                const v = st.user.msgV || 0, uid = st.user.id;
+                if (!force && msgCache.uid === uid && msgCache.v === v) return;
+                const r = v ? await api('GET', '/api/messages') : { messages: [] };
+                msgCache = { uid, v, list: (r.messages || []).map(cleanMsg).filter(Boolean) };
+                try { localStorage.setItem(MSG_KEY, JSON.stringify(msgCache)); } catch (e) {}
+            }
+            const messages = () => (st.user && msgCache.uid === st.user.id ? msgCache.list : []);
+            async function messagesSeen(ids) {
+                msgCache.list.forEach(m => { if (ids.includes(m.id)) m.seen = true; });
+                try { localStorage.setItem(MSG_KEY, JSON.stringify(msgCache)); } catch (e) {}
+                if (loggedIn() && navigator.onLine) await api('POST', '/api/messages/seen', { ids });
+            }
+            async function markVersionSeen(v) {
+                await api('POST', '/api/me/seen-version', { version: v });
+                if (st.user) { st.user.seenVersion = v; saveSt(); }
+            }
+
             // ---------- Fiches d'évaluation partagées par le club (V1.6.0) ----------
             async function checkClubSheets(force) {
                 const k = st.user && st.user.club;
@@ -1006,6 +1054,7 @@
                     checkTheme().catch(() => {});
                     checkGrids().catch(() => {});
                     checkClubSheets().catch(() => {});
+                    checkMessages().catch(() => {}).finally(() => { try { News.flushSeen(); News.refresh(); } catch (e) {} });
                     if (preview) previewRefresh().catch(() => {});   // aperçu : suit les changements faits dans l'outil d'administration
                     lastSync = new Date(); lastError = '';
                     setStatus(pendingCount() ? 'pending' : 'ok');
@@ -1559,6 +1608,8 @@
                     });
                     if (n) { try { localStorage.setItem(SH_KEY, JSON.stringify(sv)); } catch (e) {} if (shadow && Object.keys(shadow).length) shadow = sv; }
                 },
+                messages, messagesSeen, markVersionSeen, refreshMessages: () => checkMessages(true),
+                seenVersion: () => (st.user && st.user.seenVersion) || null,
                 userId: () => st.user && st.user.id, userName: () => (st.user && (st.user.displayName || st.user.login)) || '',
                 clubId: () => (st.user && st.user.club && st.user.club.id) || null, saveClubSheet, refreshClubSheets: () => checkClubSheets(true),
                 _debug: () => ({ st, shadow, pendingRemote, status }),
@@ -1571,7 +1622,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.6.1';
+        const APP_VERSION = 'V1.7.0';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1623,6 +1674,13 @@
             //   can  : [[emoji, ce que l'on peut faire, id de la tâche]]
             //   tasks: [{ id, t: titre, h: contenu }]
             const SECTIONS = [
+                // =========================== QUOI DE NEUF (V1.7.0 : contenu calculé à l'ouverture) ===========================
+                { id: 'news', group: 'Quoi de neuf', icon: '🆕', title: 'Nouveautés',
+                  sum: `Ce qui a changé à chaque mise à jour de CoachDeFoot (version actuelle : <b>${APP_VERSION}</b>). Après une mise à jour, ce résumé s'affiche une fois à l'ouverture.`,
+                  can: [], get tasks() { try { return News.helpNewsTasks(); } catch (e) { return []; } } },
+                { id: 'messages', group: 'Quoi de neuf', icon: '📢', title: 'Messages',
+                  sum: `Les informations envoyées par l'administrateur à votre club. Chacune s'affiche une fois, puis reste ici pendant sa durée d'affichage. Un message <b>🔴 important</b> est aussi épinglé en haut de l'accueil.`,
+                  can: [], get tasks() { try { return News.helpMsgTasks(); } catch (e) { return []; } } },
                 // =========================== POUR COMMENCER ===========================
                 { id: 'start', group: 'Pour commencer', icon: '🚀', title: 'Bien démarrer',
                   sum: `CoachDeFoot est votre carnet d'éducateur : <b>joueurs, exercices, entraînements, équipes et matchs</b> au même endroit, sur ordinateur comme sur téléphone. Tout ce que vous saisissez est <b>enregistré automatiquement</b>.`,
@@ -6529,6 +6587,195 @@
             downloadCSV(`${sh.title} - résultats - ${todayISO()}.csv`, rows);
         }
         // Résumé pour la fiche joueur imprimée
+        // =====================================================================
+        //  NOUVEAUTÉS DE VERSION ET MESSAGES DE L'ADMINISTRATEUR (V1.7.0)
+        //  Nouveautés : affichées une fois par compte après une mise à jour (cumul depuis la dernière version vue),
+        //  filtrées selon le rôle ; toujours consultables dans l'aide (🆕 Nouveautés).
+        //  Messages : rédigés dans l'outil d'administration (clubs + rôles, période, important) ; affichés une fois par
+        //  compte, dans la minute ; lisibles dans l'aide (📢 Messages) pendant leur période ; « important » épinglé à l'accueil.
+        // =====================================================================
+        // who : 'all' (tout le monde, visiteurs compris) · 'coach' (sauf visiteurs) · 'manager' (Coach admin + Admin) · 'admin'
+        const RELEASE_NOTES = [
+            { v: '1.7.0', date: '2026-12-30', items: [
+                { who: 'all', t: '🆕 <b>Cette fenêtre</b> : à chaque mise à jour, un résumé de ce qui a changé. Vous la retrouvez dans l\'aide (?) ➔ <b>Nouveautés</b>.' },
+                { who: 'all', t: '📢 <b>Messages</b> : l\'administrateur peut vous envoyer une information (entraînement annulé, rappel…). Elle s\'affiche une fois, puis reste lisible dans l\'aide ➔ <b>Messages</b>. Un message <b>important</b> est aussi épinglé en haut de l\'accueil.' },
+                { who: 'admin', t: '🛠️ Outil d\'administration : nouvel onglet <b>📢 Messages</b> (clubs et rôles visés, période d\'affichage, important, aperçu, « vu par »).' },
+            ] },
+            { v: '1.6.1', date: '2026-12-28', items: [
+                { who: 'all', t: '🔒 <b>Sécurité renforcée</b> de l\'application et du serveur. Rien ne change pour vous.' },
+                { who: 'coach', t: '⬇️ Les fichiers Excel extraits de l\'application sont protégés contre les formules piégées.' },
+            ] },
+            { v: '1.6.0', date: '2026-12-23', items: [
+                { who: 'coach', t: '📊 Les « Évaluations » s\'appellent maintenant <b>Compétences</b> (rien n\'est perdu).' },
+                { who: 'coach', t: '📝 Nouvelles <b>fiches d\'évaluation</b> : des exercices avec leurs consignes, cochés à chaque passage (✓ Réussi / ✗ Non atteint / – Non passé), pourcentage de réussite et courbe d\'évolution. Fiche joueur ➔ <b>📝 Fiches d\'évaluation</b>.' },
+                { who: 'manager', t: '✏️ Créez les fiches d\'évaluation (de la catégorie ou de tout le club) : liste des joueurs ➔ bandeau <b>📝 Fiches d\'évaluation</b> ➔ <b>Gérer</b>.' },
+            ] },
+            { v: '1.5.7', date: '2026-12-22', items: [
+                { who: 'manager', t: '📋 La grille de compétences d\'une catégorie peut être imposée par l\'administrateur.' },
+            ] },
+            { v: '1.5.6', date: '2026-12-22', items: [
+                { who: 'coach', t: '📋 Grilles de compétences propres à votre club (réglées par l\'administrateur).' },
+            ] },
+            { v: '1.5.5', date: '2026-12-22', items: [
+                { who: 'coach', t: '📊 Compétences revues : grille adaptée à l\'âge, sous-critères notés de 1 à 5, Physique et Gardien, points forts / à améliorer / objectif.' },
+            ] },
+            { v: '1.5.0', date: '2026-12-19', items: [
+                { who: 'all', t: '⏱️ <b>Déconnexion automatique</b> après 30 minutes sans activité : votre mot de passe est redemandé, vos données restent sur l\'appareil.' },
+                { who: 'all', t: '🎨 L\'application prend les <b>couleurs, le motif et l\'écusson de votre club</b>.' },
+            ] },
+            { v: '1.4.1', date: '2026-12-10', items: [
+                { who: 'coach', t: '👕 Équipes du week-end : <b>heure, club qui reçoit et adresse</b>, repris automatiquement pour les équipes du même jour.' },
+            ] },
+            { v: '1.4.0', date: '2026-12-10', items: [
+                { who: 'coach', t: '🗓️ Entraînements <b>publics ou privés</b>, et copie de l\'entraînement d\'un collègue.' },
+            ] },
+        ];
+        const vNum = v => String(v || '').replace(/^V/i, '').split('.').map(x => parseInt(x, 10) || 0);
+        const vCmp = (a, b) => { const x = vNum(a), y = vNum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+        const CUR_V = String(APP_VERSION).replace(/^V/i, '');
+        function newsRole() { return typeof Cloud !== 'undefined' && Cloud.loggedIn() ? (Cloud.role() || 'coach') : 'admin'; }
+        const whoOk = (who, role) => who === 'all' || (who === 'coach' && role !== 'visitor') || (who === 'manager' && (role === 'admin' || role === 'coach_admin')) || (who === 'admin' && role === 'admin');
+        const notesFor = (role, after) => RELEASE_NOTES
+            .filter(n => vCmp(n.v, CUR_V) <= 0 && (after === undefined || vCmp(n.v, after) > 0))
+            .map(n => ({ ...n, items: n.items.filter(i => whoOk(i.who, role)) })).filter(n => n.items.length);
+        const fmtLong = iso => { try { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
+        const fmtWhen = iso => { try { return new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+        // Texte d'un message : échappé, retours à la ligne gardés, liens https cliquables
+        const msgBodyHTML = t => esc(t).replace(/\n/g, '<br>').replace(/\bhttps:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">${u}</a>`);
+
+        const News = (() => {
+            const LS_SEEN = 'cdf_seen_version', LS_MSG = 'cdf_msg_seen', LS_PEND = 'cdf_seen_pending';
+            let queue = [], showing = null, timer = null;
+            const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch (e) { return d; } };
+            const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+            const uidKey = () => (typeof Cloud !== 'undefined' && Cloud.loggedIn() ? String(Cloud.userId() || '') : 'local');
+
+            // Dernière version vue : sur le compte (serveur) ; sinon (sans compte) sur l'appareil
+            function seenVersion() {
+                const pend = lsGet(LS_PEND, {});
+                if (pend[uidKey()]) return pend[uidKey()];
+                if (typeof Cloud !== 'undefined' && Cloud.loggedIn()) return Cloud.seenVersion();
+                return (lsGet(LS_SEEN, {}) || {}).local || null;
+            }
+            function pendingNews() {
+                const seen = seenVersion();
+                if (seen && vCmp(seen, CUR_V) >= 0) return null;
+                const list = notesFor(newsRole(), seen || RELEASE_NOTES.find(n => vCmp(n.v, CUR_V) < 0)?.v);   // compte neuf : la version actuelle seulement
+                return list.length ? list : null;
+            }
+            const msgSeenLocal = () => new Set(lsGet(LS_MSG, {})[uidKey()] || []);
+            const activeMsgs = () => (typeof Cloud !== 'undefined' && Cloud.loggedIn() ? Cloud.messages() : []).filter(m => {
+                const now = Date.now(); return new Date(m.startsAt) <= now && new Date(m.endsAt) > now;
+            });
+            const unseenMsgs = () => { const loc = msgSeenLocal(); return activeMsgs().filter(m => !m.seen && !loc.has(m.id)); };
+
+            // Rien par-dessus une saisie : on attend que l'écran soit libre
+            function screenFree() {
+                const login = document.getElementById('cl-login');
+                if (login && !login.classList.contains('cl-hidden')) return false;
+                const pm = document.getElementById('pmodal'), mc = document.getElementById('modal-container'), hp = document.getElementById('hp-ov');
+                if (pm && !pm.classList.contains('hidden')) return false;
+                if (mc && !mc.classList.contains('hidden')) return false;
+                if (hp && !hp.classList.contains('hp-hidden')) return false;
+                if (document.body.classList.contains('print-report')) return false;
+                return !document.getElementById('nw-ov');
+            }
+            function refresh() {
+                queue = [];
+                const n = showing && showing.kind === 'news' ? null : pendingNews();
+                if (n) queue.push({ kind: 'news', notes: n });
+                unseenMsgs().filter(m => !(showing && showing.kind === 'msg' && showing.m.id === m.id)).sort((a, b) => (b.important - a.important) || a.startsAt.localeCompare(b.startsAt)).forEach(m => queue.push({ kind: 'msg', m }));
+                tryShow();
+                if (queue.length && !timer) timer = setInterval(tryShow, 2500);
+                if (!queue.length && timer) { clearInterval(timer); timer = null; }
+                updateBanner();
+            }
+            function tryShow() {
+                if (!queue.length) { if (timer) { clearInterval(timer); timer = null; } return; }
+                if (showing || !screenFree()) return;
+                // encore à montrer ? (la file a pu être remplie deux fois, ou l'élément vu entre-temps)
+                while (queue.length) {
+                    const it = queue.shift();
+                    if (it.kind === 'news' ? !!pendingNews() : unseenMsgs().some(m => m.id === it.m.id)) { show(it); return; }
+                }
+            }
+            function show(item) {
+                showing = item;
+                const ov = document.createElement('div');
+                ov.id = 'nw-ov'; ov.className = 'no-print'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+                const isMsg = item.kind === 'msg', m = item.m;
+                const head = isMsg
+                    ? `<div class="nw-ic">${m.important ? '🔴' : '📢'}</div><div><h2>${m.important ? 'Message important' : 'Message'}</h2><p>De la part de ${esc(m.from || 'l\'administrateur')} · ${fmtWhen(m.startsAt)}</p></div>`
+                    : `<div class="nw-ic">🆕</div><div><h2>Quoi de neuf dans CoachDeFoot ?</h2><p>Version ${esc(APP_VERSION)}</p></div>`;
+                const body = isMsg
+                    ? `<h3 class="nw-t">${esc(m.title)}</h3><div class="nw-msg">${msgBodyHTML(m.body)}</div><p class="nw-foot-note">Visible jusqu'au ${fmtWhen(m.endsAt)} dans l'aide (?) ➔ 📢 Messages.</p>`
+                    : item.notes.map(n => `<div class="nw-v"><div class="nw-vh">Version ${esc(n.v)} <span>· ${fmtLong(n.date)}</span></div><ul>${n.items.map(i => `<li>${i.t}</li>`).join('')}</ul></div>`).join('')
+                      + `<p class="nw-foot-note">Toutes les nouveautés restent dans l'aide (?) ➔ 🆕 Nouveautés.</p>`;
+                ov.innerHTML = `<div class="nw-card${isMsg && m.important ? ' nw-imp' : ''}">
+                    <div class="hp-head nw-head">${head}</div>
+                    <div class="nw-body">${body}</div>
+                    <div class="nw-acts">${isMsg ? '' : '<button type="button" class="nw-sec" data-a="help">Voir dans l\'aide</button>'}<button type="button" class="nw-ok" data-a="ok">J'ai compris</button></div>
+                </div>`;
+                ov.addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a) done(a.dataset.a); });
+                document.body.appendChild(ov);
+                setTimeout(() => ov.querySelector('.nw-ok')?.focus(), 30);
+            }
+            function done(action) {
+                const item = showing; showing = null;
+                document.getElementById('nw-ov')?.remove();
+                if (item) markSeen(item);
+                if (action === 'help') { queue = []; Help.open(item && item.kind === 'msg' ? 'messages' : 'news'); return; }
+                setTimeout(tryShow, 250);
+            }
+            function markSeen(item) {
+                const k = uidKey();
+                if (item.kind === 'news') {
+                    if (typeof Cloud !== 'undefined' && Cloud.loggedIn()) {
+                        const p = lsGet(LS_PEND, {}); p[k] = CUR_V; lsSet(LS_PEND, p);           // gardé si le réseau manque, renvoyé ensuite
+                        flushSeen();
+                    } else { const s = lsGet(LS_SEEN, {}); s.local = CUR_V; lsSet(LS_SEEN, s); }
+                } else {
+                    const all = lsGet(LS_MSG, {}); all[k] = [...new Set([...(all[k] || []), item.m.id])].slice(-200); lsSet(LS_MSG, all);
+                    if (typeof Cloud !== 'undefined' && Cloud.loggedIn()) Cloud.messagesSeen([item.m.id]).catch(() => {});
+                    updateBanner();
+                }
+            }
+            async function flushSeen() {
+                if (typeof Cloud === 'undefined' || !Cloud.loggedIn()) return;
+                const p = lsGet(LS_PEND, {}), k = uidKey(), v = p[k];
+                if (!v) return;
+                try { await Cloud.markVersionSeen(v); delete p[k]; lsSet(LS_PEND, p); } catch (e) {}
+            }
+
+            // Bandeau des messages importants (accueil)
+            function bannerHTML() {
+                const imp = activeMsgs().filter(m => m.important);
+                if (!imp.length) return '';
+                return `<div id="nw-banner" class="no-print">${imp.map(m => `
+                    <button type="button" onclick="News.openMsg(${+m.id})" class="nw-ban"><span class="nw-ban-i">🔴</span><span class="nw-ban-t"><b>${esc(m.title)}</b><span>${esc(String(m.body).slice(0, 140))}${String(m.body).length > 140 ? '…' : ''}</span></span><span class="nw-ban-go">Lire</span></button>`).join('')}</div>`;
+            }
+            function updateBanner() {
+                const root = document.getElementById('home-root'); if (!root) return;
+                const old = document.getElementById('nw-banner'), html = bannerHTML();
+                if (old) old.outerHTML = html || ''; else if (html) root.insertAdjacentHTML('afterbegin', html);
+            }
+            function openMsg(id) {
+                const m = activeMsgs().find(x => x.id === id); if (!m || showing) return;
+                show({ kind: 'msg', m, again: true });
+            }
+
+            // Rubriques de l'aide (contenu calculé à l'ouverture)
+            function helpNewsTasks() {
+                return notesFor(newsRole()).map(n => ({ id: 'v' + n.v.replace(/\./g, '-'), t: `Version ${esc(n.v)} — ${fmtLong(n.date)}`, h: `<ul style="padding-left:1.2rem;list-style:disc">${n.items.map(i => `<li>${i.t}</li>`).join('')}</ul>` }));
+            }
+            function helpMsgTasks() {
+                const list = activeMsgs();
+                if (!list.length) return [{ id: 'none', t: 'Aucun message en ce moment', h: `<p>Les messages de l'administrateur apparaissent ici pendant leur durée d'affichage.${typeof Cloud !== 'undefined' && Cloud.loggedIn() ? '' : ' (Connexion au serveur nécessaire.)'}</p>` }];
+                return list.map(m => ({ id: 'm' + m.id, t: `${m.important ? '🔴 ' : ''}${esc(m.title)}`, h: `<div>${msgBodyHTML(m.body)}</div><p style="margin-top:.5rem;color:#64748b;font-size:.8rem">De la part de ${esc(m.from || 'l\'administrateur')} · du ${fmtWhen(m.startsAt)} au ${fmtWhen(m.endsAt)}</p>` }));
+            }
+            return { refresh, tick: refresh, flushSeen, bannerHTML, openMsg, helpNewsTasks, helpMsgTasks, pendingNews, unseenMsgs, _q: () => queue };
+        })();
+
         function sheetsReportHTML(p) {
             const runs = sheetRunsOf(p); if (!runs.length) return '';
             const ids = [...new Set(runs.map(r => r.sheet))];
@@ -9446,6 +9693,7 @@
             const act = (fn, label) => `<button onclick="${fn}" class="w-full bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-emerald-800 font-semibold rounded-xl py-2 text-sm">${label}</button>`;
 
             root.innerHTML = `
+                ${News.bannerHTML()}
                 <section id="home-hero" class="pitch-bg rounded-3xl text-white p-6 sm:p-8 mb-6 shadow-lg relative overflow-hidden">
                     <div class="relative z-10">
                         <p class="text-emerald-100 text-sm font-semibold uppercase tracking-wider">Bienvenue coach 👋</p>
@@ -10785,6 +11033,7 @@
             step(updateDataBadge);
             step(() => Cloud.start());             // ☁️ connexion au serveur (si API_URL est renseignée)
             step(() => Help.init());               // ❓ bouton d'aide (en haut à droite)
+            setTimeout(() => step(() => News.refresh()), 1200);   // 🆕 nouveautés / 📢 messages (aussi hors ligne)
             // Les 136 exercices sont dessinés juste après l'affichage de l'accueil
             setTimeout(() => step(ensureExercisesRendered), 30);
         }
