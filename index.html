@@ -8,6 +8,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <!-- Sécurité (V1.6.1) : la page ne peut charger aucune ressource extérieure et ne parle qu'au serveur CoachDeFoot -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://coachdefoot-api.roroferro.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <script>if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="FERRONI R.">
     <meta name="copyright" content="© 2026 FERRONI R. – Tous droits réservés">
@@ -272,7 +276,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.6.0</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.6.1</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -661,7 +665,26 @@
             }
             const localCount = () => players.length + matches.length + trainings.length + compos.length + formations.length + myExercises.length;
 
+            // Sécurité (V1.6.1) : tout élément reçu passe par le nettoyage de son type (comme un import).
+            // Renvoie l'élément tel qu'il est gardé, ou undefined s'il est refusé (illisible ou identifiant douteux).
+            const CLEAN = {
+                players: d => sanitizePlayers([d])[0], matches: d => sanitizeMatches([d])[0], trainings: d => sanitizeTrainings([d])[0],
+                compos: d => sanitizeCompos([d])[0], formations: d => sanitizeFormations([d])[0], exercises: d => sanitizeMyExercise(d),
+                sheets: d => sanitizeSheet(d),
+            };
+            function cleanRemote(coll, id, data) {
+                if (!SAFE_ID.test(String(id))) return undefined;
+                try {
+                    if (CLEAN[coll]) { const c = data && typeof data === 'object' ? CLEAN[coll]({ ...data, id }) : undefined; return c && c.id === id ? c : undefined; }
+                    if (coll === 'selLog') return sanitizeSelLog({ [id]: data })[id];
+                    if (coll === 'dayReports') return sanitizeDayReports({ [id]: data })[id];
+                    if (coll === 'meta' && id === 'teamName') return cleanTeamName(data);
+                    if (coll === 'meta' && id === 'evalPalier') return GRID_IDS.includes(data) ? data : 'auto';
+                } catch (e) { console.warn('Élément refusé', coll, id, e); }
+                return undefined;
+            }
             function setLocal(coll, id, data) {          // data === null → suppression
+                if (data !== null) { data = cleanRemote(coll, id, data); if (data === undefined) { setLocal(coll, id, null); return undefined; } }
                 if (ARRAYS[coll]) {
                     const [get, set] = ARRAYS[coll];
                     const list = (get() || []).filter(x => String(x.id) !== id);
@@ -680,6 +703,7 @@
                 } else if (coll === 'meta' && id === 'evalPalier') {
                     evalPalier = GRID_IDS.includes(data) ? data : 'auto';
                 }
+                return data;
             }
 
             // Enregistre l'état local et rafraîchit l'affichage, sans redéclencher d'envoi
@@ -879,7 +903,7 @@
                     });
                     r.conflicts.forEach(c => conflicts.push(c));
                     if (r.notice) notice = r.notice;
-                    (r.rejected || []).forEach(x => { skip.add(x.coll + SEP + x.id); toast('⚠️ Un élément n\'a pas pu être enregistré sur le serveur (' + (x.reason === 'too_large' ? 'trop volumineux' : 'invalide') + ').'); });
+                    (r.rejected || []).forEach(x => { skip.add(x.coll + SEP + x.id); toast('⚠️ Un élément n\'a pas pu être enregistré sur le serveur (' + (x.reason === 'too_large' ? 'trop volumineux' : x.reason === 'quota' ? 'espace de la catégorie plein : prévenez l\'administrateur' : 'invalide') + ').'); });
                     saveShadow();
                 }
                 // Élément supprimé sur le serveur puis recréé ici avec le même identifiant (ex. compte rendu d'une
@@ -908,6 +932,7 @@
 
             // ---------- Réception des modifications du serveur ----------
             function queueRemote(it, force = false) {
+                if (!it || !SAFE_ID.test(String(it.id))) return;        // identifiant douteux : ignoré (sécurité)
                 if (it.coll === 'trainings') noteOwner(it);           // auteur de l'entraînement (même si déjà à jour)
                 const key = it.coll + SEP + it.id, s = shadow[key];
                 if (it.coll !== 'xexercises' && !force && s && s.v >= it.version && !it.deleted) return;   // déjà à jour (ex. notre propre envoi)
@@ -924,12 +949,16 @@
                     if (it.coll === 'xexercises') {          // exercice d'un collègue : simple copie de consultation
                         sharedExercises = sharedExercises.filter(e => e.id !== it.id);
                         const c = it.deleted ? null : sanitizeMyExercise(it.data);
-                        if (c) sharedExercises.push({ ...c, id: it.id, _owner: it.updatedBy || '' });
+                        if (c && SAFE_ID.test(it.id)) sharedExercises.push({ ...c, id: it.id, _owner: String(it.updatedBy || '').slice(0, 60) });
                         sharedChanged = true;
                         return;
                     }
                     if (it.deleted) { setLocal(it.coll, it.id, null); delete shadow[key]; }
-                    else { setLocal(it.coll, it.id, it.data); shadow[key] = { v: it.version, h: hash(JSON.stringify(it.data)) }; }
+                    else {
+                        const kept = setLocal(it.coll, it.id, it.data);
+                        if (kept === undefined) delete shadow[key];            // refusé : ni gardé, ni renvoyé
+                        else shadow[key] = { v: it.version, h: hash(JSON.stringify(kept)) };
+                    }
                     if (it.coll === 'exercises') exChanged = true;
                 });
                 saveShadow();
@@ -1519,6 +1548,17 @@
                 active, loggedIn, isAdmin, categoryName, categoryPalier, clubName, isVisitor, isClubWide, viewCats, switchCategory, loadCategories,
                 trainingAuthor, canEditTraining, sync, can, role, roleLabel, blockWrite, denied, start, changed, logout, confirmLogout, syncNow,
                 _submit: submit, _choose: c => afterLogin(c), idleMin, previewPicker, previewClub, previewEnd, previewLogin, previewLoginClose,
+                // Nettoyage au chargement (V1.6.1) : un élément seulement remis en forme (identique au serveur avant nettoyage)
+                // garde son empreinte à jour, pour ne pas être renvoyé au serveur.
+                rebase: (coll, rawList, cleanList) => {
+                    let sv; try { sv = JSON.parse(localStorage.getItem(SH_KEY) || '{}') || {}; } catch (e) { return; }   // appelé avant le démarrage de la synchro
+                    const raw = new Map(rawList.map(x => [String(x.id), x])); let n = 0;
+                    cleanList.forEach(c => {
+                        const key = coll + SEP + c.id, sh = sv[key], r = raw.get(c.id);
+                        if (sh && r && sh.h === hash(JSON.stringify(r))) { const h = hash(JSON.stringify(c)); if (h !== sh.h) { sh.h = h; n++; } }
+                    });
+                    if (n) { try { localStorage.setItem(SH_KEY, JSON.stringify(sv)); } catch (e) {} if (shadow && Object.keys(shadow).length) shadow = sv; }
+                },
                 userId: () => st.user && st.user.id, userName: () => (st.user && (st.user.displayName || st.user.login)) || '',
                 clubId: () => (st.user && st.user.club && st.user.club.id) || null, saveClubSheet, refreshClubSheets: () => checkClubSheets(true),
                 _debug: () => ({ st, shadow, pendingRemote, status }),
@@ -1531,7 +1571,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.6.0';
+        const APP_VERSION = 'V1.6.1';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -5008,6 +5048,14 @@
 
         // ---------- Outils ----------
         const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        // Sécurité (V1.6.1) : identifiants et dates reçus (serveur, import, appareil) strictement contrôlés.
+        // Ils sont insérés dans des onclick="…('id')" : une apostrophe ou un chevron permettrait d'exécuter du code.
+        const SAFE_ID = /^[A-Za-z0-9_-]{1,80}$/;
+        const sid = (v, fb) => { const x = String(v ?? ''); return SAFE_ID.test(x) ? x : (fb === undefined ? uid() : fb); };
+        const sidList = a => [...new Set((Array.isArray(a) ? a : []).map(String).filter(x => SAFE_ID.test(x)))];
+        const sidKeys = (o, f) => (o && typeof o === 'object' && !Array.isArray(o)) ? Object.fromEntries(Object.entries(o).filter(([k]) => SAFE_ID.test(k)).map(([k, v]) => [k, f(v)])) : {};
+        const isoDay = (v, fb) => /^\d{4}-\d{2}-\d{2}$/.test(String(v ?? '')) && !isNaN(new Date(String(v))) ? String(v) : fb;
+        const isoTs = (v, fb) => { const x = String(v ?? '').slice(0, 30); return /^\d{4}-\d{2}-\d{2}T[\d:.]+Z?$/.test(x) ? x : fb; };
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
         const fmtDate = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleDateString('fr-FR'); };
@@ -5028,7 +5076,9 @@
                 const raw = localStorage.getItem(STORE_KEY);
                 if (raw) {
                     const data = JSON.parse(raw);
-                    players = Array.isArray(data.players) ? data.players : [];
+                    const rawPlayers = Array.isArray(data.players) ? data.players.filter(x => x && typeof x === 'object') : [];
+                    players = sanitizePlayers(rawPlayers);
+                    if (typeof Cloud !== 'undefined' && Cloud.rebase) Cloud.rebase('players', rawPlayers, players);   // simple remise en forme : rien à renvoyer au serveur
                     let migrated = false;
                     players.forEach(p => (p.evaluations || []).forEach(ev => { if (migrateEval(ev)) migrated = true; }));
                     if (migrated) setTimeout(() => persist(false), 0);
@@ -5169,7 +5219,7 @@
         function sanitizePlayers(list) {
             if (!Array.isArray(list)) throw new Error('format');
             return list.filter(p => p && (p.prenom || p.nom)).map(p => ({
-                id: String(p.id || uid()),
+                id: sid(p.id),
                 prenom: String(p.prenom || '').trim().slice(0, 60),
                 nom: String(p.nom || '').trim().slice(0, 60),
                 postes: (Array.isArray(p.postes) ? p.postes : []).filter(x => POSTES.includes(x)),
@@ -5177,9 +5227,9 @@
                 annees: (() => { const a = parseInt(p.annees, 10); return a >= 0 && a <= 20 ? a : null; })(),
                 licence: String(p.licence || '').trim().slice(0, 30),
                 parents: String(p.parents || '').trim().slice(0, 1000),
-                tels: (Array.isArray(p.tels) ? p.tels : []).map(t => ({ qui: String(t && t.qui || '').trim().slice(0, 30), num: String(t && t.num || '').trim().slice(0, 25) })).filter(t => t.num).slice(0, 2),
-                createdAt: p.createdAt || new Date().toISOString(),
-                evaluations: (Array.isArray(p.evaluations) ? p.evaluations : []).map(sanitizeEval),
+                tels: (Array.isArray(p.tels) ? p.tels : []).map(t => typeof t === 'string' ? { qui: '', num: t.trim().slice(0, 25) } : ({ qui: String(t && t.qui || '').trim().slice(0, 30), num: String(t && t.num || '').trim().slice(0, 25) })).filter(t => t.num).slice(0, 2),
+                createdAt: isoTs(p.createdAt, new Date().toISOString()),
+                evaluations: (Array.isArray(p.evaluations) ? p.evaluations : []).filter(e => e && typeof e === 'object').slice(0, 200).map(sanitizeEval),
                 sheetRuns: (Array.isArray(p.sheetRuns) ? p.sheetRuns : []).map(sanitizeRun).filter(r => r.sheet).slice(0, 300)
             }));
         }
@@ -5188,7 +5238,7 @@
         function sanitizeEval(ev) {
             ev = ev || {};
             const txt = (v, n = 500) => String(v || '').slice(0, n);
-            const base = { id: String(ev.id || uid()), date: String(ev.date || todayISO()).slice(0, 10), label: txt(ev.label, 40),
+            const base = { id: sid(ev.id), date: isoDay(ev.date, todayISO()), label: txt(ev.label, 40),
                 comment: txt(ev.comment), forts: txt(ev.forts), ameliorer: txt(ev.ameliorer), objectif: txt(ev.objectif), echelle: MAXLV };
             const g = EVAL_GRIDS[ev.grid];
             if (g) {
@@ -6016,22 +6066,22 @@
             const thr = (v, d) => { const n = parseInt(v, 10); return n >= 0 && n <= 100 ? n : d; };
             const ok = thr(x.ok, 70), mid = Math.min(ok, thr(x.mid, 40));
             return {
-                id: String(x.id || uid()).slice(0, 80), title: t(x.title, 80) || 'Fiche sans titre', desc: t(x.desc, 300), ok, mid,
-                sections: (Array.isArray(x.sections) ? x.sections : []).slice(0, 20).map(sec => ({
-                    id: String(sec && sec.id || uid()).slice(0, 80), t: t(sec && sec.t, 60) || 'Catégorie',
-                    ex: (Array.isArray(sec && sec.ex) ? sec.ex : []).slice(0, 40).map(e => ({ id: String(e && e.id || uid()).slice(0, 80), n: t(e && e.n, 90), c: t(e && e.c, 300), ...(e && e.off ? { off: 1 } : {}) })).filter(e => e.n),
+                id: sid(x.id), title: t(x.title, 80) || 'Fiche sans titre', desc: t(x.desc, 300), ok, mid,
+                sections: (Array.isArray(x.sections) ? x.sections : []).slice(0, 20).filter(sec => sec && typeof sec === 'object').map(sec => ({
+                    id: sid(sec.id), t: t(sec.t, 60) || 'Catégorie',
+                    ex: (Array.isArray(sec.ex) ? sec.ex : []).slice(0, 40).filter(e => e && typeof e === 'object').map(e => ({ id: sid(e.id), n: t(e.n, 90), c: t(e.c, 300), ...(e.off ? { off: 1 } : {}) })).filter(e => e.n),
                 })),
-                archived: !!x.archived, trash: !!x.trash, by: t(x.by, 60), at: String(x.at || '').slice(0, 30),
+                archived: !!x.archived, trash: !!x.trash, by: t(x.by, 60), at: isoTs(x.at, ''),
             };
         }
         const sanitizeSheets = list => (Array.isArray(list) ? list : []).filter(x => x && typeof x === 'object').map(sanitizeSheet);
         function sanitizeRun(r) {
             r = r || {};
             const res = {};
-            Object.entries(r.res && typeof r.res === 'object' ? r.res : {}).slice(0, 800).forEach(([k, v]) => { if (RUN_STATES[v]) res[String(k).slice(0, 80)] = v; });
-            return { id: String(r.id || uid()).slice(0, 80), sheet: String(r.sheet || '').slice(0, 80), title: String(r.title || '').slice(0, 80),
-                date: String(r.date || todayISO()).slice(0, 10), label: String(r.label || '').slice(0, 40), res,
-                comment: String(r.comment || '').slice(0, 500), by: r.by != null ? String(r.by).slice(0, 20) : '', byName: String(r.byName || '').slice(0, 60) };
+            Object.entries(r.res && typeof r.res === 'object' ? r.res : {}).slice(0, 800).forEach(([k, v]) => { if (RUN_STATES[v] && SAFE_ID.test(k)) res[k] = v; });
+            return { id: sid(r.id), sheet: sid(r.sheet, ''), title: String(r.title || '').slice(0, 80),
+                date: isoDay(r.date, todayISO()), label: String(r.label || '').slice(0, 40), res,
+                comment: String(r.comment || '').slice(0, 500), by: r.by != null ? sid(r.by, '') : '', byName: String(r.byName || '').slice(0, 60) };
         }
         const sheetRunsOf = p => [...((p && p.sheetRuns) || [])].sort((a, b) => (a.date || '').localeCompare(b.date || '') || 0);
 
@@ -6449,7 +6499,8 @@
 
         // ---------- Extraction (fichier CSV qui s'ouvre dans Excel) ----------
         function downloadCSV(name, rows) {
-            const cell = v => { const s = String(v ?? ''); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+            // Sécurité (V1.6.1) : une cellule qui commence par = + - @ serait lue comme une formule par Excel ➔ préfixée d'une apostrophe
+            const cell = v => { let s = String(v ?? ''); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
             const csv = '\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n');
             const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
             const a = document.createElement('a'); a.href = url; a.download = name.replace(/[\\/:*?"<>|]+/g, '-');
@@ -6528,16 +6579,14 @@
             if (!Array.isArray(list)) return [];
             const n = v => { const x = parseInt(v, 10); return isNaN(x) || x < 0 ? 0 : Math.min(x, 99); };
             return list.filter(m => m && m.adversaire).map(m => ({
-                id: String(m.id || uid()),
-                date: String(m.date || todayISO()).slice(0, 10),
+                id: sid(m.id),
+                date: isoDay(m.date, todayISO()),
                 adversaire: String(m.adversaire).trim().slice(0, 60),
                 butsPour: n(m.butsPour), butsContre: n(m.butsContre),
                 lieu: String(m.lieu || '').trim().slice(0, 60),
-                joueurs: (Array.isArray(m.joueurs) ? m.joueurs : []).map(String),
-                buteurs: (m.buteurs && typeof m.buteurs === 'object')
-                    ? Object.fromEntries(Object.entries(m.buteurs).map(([k, v]) => [String(k), n(v)]).filter(([k, v]) => v > 0 && (m.joueurs || []).map(String).includes(k)))
-                    : {},
-                noms: (m.noms && typeof m.noms === 'object') ? Object.fromEntries(Object.entries(m.noms).map(([k, v]) => [String(k), String(v).slice(0, 130)])) : {},
+                joueurs: sidList(m.joueurs),
+                buteurs: Object.fromEntries(Object.entries(sidKeys(m.buteurs, n)).filter(([k, v]) => v > 0 && sidList(m.joueurs).includes(k))),
+                noms: sidKeys(m.noms, v => String(v).slice(0, 130)),
                 comment: String(m.comment || '').slice(0, 500),
                 equipe: eqNum(m.equipe)
             }));
@@ -6995,7 +7044,7 @@
         function sanitizeSelLog(o) {
             const out = {};
             if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => {
-                if (v && /^\d{4}-\d{2}-\d{2}$/.test(v.date || '') && Array.isArray(v.joueurs)) out[String(k).slice(0, 40)] = { date: v.date, joueurs: [...new Set(v.joueurs.map(String))] };
+                if (v && SAFE_ID.test(k) && isoDay(v.date, '') && Array.isArray(v.joueurs)) out[k] = { date: v.date, joueurs: sidList(v.joueurs) };
             });
             return out;
         }
@@ -7019,32 +7068,32 @@
         function sanitizeCompos(list) {
             if (!Array.isArray(list)) return [];
             return list.filter(c => c && Array.isArray(c.joueurs)).map(c => ({
-                id: String(c.id || uid()),
+                id: sid(c.id),
                 nom: String(c.nom || '').trim().slice(0, 60),
-                date: /^\d{4}-\d{2}-\d{2}$/.test(c.date || '') ? c.date : todayISO(),
-                joueurs: [...new Set(c.joueurs.map(String))],
-                noms: (c.noms && typeof c.noms === 'object') ? Object.fromEntries(Object.entries(c.noms).map(([k, v]) => [String(k), String(v).slice(0, 130)])) : {},
+                date: isoDay(c.date, todayISO()),
+                joueurs: sidList(c.joueurs),
+                noms: sidKeys(c.noms, v => String(v).slice(0, 130)),
                 comment: String(c.comment || '').slice(0, 300),
                 heure: /^\d{2}:\d{2}$/.test(c.heure || '') ? c.heure : '',
                 recoit: String(c.recoit || '').trim().slice(0, 80),
                 adresse: String(c.adresse || '').trim().slice(0, 200),
                 equipe: eqNum(c.equipe),
                 favori: !!c.favori,
-                formationId: String(c.formationId || '').slice(0, 40),
-                postes: (c.postes && typeof c.postes === 'object') ? Object.fromEntries(Object.entries(c.postes).slice(0, 30).map(([k, v]) => [String(k).slice(0, 24), String(v).slice(0, 40)])) : {}
+                formationId: sid(c.formationId, ''),
+                postes: Object.fromEntries(Object.entries(sidKeys(c.postes, v => sid(v, ''))).filter(([k, v]) => v).slice(0, 30))
             }));
         }
         function sanitizeFormations(list) {
             if (!Array.isArray(list)) return [];
             return list.filter(f => f && typeof f === 'object' && String(f.nom || '').trim()).slice(0, 200).map(f => ({
-                id: String(f.id || uid()).slice(0, 40),
+                id: sid(f.id),
                 nom: String(f.nom).trim().slice(0, 60),
                 format: ['5', '8', '11'].includes(String(f.format)) ? String(f.format) : '5',
                 systeme: String(f.systeme || '').slice(0, 20),
                 notes: String(f.notes || '').slice(0, 1200),
                 schema: formationSchema(f.schema),
-                createdAt: f.createdAt || new Date().toISOString(),
-                updatedAt: f.updatedAt || f.createdAt || new Date().toISOString()
+                createdAt: isoTs(f.createdAt, new Date().toISOString()),
+                updatedAt: isoTs(f.updatedAt, isoTs(f.createdAt, new Date().toISOString()))
             }));
         }
         // Une formation = demi-terrain + nos joueurs et notre gardien uniquement
@@ -8576,19 +8625,19 @@
         function sanitizeTrainings(list) {
             if (!Array.isArray(list)) return [];
             return list.filter(t => t && (t.nom || t.items)).map(t => ({
-                id: String(t.id || uid()),
+                id: sid(t.id),
                 nom: String(t.nom || 'Entraînement').trim().slice(0, 80),
-                date: /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') ? t.date : '',
+                date: isoDay(t.date, ''),
                 theme: String(t.theme || '').slice(0, 120),
                 notes: String(t.notes || '').slice(0, 1000),
                 materiel: String(t.materiel || '').slice(0, 2000),
                 ...(t.visibility === 'private' ? { visibility: 'private' } : {}),
-                createdAt: t.createdAt || new Date().toISOString(),
-                updatedAt: t.updatedAt || new Date().toISOString(),
-                items: (Array.isArray(t.items) ? t.items : [])
-                    .filter(it => it && (it.ficheId ? (ficheById(String(it.ficheId)) || String(it.ficheId).startsWith('mx_')) : it.titre))
+                createdAt: isoTs(t.createdAt, new Date().toISOString()),
+                updatedAt: isoTs(t.updatedAt, new Date().toISOString()),
+                items: (Array.isArray(t.items) ? t.items : []).slice(0, 100)
+                    .filter(it => it && typeof it === 'object' && (it.ficheId ? SAFE_ID.test(String(it.ficheId)) && (ficheById(String(it.ficheId)) || String(it.ficheId).startsWith('mx_')) : it.titre))
                     .map(it => ({
-                        uid: String(it.uid || uid()),
+                        uid: sid(it.uid),
                         ficheId: it.ficheId ? String(it.ficheId) : '',
                         titre: it.ficheId ? '' : String(it.titre).slice(0, 80),
                         duree: Math.max(1, Math.min(180, parseInt(it.duree, 10) || 10)),
@@ -9546,7 +9595,7 @@
             if (out.bg === 'origine' && !out.base) out.bg = 'vierge';
             (Array.isArray(s.items) ? s.items : []).slice(0, 200).forEach(i => {
                 if (!i || !SCHEMA_ITEM_TYPES.includes(i.t)) return;
-                const it = { id: String(i.id || uid()).slice(0, 24), t: i.t, x: numIn(i.x, 0, 400, 200), y: numIn(i.y, 0, 240, 120) };
+                const it = { id: sid(i.id).slice(0, 24), t: i.t, x: numIn(i.x, 0, 400, 200), y: numIn(i.y, 0, 240, 120) };
                 if (SCHEMA_COLORS.includes(i.c)) it.c = i.c;
                 if (i.t === 'player') it.l = String(i.l ?? '').replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2);
                 if (i.t === 'text') { it.l = String(i.l ?? 'Texte').slice(0, 50); it.n = numIn(i.n, 8, 16, 11); }
@@ -9557,7 +9606,7 @@
             });
             (Array.isArray(s.arrows) ? s.arrows : []).slice(0, 100).forEach(a => {
                 if (!a || !SCHEMA_ARROW_TYPES.includes(a.t)) return;
-                const ar = { id: String(a.id || uid()).slice(0, 24), t: a.t, x1: numIn(a.x1, 0, 400, 100), y1: numIn(a.y1, 0, 240, 120), x2: numIn(a.x2, 0, 400, 300), y2: numIn(a.y2, 0, 240, 120) };
+                const ar = { id: sid(a.id).slice(0, 24), t: a.t, x1: numIn(a.x1, 0, 400, 100), y1: numIn(a.y1, 0, 240, 120), x2: numIn(a.x2, 0, 400, 300), y2: numIn(a.y2, 0, 240, 120) };
                 if (a.cx != null && a.cy != null) { ar.cx = numIn(a.cx, -100, 500, 200); ar.cy = numIn(a.cy, -100, 340, 120); }
                 out.arrows.push(ar);
             });
@@ -9577,8 +9626,8 @@
                 instructions: cleanLines(e.instructions, 12, 220),
                 defis: String(e.defis || '').trim().slice(0, 160),
                 schema: sanitizeSchema(e.schema),
-                createdAt: e.createdAt || new Date().toISOString(),
-                updatedAt: e.updatedAt || e.createdAt || new Date().toISOString()
+                createdAt: isoTs(e.createdAt, new Date().toISOString()),
+                updatedAt: isoTs(e.updatedAt, isoTs(e.createdAt, new Date().toISOString()))
             };
         }
 
