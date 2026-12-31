@@ -300,7 +300,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.7.0</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.7.1</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -635,6 +635,7 @@
             const SH_KEY = 'coachdefoot_cloud_shadow_v1';   // { "coll|id": { v: version, h: empreinte } }
             const SX_KEY = 'coachdefoot_cloud_shared_ex_v1'; // exercices des collègues (lecture seule)
             const POLL_MS = 60_000, PUSH_DELAY = 1500, CHUNK = 150;
+            const VMODE = 3;               // version des données d'un visiteur (3 : sans commentaires ni comptes rendus, V1.7.1)
             const SEP = '|';
 
             let st = {}, shadow = {}, applying = false, busyNet = false, pushTimer = null, pollTimer = null;
@@ -801,7 +802,64 @@
                 let data = {};
                 try { data = await res.json(); } catch (e) {}
                 if (!res.ok) { const err = new Error(data.message || ('Erreur ' + res.status)); err.status = res.status; err.code = data.error; err.data = data; throw err; }
+                noteOk();
                 return data;
+            }
+
+            // ---------- Appareil perdu ou volé (V1.7.1) ----------
+            // 12 h sans activité : mot de passe redemandé à l'ouverture, même hors réseau (données gardées).
+            // 7 jours sans réponse du serveur : données effacées de l'appareil (elles reviennent à la connexion).
+            const LOCK_HOURS = 12, WIPE_DAYS = 7, OK_KEY = 'cdf_last_ok';
+            let lastOk = (() => { const v = parseInt(localStorage.getItem(OK_KEY) || '', 10); return v > 0 && v <= Date.now() ? v : 0; })();
+            if (!lastOk) { lastOk = Date.now(); try { localStorage.setItem(OK_KEY, String(lastOk)); } catch (e) {} }   // mise à jour depuis la V1.7.0 : on part de maintenant
+            function noteOk() {
+                const now = Date.now();
+                if (now - lastOk < 60000) return;
+                lastOk = now; try { localStorage.setItem(OK_KEY, String(now)); } catch (e) {}
+            }
+            // Efface tout de cet appareil (ordre de l'administrateur, compte désactivé, 7 jours sans connexion…)
+            function wipeDevice(message) {
+                stopTimers();
+                st = {}; saveSt();
+                wipeLocal();
+                try { localStorage.removeItem(DRAFT_KEY); tdraft = null; } catch (e2) {}
+                ['cdf_messages', 'cdf_msg_seen', 'cdf_seen_pending'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+                closePModal();
+                setStatus('off'); applyRole(); identityChanged();
+                showLogin(message);
+            }
+            // À l'ouverture et chaque minute : verrouillage après 12 h, effacement après 7 jours
+            function guardDevice() {
+                if (!st.user && !st.token && !st.oldToken) return false;
+                if (Date.now() - lastOk > WIPE_DAYS * 864e5 || Date.now() - lastAct > WIPE_DAYS * 864e5) {   // ni contact ni utilisation depuis 7 jours
+                    wipeDevice(`🔒 Plus de ${WIPE_DAYS} jours sans connexion au serveur : par sécurité, les données ont été effacées de cet appareil. Reconnectez-vous pour les retrouver.`);
+                    return true;
+                }
+                if (st.token && Date.now() - lastAct > LOCK_HOURS * 3600e3) {
+                    st.oldToken = st.token; st.token = null; saveSt();
+                    stopTimers(); setStatus('off');
+                    showLogin(`🔒 Plus de ${LOCK_HOURS} h sans utilisation : reconnectez-vous. Vos données sont conservées sur cet appareil.`);
+                    return true;
+                }
+                return false;
+            }
+            // Écran de connexion : l'administrateur a-t-il demandé d'effacer cet appareil pendant qu'il était déconnecté ?
+            let wipeChecking = null;
+            function checkPendingWipe() {
+                if (st.token || !st.oldToken || !navigator.onLine) return Promise.resolve(false);
+                if (wipeChecking) return wipeChecking;
+                const tok = st.oldToken;
+                wipeChecking = fetch(API_URL.replace(/\/+$/, '') + '/api/me', { headers: { Authorization: 'Bearer ' + tok } })
+                    .then(async res => {
+                        let d = {}; try { d = await res.json(); } catch (e) {}
+                        if (st.oldToken !== tok || st.token) return false;
+                        if (['session_wiped', 'account_disabled', 'account_expired'].includes(d.error)) { wipeDevice('🔒 ' + (d.message || 'Les données ont été effacées de cet appareil.')); return true; }
+                        if (res.ok || d.error === 'unauthorized') { delete st.oldToken; saveSt(); }   // jeton inconnu : plus rien à attendre
+                        return false;
+                    })
+                    .catch(() => false)
+                    .finally(() => { wipeChecking = null; });
+                return wipeChecking;
             }
 
             // ---------- Activité du coach (déconnexion automatique après 30 min sans activité) ----------
@@ -901,16 +959,14 @@
 
             function handleAuthError(e) {
                 if (e.status !== 401 && e.status !== 403) return false;
-                if (e.code === 'session_wiped') {
-                    // Ordre de l'administrateur (appareil perdu, compte supprimé…) : on efface tout de cet appareil
-                    stopTimers();
-                    st = {}; saveSt();
-                    wipeLocal();
-                    try { localStorage.removeItem(DRAFT_KEY); tdraft = null; } catch (e2) {}
-                    setStatus('off'); applyRole(); identityChanged();
-                    showLogin('🔒 ' + e.message);
+                if (['session_wiped', 'account_disabled', 'account_expired'].includes(e.code)) {
+                    // Ordre de l'administrateur (appareil perdu, compte supprimé…), compte désactivé ou expiré :
+                    // on efface tout de cet appareil (V1.7.1 : aussi pour un compte désactivé ou expiré)
+                    wipeDevice('🔒 ' + e.message + (e.code === 'session_wiped' ? '' : ' Les données ont été effacées de cet appareil.'));
                     return true;
                 }
+                // jeton gardé de côté : à l'écran de connexion, l'appli vérifie si un effacement l'attend (V1.7.1)
+                if (st.token && e.code !== 'unauthorized') st.oldToken = st.token;
                 st.token = null; saveSt();
                 stopTimers();
                 setStatus('off');
@@ -936,6 +992,7 @@
                 return changes;
             }
             const pendingCount = () => loggedIn() ? diff().length : 0;
+            const localPendingCount = () => { try { return st.user && st.user.role !== 'visitor' ? diff().length : 0; } catch (e) { return 0; } };   // même déconnecté
 
             async function push(retry = false) {
                 const all = diff();
@@ -992,7 +1049,7 @@
                 if (!pendingRemote.length || isEditing()) return false;
                 const list = pendingRemote; pendingRemote = [];
                 let exChanged = false, sharedChanged = false;
-                list.forEach(it => {
+                list.forEach(it => { try {
                     const key = it.coll + SEP + it.id;
                     if (it.coll === 'xexercises') {          // exercice d'un collègue : simple copie de consultation
                         sharedExercises = sharedExercises.filter(e => e.id !== it.id);
@@ -1008,7 +1065,7 @@
                         else shadow[key] = { v: it.version, h: hash(JSON.stringify(kept)) };
                     }
                     if (it.coll === 'exercises') exChanged = true;
-                });
+                } catch (err) { console.warn('Élément reçu illisible, ignoré :', it && it.coll, it && it.id); } });   // V1.7.1 : un élément piégé ne bloque plus la réception
                 saveShadow();
                 if (sharedChanged) saveShared();
                 commitLocal(exChanged);
@@ -1022,7 +1079,7 @@
                     const r = await api('GET', '/api/sync?since=' + (st.rev || 0) + (st.user && st.user.clubWide && st.viewCat ? '&category=' + st.viewCat : ''));
                     if (r.user && st.user && (r.user.role === 'visitor') !== (st.user.role === 'visitor')) {
                         // Passage visiteur ⇄ coach : les données reçues ne sont pas les mêmes, on recharge tout
-                        st.user = r.user; st.vmode = r.user.role === 'visitor' ? 2 : 0; pendingRemote = [];
+                        st.user = r.user; st.vmode = r.user.role === 'visitor' ? VMODE : 0; pendingRemote = [];
                         wipeLocal(); applyRole(); identityChanged();
                         toast(`🎚️ Votre niveau de compte est maintenant : ${roleLabel()}`);
                         if (isVisitor()) { await loadCategories(); showView('matches'); }
@@ -1095,15 +1152,24 @@
             }
 
             async function login(loginName, password) {
+                await checkPendingWipe();          // effacement demandé pendant que l'appareil était déconnecté : fait avant tout
                 const r = await api('POST', '/api/login', { login: loginName, password, device: deviceName() });
                 lastAct = Date.now(); saveAct(true);
+                const prevUser = st.user && st.user.id;
+                if (prevUser && prevUser !== r.user.id) {
+                    // Appareil partagé : autre compte qu'avant, on efface les données du précédent (V1.7.1)
+                    st = { ownersV: st.ownersV }; wipeLocal();
+                    try { localStorage.removeItem(DRAFT_KEY); tdraft = null; } catch (e2) {}
+                    ['cdf_messages', 'cdf_msg_seen', 'cdf_seen_pending'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+                }
+                delete st.oldToken;
                 const prevCat = st.catId, newCat = r.user.category ? r.user.category.id : null;
                 st.token = r.token; st.user = r.user;
                 if (st.ownersV !== 1) { st.ownersV = 1; st.rev = 0; }
                 if (r.user.role === 'visitor') {
                     // Visiteur : consultation des matchs seulement. On repart toujours d'un appareil vide
                     // (le serveur n'envoie que les données utiles aux matchs).
-                    st.catId = newCat; st.vmode = 2; st.viewCat = newCat || st.viewCat || null; saveSt(); wipeLocal();
+                    st.catId = newCat; st.vmode = VMODE; st.viewCat = newCat || st.viewCat || null; saveSt(); wipeLocal();
                     return { needChoice: false };
                 }
                 st.vmode = 0;
@@ -1318,6 +1384,7 @@
                 ov.classList.remove('cl-hidden');
                 document.body.style.overflow = 'hidden';
                 setTimeout(() => document.getElementById(last ? 'cl-pass' : 'cl-user')?.focus(), 50);
+                if (st.oldToken) setTimeout(() => checkPendingWipe(), 300);
             }
             function hideLogin() {
                 const ov = document.getElementById('cl-login');
@@ -1329,6 +1396,11 @@
             async function submit() {
                 const btn = document.getElementById('cl-go');
                 const u = document.getElementById('cl-user').value.trim(), p = document.getElementById('cl-pass').value;
+                // Autre compte que celui de l'appareil : ses modifications non envoyées seraient perdues (V1.7.1)
+                if (st.user && st.user.login && u && u.toLowerCase() !== String(st.user.login).toLowerCase()) {
+                    const left = localPendingCount();
+                    if (left && !confirm(`⚠️ ${left} modification(s) de ${st.user.displayName || st.user.login} n'ont pas encore été envoyées au serveur.\nSi un autre compte se connecte sur cet appareil, elles seront perdues.\n\nAnnulez et reconnectez-vous avec ${st.user.login} pour les envoyer.\n\nSe connecter quand même avec ${u} ?`)) return;
+                }
                 btn.disabled = true; btn.textContent = 'Connexion…'; loginMsg('');
                 try {
                     const r = await login(u, p);
@@ -1499,10 +1571,12 @@
                 injectUI();
                 ClubTheme.apply(theme);
                 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
-                window.addEventListener('online', () => sync());
+                window.addEventListener('online', () => { if (st.token) sync(); else checkPendingWipe(); });
+                setInterval(guardDevice, 60000);
                 window.addEventListener('offline', () => { if (loggedIn()) setStatus('offline'); });
+                if (guardDevice()) return;
                 if (!st.token) { showLogin(); return; }
-                if (st.user && st.user.role === 'visitor' && st.vmode !== 2) { st.vmode = 2; saveSt(); wipeLocal(); }   // ancienne version : données complètes en mémoire
+                if (st.user && st.user.role === 'visitor' && st.vmode !== VMODE) { st.vmode = VMODE; saveSt(); wipeLocal(); }   // ancienne version : données en trop sur l'appareil (V1.7.1 : sans commentaires)
                 if (st.ownersV !== 1) { st.ownersV = 1; st.rev = 0; saveSt(); }   // V1.4.0 : relecture complète pour connaître l'auteur de chaque entraînement
                 applyRole();
                 if (isVisitor()) { loadCategories().catch(() => {}); setTimeout(() => showView('matches'), 0); }
@@ -1622,7 +1696,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.7.0';
+        const APP_VERSION = 'V1.7.1';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1723,7 +1797,7 @@
 
                 { id: 'login', group: 'Pour commencer', icon: '🔑', title: 'Connexion et compte',
                   sum: `Quand l'application est reliée au serveur du club, chaque éducateur a <b>son propre identifiant</b>. Tous les comptes d'une même <b>catégorie</b> (U9, U11…) partagent les mêmes joueurs, matchs, entraînements et équipes.`,
-                  can: [['🔓', 'Se connecter', 'cnx'], ['👤', 'Consulter son compte et l\'état de la synchronisation', 'compte'], ['📱', 'Changer d\'appareil (un seul à la fois)', 'appareil'], ['⏱️', 'Déconnexion automatique après 30 min', 'auto'], ['🚪', 'Se déconnecter', 'deco'], ['📦', 'Première connexion avec des données déjà présentes', 'premiere'], ['🛡️', 'Couleurs et écusson du club', 'club']],
+                  can: [['🔓', 'Se connecter', 'cnx'], ['👤', 'Consulter son compte et l\'état de la synchronisation', 'compte'], ['📱', 'Changer d\'appareil (un seul à la fois)', 'appareil'], ['⏱️', 'Déconnexion automatique, appareil perdu', 'auto'], ['🚪', 'Se déconnecter', 'deco'], ['📦', 'Première connexion avec des données déjà présentes', 'premiere'], ['🛡️', 'Couleurs et écusson du club', 'club']],
                   tasks: [
                     { id: 'cnx', t: 'Se connecter', h: `
                         ${steps([
@@ -1744,13 +1818,20 @@
                     { id: 'appareil', t: 'Changer d\'appareil', h: `
                         <p>Un compte ne peut être ouvert que sur <b>un seul appareil à la fois</b>. Pour passer de l'ordinateur au téléphone, connectez-vous simplement sur le téléphone : l'ordinateur affichera <i>« Vous avez été déconnecté : ce compte vient de se connecter sur un autre appareil »</i>. Ce n'est pas une erreur.</p>
                         ${tip('Les modifications faites sur l\'ancien appareil et pas encore envoyées n\'y sont pas perdues : elles partiront à votre prochaine connexion sur cet appareil.')}` },
-                    { id: 'auto', t: 'Déconnexion automatique après 30 minutes', h: `
+                    { id: 'auto', t: 'Déconnexion automatique et appareil perdu', h: `
                         <p>Après <b>30 minutes sans activité</b> (application fermée, téléphone en veille, ou laissée ouverte sans y toucher), vous êtes déconnecté automatiquement : l'écran de connexion s'affiche avec le message <i>« Vous avez été déconnecté après 30 minutes sans activité »</i>.</p>
                         ${steps([
                             `Retapez simplement votre <b>mot de passe</b> (l'identifiant est déjà rempli) et touchez ${B.main('Se connecter')}.`,
                             `Vos données sont <b>toujours sur l'appareil</b> : rien n'est effacé, et les modifications faites hors connexion partent dès la reconnexion.`,
                         ])}
-                        ${tip('Cela protège les données des enfants si un téléphone ou un ordinateur reste ouvert sans surveillance, et permet à l\'administrateur de savoir qui utilise réellement l\'application.')}` },
+                        ${tip('Cela protège les données des enfants si un téléphone ou un ordinateur reste ouvert sans surveillance, et permet à l\'administrateur de savoir qui utilise réellement l\'application.')}
+                        <p class="mt-2"><b>Appareil perdu ou volé :</b></p>
+                        <ul style="padding-left:1.2rem;list-style:disc">
+                            <li>après <b>12 h sans utilisation</b>, le mot de passe est redemandé à l'ouverture, <b>même sans réseau</b> : il faut alors une connexion internet pour rentrer ;</li>
+                            <li>après <b>7 jours sans connexion au serveur</b>, les données sont <b>effacées de l'appareil</b>. Elles sont sur le serveur et reviennent dès la connexion suivante ;</li>
+                            <li>quand un <b>autre compte</b> se connecte sur l'appareil, les données du compte précédent sont effacées. Si des modifications n'ont pas encore été envoyées, l'appli prévient avant.</li>
+                        </ul>
+                        ${tip('Avant un tournoi sans réseau, ouvrez l\'appli une fois avec internet le matin : elle reste utilisable toute la journée.')}` },
                     { id: 'club', t: 'Couleurs et écusson du club', h: `
                         <p>Les <b>couleurs</b> et le <b>motif</b> des en-têtes (barre du haut, encadré « Bienvenue coach » de l'accueil, en-tête de l'aide, et en très léger sur le fond des pages) et l'<b>écusson</b> affiché à la place du ballon ⚽ sont ceux de <b>votre club</b>. Ils sont choisis par l'administrateur et apparaissent automatiquement sur tous les appareils du club (et sur l'écran de connexion de cet appareil).</p>
                         ${tip('Pour changer les couleurs ou l\'écusson, adressez-vous à l\'administrateur (rubrique ✉️ Contact).')}
@@ -5872,7 +5953,7 @@
                         <p class="text-[11px] text-slate-400">Sur téléphone, un appui sur le numéro lance directement l'appel.</p>
                     </div>
                     <label class="block text-sm font-semibold text-slate-700">👪 Parents <span class="font-normal text-slate-500">(facultatif)</span>
-                        <textarea name="parents" rows="4" maxlength="1000" placeholder="ex. Maman : Julie – 06 12 34 56 78&#10;Papa : Marc – marc@mail.fr&#10;Allergies, autorisations, covoiturage…" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500">${esc(p.parents || '')}</textarea>
+                        <textarea name="parents" rows="4" maxlength="1000" placeholder="ex. Maman : Julie – 06 12 34 56 78&#10;Papa : Marc – marc@mail.fr&#10;Covoiturage…" class="mt-1 w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-normal focus:outline-none focus:ring-2 focus:ring-emerald-500">${esc(p.parents || '')}</textarea>
                     </label>
                     <div class="flex gap-2 pt-2">
                         <button type="button" onclick="closePModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 font-semibold rounded-xl py-2.5 text-slate-700">Annuler</button>
@@ -6594,8 +6675,14 @@
         //  Messages : rédigés dans l'outil d'administration (clubs + rôles, période, important) ; affichés une fois par
         //  compte, dans la minute ; lisibles dans l'aide (📢 Messages) pendant leur période ; « important » épinglé à l'accueil.
         // =====================================================================
-        // who : 'all' (tout le monde, visiteurs compris) · 'coach' (sauf visiteurs) · 'manager' (Coach admin + Admin) · 'admin'
+        // who : 'all' (tout le monde, visiteurs compris) · 'visitor' (visiteurs seulement) · 'coach' (sauf visiteurs) · 'manager' (Coach admin + Admin) · 'admin'
         const RELEASE_NOTES = [
+            { v: '1.7.1', date: '2026-12-31', items: [
+                { who: 'all', t: '🔒 <b>Appareil perdu ou volé : données mieux protégées.</b> Après <b>12 h</b> sans utilisation, le mot de passe est redemandé à l\'ouverture, même sans réseau. Après <b>7 jours</b> sans connexion au serveur, les données sont effacées de l\'appareil : elles reviennent à la prochaine connexion.' },
+                { who: 'coach', t: '👥 <b>Appareil partagé</b> : quand un autre compte se connecte, les données du compte précédent sont effacées de l\'appareil (entraînements privés compris).' },
+                { who: 'visitor', t: '👀 Les commentaires de match et les comptes rendus restent réservés aux coachs.' },
+                { who: 'admin', t: '🧹 Outil : l\'effacement à distance d\'un appareil s\'affiche <b>en attente</b> puis <b>effacé</b>, et atteint aussi un appareil déjà déconnecté. Sauvegarde JSON sans les empreintes des mots de passe.' },
+            ] },
             { v: '1.7.0', date: '2026-12-30', items: [
                 { who: 'all', t: '🆕 <b>Cette fenêtre</b> : à chaque mise à jour, un résumé de ce qui a changé. Vous la retrouvez dans l\'aide (?) ➔ <b>Nouveautés</b>.' },
                 { who: 'all', t: '📢 <b>Messages</b> : l\'administrateur de CoachDeFoot peut vous informer sur l\'application (maintenance prévue, problème connu, conseil d\'utilisation…). Elle s\'affiche une fois, puis reste lisible dans l\'aide ➔ <b>Messages</b>. Un message <b>important</b> est aussi épinglé en haut de l\'accueil.' },
@@ -6634,7 +6721,7 @@
         const vCmp = (a, b) => { const x = vNum(a), y = vNum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
         const CUR_V = String(APP_VERSION).replace(/^V/i, '');
         function newsRole() { return typeof Cloud !== 'undefined' && Cloud.loggedIn() ? (Cloud.role() || 'coach') : 'admin'; }
-        const whoOk = (who, role) => who === 'all' || (who === 'coach' && role !== 'visitor') || (who === 'manager' && (role === 'admin' || role === 'coach_admin')) || (who === 'admin' && role === 'admin');
+        const whoOk = (who, role) => who === 'all' || (who === 'visitor' && role === 'visitor') || (who === 'coach' && role !== 'visitor') || (who === 'manager' && (role === 'admin' || role === 'coach_admin')) || (who === 'admin' && role === 'admin');
         const notesFor = (role, after) => RELEASE_NOTES
             .filter(n => vCmp(n.v, CUR_V) <= 0 && (after === undefined || vCmp(n.v, after) > 0))
             .map(n => ({ ...n, items: n.items.filter(i => whoOk(i.who, role)) })).filter(n => n.items.length);
@@ -9867,7 +9954,7 @@
             return {
                 id: /^mx_[a-z0-9]{4,30}$/.test(e.id || '') ? e.id : MYEX_PREFIX + uid(),
                 num: numIn(e.num, 1, 99999, 0),
-                category: MYEX_CAT_NAMES[e.category] ? e.category : 'passe',
+                category: Object.prototype.hasOwnProperty.call(MYEX_CAT_NAMES, e.category) ? e.category : 'passe',
                 title,
                 subtitle: String(e.subtitle || '').trim().slice(0, 90),
                 material: cleanLines(e.material, 15, 60),
