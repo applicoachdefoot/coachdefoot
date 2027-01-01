@@ -138,6 +138,14 @@
         .tr-mine { background:#e0f2fe; color:#075985 } .tr-other { background:#f1f5f9; color:#334155 } .tr-legacy { background:#f5f3ff; color:#5b21b6 }
         /* Compte visiteur : onglet Matchs uniquement, sans boutons de modification */
         body.visitor-mode #header-nav, body.visitor-mode #draft-bar { display: none !important; }
+        /* V1.8.0 : onglet « Club » (coachs et CODI) ; compte CODI « club » : Matchs + Club seulement */
+        .nav-member { display: none !important; }
+        body.member-mode .nav-member { display: flex !important; }
+        body.member-mode .nav-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+        body.visitor-mode.codi-mode #header-nav { display: flex !important; }
+        body.codi-mode .nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        body.codi-mode .tab-btn:not([data-view="matches"]):not([data-view="club"]) { display: none !important; }
+        body.codi-mode #view-matches [onclick^="openMatchForm"], body.codi-mode #view-matches [onclick^="deleteMatch"] { display: none !important; }
         body.visitor-mode p:has(> #total-count) { display: none !important; }
         body.visitor-mode #view-matches [onclick^="openMatchForm"], body.visitor-mode #view-matches [onclick^="deleteMatch"] { display: none !important; }
         /* Masquage garanti même si la mise en forme externe ne se charge pas (hors ligne) */
@@ -290,6 +298,19 @@
     <style>/* Mise en forme (Tailwind CSS, licence MIT) intégrée */
 *,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-bottom-8{bottom:-2rem}.-right-1{right:-.25rem}.-right-6{right:-1.5rem}.-top-1{top:-.25rem}.bottom-3{bottom:.75rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-3{left:.75rem}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-2\.5{top:.625rem}.top-3{top:.75rem}.top-4{top:1rem}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.z-\[65\]{z-index:65}.z-\[68\]{z-index:68}.z-\[70\]{z-index:70}.col-span-2{grid-column:span 2/span 2}.col-span-full{grid-column:1/-1}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-4{margin-top:1rem;margin-bottom:1rem}.-mt-1{margin-top:-.25rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-1{margin-left:.25rem}.ml-5{margin-left:1.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3{height:.75rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.max-h-56{max-height:14rem}.max-h-60{max-height:15rem}.max-h-72{max-height:18rem}.max-h-\[28rem\]{max-height:28rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-3{width:.75rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[1\.1rem\]{min-width:1.1rem}.min-w-\[140px\]{min-width:140px}.min-w-\[160px\]{min-width:160px}.min-w-\[64px\]{min-width:64px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-crosshair{cursor:crosshair}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-1\.5{row-gap:.375rem}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.border-cyan-200{--tw-border-opacity:1;border-color:rgb(165 243 252/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87/var(--tw-border-opacity,1))}.border-emerald-900{--tw-border-opacity:1;border-color:rgb(6 78 59/var(--tw-border-opacity,1))}.border-emerald-900\/20{border-color:rgba(6,78,59,.2)}.border-lime-300{--tw-border-opacity:1;border-color:rgb(190 242 100/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-orange-300{--tw-border-opacity:1;border-color:rgb(253 186 116/var(--tw-border-opacity,1))}.border-orange-500{--tw-border-opacity:1;border-color:rgb(249 115 22/var(--tw-border-opacity,1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-300\/40{border-color:rgba(125,211,252,.4)}.border-sky-600{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-500{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42/var(--tw-border-opacity,1))}.border-violet-600{--tw-border-opacity:1;border-color:rgb(124 58 237/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-yellow-300{--tw-border-opacity:1;border-color:rgb(253 224 71/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-l-slate-400{--tw-border-opacity:1;border-left-color:rgb(148 163 184/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-cyan-100{--tw-bg-opacity:1;background-color:rgb(207 250 254/var(--tw-bg-opacity,1))}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-400\/60{background-color:rgba(52,211,153,.6)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/60{background-color:rgba(236,253,245,.6)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-emerald-800{--tw-bg-opacity:1;background-color:rgb(6 95 70/var(--tw-bg-opacity,1))}.bg-emerald-800\/40{background-color:rgba(6,95,70,.4)}.bg-emerald-900\/10{background-color:rgba(6,78,59,.1)}.bg-emerald-900\/30{background-color:rgba(6,78,59,.3)}.bg-emerald-900\/40{background-color:rgba(6,78,59,.4)}.bg-lime-100{--tw-bg-opacity:1;background-color:rgb(236 252 203/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.bg-orange-600{--tw-bg-opacity:1;background-color:rgb(234 88 12/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-sky-800{--tw-bg-opacity:1;background-color:rgb(7 89 133/var(--tw-bg-opacity,1))}.bg-sky-900\/40{background-color:rgba(12,74,110,.4)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-200\/70{background-color:rgba(226,232,240,.7)}.bg-slate-400{--tw-bg-opacity:1;background-color:rgb(148 163 184/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-violet-600{--tw-bg-opacity:1;background-color:rgb(124 58 237/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-10{padding:2.5rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-2{padding-bottom:.5rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-1{padding-left:.25rem}.pl-9{padding-left:2.25rem}.pr-0{padding-right:0}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-sans{font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-\[9rem\]{font-size:9rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.capitalize{text-transform:capitalize}.normal-case{text-transform:none}.italic{font-style:italic}.leading-4{line-height:1rem}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117/var(--tw-text-opacity,1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-lime-800{--tw-text-opacity:1;color:rgb(63 98 18/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-sky-100{--tw-text-opacity:1;color:rgb(224 242 254/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.line-through{text-decoration-line:line-through}.no-underline{text-decoration-line:none}.decoration-slate-300{text-decoration-color:#cbd5e1}.accent-emerald-600{accent-color:#059669}.opacity-0{opacity:0}.opacity-20{opacity:.2}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-300{--tw-ring-opacity:1;--tw-ring-color:rgb(252 211 77/var(--tw-ring-opacity,1))}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-rose-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 113 133/var(--tw-ring-opacity,1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.last\:border-0:last-child{border-width:0}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-emerald-300:hover{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50\/50:hover{background-color:rgba(236,253,245,.5)}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-emerald-800:hover{--tw-bg-opacity:1;background-color:rgb(6 95 70/var(--tw-bg-opacity,1))}.hover\:bg-emerald-800\/40:hover{background-color:rgba(6,95,70,.4)}.hover\:bg-emerald-900\/60:hover{background-color:rgba(6,78,59,.6)}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.hover\:bg-sky-900\/60:hover{background-color:rgba(12,74,110,.6)}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/60:hover{background-color:hsla(0,0%,100%,.6)}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.hover\:text-emerald-700:hover{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.hover\:text-emerald-900:hover{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.hover\:shadow-lg:hover,.hover\:shadow-xl:hover{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129/var(--tw-ring-opacity,1))}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.peer:checked~.peer-checked\:border-current{border-color:currentColor}.peer:checked~.peer-checked\:border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.peer:checked~.peer-checked\:bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.has-\[\:checked\]\:border-emerald-500:has(:checked){--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.has-\[\:checked\]\:border-slate-400:has(:checked){--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.has-\[\:checked\]\:bg-emerald-50:has(:checked){--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.has-\[\:checked\]\:text-slate-400:has(:checked){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.has-\[\:checked\]\:line-through:has(:checked){text-decoration-line:line-through}@media (min-width:640px){.sm\:left-auto{left:auto}.sm\:right-5{right:1.25rem}.sm\:inline{display:inline}.sm\:w-\[26rem\]{width:26rem}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-8{padding:2rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-left{text-align:left}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}
     </style>
+    <style>/* V1.8.0 : classes Tailwind ajoutées pour l'espace club et la discussion (même nommage) */
+.bg-blue-50{background-color:#eff6ff}.bg-cyan-50{background-color:#ecfeff}.bg-indigo-50{background-color:#eef2ff}.bg-indigo-100{background-color:#e0e7ff}.bg-violet-100{background-color:#ede9fe}
+.bg-slate-50\/50{background-color:rgba(248,250,252,.5)}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-white\/60{background-color:rgba(255,255,255,.6)}
+.border-indigo-200{border-color:#c7d2fe}.text-blue-900{color:#1e3a8a}.text-cyan-900{color:#164e63}.text-indigo-900{color:#312e81}.text-rose-900{color:#881337}.text-emerald-100\/90{color:rgba(209,250,229,.9)}
+.hover\:bg-amber-100:hover{background-color:#fef3c7}.hover\:bg-amber-600:hover{background-color:#d97706}.hover\:bg-cyan-100:hover{background-color:#cffafe}.hover\:bg-indigo-100:hover{background-color:#e0e7ff}.hover\:underline:hover{text-decoration-line:underline}
+.break-all{word-break:break-all}.gap-x-4{column-gap:1rem}.inline-flex{display:inline-flex}.items-baseline{align-items:baseline}.items-end{align-items:flex-end}.justify-end{justify-content:flex-end}.justify-start{justify-content:flex-start}
+.leading-relaxed{line-height:1.625}.whitespace-normal{white-space:normal}.resize-y{resize:vertical}.mr-auto{margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-5{margin-bottom:1.25rem}.pb-1{padding-bottom:.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}
+.max-h-40{max-height:10rem}.max-h-\[55vh\]{max-height:55vh}.max-h-\[62vh\]{max-height:62vh}.max-w-\[85\%\]{max-width:85%}.max-w-md{max-width:28rem}.min-h-\[2\.75rem\]{min-height:2.75rem}.min-h-\[50vh\]{min-height:50vh}
+.opacity-40{opacity:.4}.opacity-75{opacity:.75}.rounded-b-2xl{border-bottom-left-radius:1rem;border-bottom-right-radius:1rem}.rounded-bl-md{border-bottom-left-radius:.375rem}.rounded-br-md{border-bottom-right-radius:.375rem}
+.ring-1{box-shadow:0 0 0 1px var(--tw-ring-color)}.ring-emerald-300{--tw-ring-color:#6ee7b7}
+@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}}
+@media (min-width:768px){.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-\[19rem_1fr\]{grid-template-columns:19rem 1fr}}
+    </style>
 </head>
 <body class="min-h-screen flex flex-col text-slate-800">
 
@@ -300,7 +321,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.7.1</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.8.0</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -313,6 +334,7 @@
                         <button data-view="trainings" onclick="showView('trainings')" class="tab-btn relative text-emerald-50 bg-emerald-800/40 flex flex-col items-center justify-center rounded-lg px-1 py-1.5 leading-tight transition hover:bg-emerald-800/70"><span class="text-lg sm:text-xl">🗓️</span><span class="nav-lbl font-bold text-center"><span class="nav-s">Séances</span><span class="nav-l">Entraînements</span></span></button>
                         <button data-view="teams" onclick="showView('teams')" class="tab-btn relative text-emerald-50 bg-emerald-800/40 flex flex-col items-center justify-center rounded-lg px-1 py-1.5 leading-tight transition hover:bg-emerald-800/70"><span class="text-lg sm:text-xl">👕</span><span class="nav-lbl font-bold text-center">Équipes</span></button>
                         <button data-view="matches" onclick="showView('matches')" class="tab-btn relative text-emerald-50 bg-emerald-800/40 flex flex-col items-center justify-center rounded-lg px-1 py-1.5 leading-tight transition hover:bg-emerald-800/70"><span class="text-lg sm:text-xl">⚽</span><span class="nav-lbl font-bold text-center">Matchs</span></button>
+                        <button data-view="club" onclick="showView('club')" class="tab-btn nav-member relative text-emerald-50 bg-emerald-800/40 flex flex-col items-center justify-center rounded-lg px-1 py-1.5 leading-tight transition hover:bg-emerald-800/70"><span class="text-lg sm:text-xl">🏟️</span><span class="nav-lbl font-bold text-center">Club</span></button>
                         <button data-view="data" onclick="showView('data')" class="tab-btn relative text-emerald-50 bg-emerald-800/40 flex flex-col items-center justify-center rounded-lg px-1 py-1.5 leading-tight transition hover:bg-emerald-800/70"><span class="text-lg sm:text-xl">💾</span><span class="nav-lbl font-bold text-center">Données</span><span id="data-badge" class="hidden absolute top-1 right-1 w-3 h-3 bg-amber-400 border-2 border-emerald-700 rounded-full" title="Modifications non exportées"></span></button>
                     </div>
                 </div>
@@ -425,6 +447,19 @@
     <!-- Barre flottante : entraînement en cours (onglet Exercices) -->
     <div id="draft-bar" class="hidden no-print fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:w-[26rem] z-40 bg-emerald-800 text-white rounded-2xl shadow-2xl p-3 flex items-center justify-between gap-3"></div>
 
+    <!-- ==================== LE CLUB (V1.8.0) ==================== -->
+    <div id="view-club" class="hidden flex-grow">
+        <main class="max-w-5xl w-full mx-auto px-4 py-5 sm:px-6">
+            <div id="club-root"></div>
+        </main>
+    </div>
+    <!-- ==================== DISCUSSION (V1.8.0) ==================== -->
+    <div id="view-chat" class="hidden flex-grow">
+        <main class="max-w-5xl w-full mx-auto px-4 py-5 sm:px-6">
+            <div id="chat-root"></div>
+        </main>
+    </div>
+
     <!-- ==================== ESPACE DONNÉES ==================== -->
     <div id="view-data" class="hidden flex-grow">
         <main class="max-w-3xl w-full mx-auto px-4 py-5 sm:px-6">
@@ -486,10 +521,11 @@
 
         // ---------- Niveaux de compte ----------
         const ROLE_INFO = {
-            admin:       { label: 'Admin',       perms: ['edit', 'delete', 'import', 'export'], desc: 'Tous les droits, dont l\'import de sauvegarde.' },
-            coach_admin: { label: 'Coach admin', perms: ['edit', 'delete', 'export'],           desc: 'Modifie et supprime les données. Pas d\'import de sauvegarde.' },
-            coach:       { label: 'Coach',       perms: ['edit', 'export'],                     desc: 'Modifie les données. Pas d\'import ni de suppression depuis l\'onglet Données.' },
+            admin:       { label: 'Admin',       perms: ['edit', 'delete', 'import', 'export'], desc: 'Administration de l\'application, depuis l\'outil d\'administration seulement.' },
+            coach_admin: { label: 'Coach admin', perms: ['edit', 'delete', 'export', 'import'], desc: 'Modifie et supprime les données, exporte et importe une sauvegarde de la catégorie.' },
+            coach:       { label: 'Coach',       perms: ['edit'],                               desc: 'Modifie les données. Pas d\'export, d\'import ni de suppression depuis l\'onglet Données.' },
             visitor:     { label: 'Visiteur',    perms: [],                                     desc: 'Consultation des matchs uniquement : recherche, statistiques, impression et PDF.' },
+            codi:        { label: 'CODI',        perms: [],                                     desc: 'Membre du comité directeur : informations du club, tableau de bord (effectifs, résultats, calendrier), messages généraux.' },
         };
         // Actions qui modifient les données : grisées et inopérantes pour un visiteur
         const RO_STEMS = ['delete', 'remove'];   // toute fonction dont le nom commence par…
@@ -810,6 +846,8 @@
             // 12 h sans activité : mot de passe redemandé à l'ouverture, même hors réseau (données gardées).
             // 7 jours sans réponse du serveur : données effacées de l'appareil (elles reviennent à la connexion).
             const LOCK_HOURS = 12, WIPE_DAYS = 7, OK_KEY = 'cdf_last_ok';
+            // Caches liés au compte : effacés avec ses données (déconnexion, appareil vidé, autre compte)
+            const CLUB_KEYS = ['cdf_messages', 'cdf_msg_seen', 'cdf_seen_pending', 'cdf_club_info', 'cdf_chat', 'cdf_dir'];
             let lastOk = (() => { const v = parseInt(localStorage.getItem(OK_KEY) || '', 10); return v > 0 && v <= Date.now() ? v : 0; })();
             if (!lastOk) { lastOk = Date.now(); try { localStorage.setItem(OK_KEY, String(lastOk)); } catch (e) {} }   // mise à jour depuis la V1.7.0 : on part de maintenant
             function noteOk() {
@@ -823,7 +861,7 @@
                 st = {}; saveSt();
                 wipeLocal();
                 try { localStorage.removeItem(DRAFT_KEY); tdraft = null; } catch (e2) {}
-                ['cdf_messages', 'cdf_msg_seen', 'cdf_seen_pending'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+                CLUB_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); try { ClubSpace.clear(); } catch (e) {}
                 closePModal();
                 setStatus('off'); applyRole(); identityChanged();
                 showLogin(message);
@@ -853,7 +891,7 @@
                     .then(async res => {
                         let d = {}; try { d = await res.json(); } catch (e) {}
                         if (st.oldToken !== tok || st.token) return false;
-                        if (['session_wiped', 'account_disabled', 'account_expired'].includes(d.error)) { wipeDevice('🔒 ' + (d.message || 'Les données ont été effacées de cet appareil.')); return true; }
+                        if (['session_wiped', 'account_disabled', 'account_expired', 'admin_app'].includes(d.error)) { wipeDevice('🔒 ' + (d.message || 'Les données ont été effacées de cet appareil.')); return true; }
                         if (res.ok || d.error === 'unauthorized') { delete st.oldToken; saveSt(); }   // jeton inconnu : plus rien à attendre
                         return false;
                     })
@@ -959,10 +997,10 @@
 
             function handleAuthError(e) {
                 if (e.status !== 401 && e.status !== 403) return false;
-                if (['session_wiped', 'account_disabled', 'account_expired'].includes(e.code)) {
+                if (['session_wiped', 'account_disabled', 'account_expired', 'admin_app'].includes(e.code)) {
                     // Ordre de l'administrateur (appareil perdu, compte supprimé…), compte désactivé ou expiré :
                     // on efface tout de cet appareil (V1.7.1 : aussi pour un compte désactivé ou expiré)
-                    wipeDevice('🔒 ' + e.message + (e.code === 'session_wiped' ? '' : ' Les données ont été effacées de cet appareil.'));
+                    wipeDevice('🔒 ' + e.message + (e.code === 'session_wiped' || e.code === 'admin_app' ? '' : ' Les données ont été effacées de cet appareil.'));
                     return true;
                 }
                 // jeton gardé de côté : à l'écran de connexion, l'appli vérifie si un effacement l'attend (V1.7.1)
@@ -1088,10 +1126,12 @@
                     if (r.category && st.user && st.user.clubWide && st.viewCat !== r.category) { st.viewCat = r.category; }
                     r.items.forEach(it => queueRemote(it));
                     st.rev = r.rev; more = r.more;
+                    const core = u => JSON.stringify({ ...u, club: u.club ? { ...u.club, chatV: 0, infoV: 0 } : null });
+                    if (r.user && st.user && JSON.stringify(r.user) !== JSON.stringify(st.user) && core(r.user) === core(st.user)) { st.user = r.user; }   // seulement un compteur (V1.8.0)
                     if (r.user && st.user && JSON.stringify(r.user) !== JSON.stringify(st.user)) {
                         const before = st.user.role;
                         st.user = r.user;
-                        if (before !== r.user.role) { applyRole(); toast(`🎚️ Votre niveau de compte est maintenant : ${roleLabel()}`); }
+                        if (before !== r.user.role || !!st.user.codi !== !!r.user.codi) { applyRole(); toast(`🎚️ Votre niveau de compte est maintenant : ${roleLabel()}`); }
                         else setStatus(status);
                         identityChanged();
                     }
@@ -1112,6 +1152,7 @@
                     checkGrids().catch(() => {});
                     checkClubSheets().catch(() => {});
                     checkMessages().catch(() => {}).finally(() => { try { News.flushSeen(); News.refresh(); } catch (e) {} });
+                    try { ClubSpace.onSync(st.user); } catch (e) { console.warn(e); }     // infos du club et discussion : seulement si leur compteur a changé
                     if (preview) previewRefresh().catch(() => {});   // aperçu : suit les changements faits dans l'outil d'administration
                     lastSync = new Date(); lastError = '';
                     setStatus(pendingCount() ? 'pending' : 'ok');
@@ -1160,7 +1201,7 @@
                     // Appareil partagé : autre compte qu'avant, on efface les données du précédent (V1.7.1)
                     st = { ownersV: st.ownersV }; wipeLocal();
                     try { localStorage.removeItem(DRAFT_KEY); tdraft = null; } catch (e2) {}
-                    ['cdf_messages', 'cdf_msg_seen', 'cdf_seen_pending'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+                    CLUB_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); try { ClubSpace.clear(); } catch (e) {}
                 }
                 delete st.oldToken;
                 const prevCat = st.catId, newCat = r.user.category ? r.user.category.id : null;
@@ -1209,6 +1250,7 @@
                 stopTimers();
                 st = {}; saveSt();
                 wipeLocal();                         // on ne laisse pas les données des enfants sur un appareil partagé
+                CLUB_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} }); try { ClubSpace.clear(); } catch (e) {}
                 closePModal();
                 setStatus('off');
                 applyRole(); identityChanged();
@@ -1252,11 +1294,14 @@
                     /* Bloc compte : même style que les onglets de l'en-tête */
                     #cl-bar{display:none;gap:.25rem;padding:.25rem;border-radius:.75rem;background:rgba(6,78,59,.3);flex:none}
                     #cl-bar.on{display:grid;grid-template-columns:repeat(2,46px)}
+                    #cl-chat{display:none} body.member-mode #cl-chat{display:flex} #cl-chat.on{background:#fff;color:#047857}
+                    body.member-mode #cl-bar.on{grid-template-columns:repeat(3,46px)}
+                    body.member-mode #cl-bar[data-s=pending].on,body.member-mode #cl-bar[data-s=offline].on,body.member-mode #cl-bar[data-s=error].on{grid-template-columns:64px 46px 46px}
                     #cl-bar .cl-tl{display:none}
                     #cl-bar .cl-tl.warn{display:block;font-size:10px}
                     #cl-bar[data-s=pending].on,#cl-bar[data-s=offline].on,#cl-bar[data-s=error].on{grid-template-columns:64px 46px}
                     @media (min-width:640px){#header-nav{margin-left:auto}}
-                    @media (min-width:1100px){#cl-bar.on,#cl-bar[data-s].on{grid-template-columns:repeat(2,100px)}#cl-bar .cl-tl{display:block}#cl-bar .cl-tl.warn{font-size:12px}}
+                    @media (min-width:1100px){#cl-bar.on,#cl-bar[data-s].on{grid-template-columns:repeat(2,100px)}body.member-mode #cl-bar.on,body.member-mode #cl-bar[data-s].on{grid-template-columns:repeat(3,100px)}#cl-bar .cl-tl{display:block}#cl-bar .cl-tl.warn{font-size:12px}}
                     .cl-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;border:0;border-radius:.5rem;padding:.375rem .25rem;line-height:1.25;color:#ecfdf5;background:rgba(6,95,70,.4);cursor:pointer;transition:background .15s;min-width:0}
                     .cl-tab:hover{background:rgba(6,95,70,.7)}
                     .cl-tab:disabled{opacity:.6;cursor:wait}
@@ -1272,6 +1317,7 @@
                     /* Téléphone : une ligne sous les onglets */
                     @media (max-width:639px){
                         #cl-bar.on,#cl-bar[data-s].on{grid-template-columns:1fr auto;width:100%}
+                        body.member-mode #cl-bar.on,body.member-mode #cl-bar[data-s].on{grid-template-columns:1fr auto auto}
                         #cl-bar .cl-tl,#cl-bar .cl-tl.warn{display:block}
                         .cl-txt{align-items:flex-start!important}
                         .cl-tab{flex-direction:row;gap:.5rem;padding:.35rem .6rem;justify-content:flex-start}
@@ -1301,7 +1347,7 @@
                 }, true);
                 // Envoi d'un formulaire de saisie par un visiteur : bloqué
                 document.addEventListener('submit', ev => {
-                    if (!loggedIn() || can('edit') || ev.target.closest('#cl-login')) return;
+                    if (!loggedIn() || can('edit') || ev.target.closest('#cl-login') || ev.target.closest('[data-free]')) return;   // data-free : espace club, discussion, Mon compte (V1.8.0)
                     ev.preventDefault(); ev.stopImmediatePropagation();
                     denied('edit');
                 }, true);
@@ -1309,7 +1355,7 @@
                 const roForms = () => {
                     if (!loggedIn() || can('edit')) return;
                     document.querySelectorAll('#pmodal form').forEach(f => {
-                        if (f.dataset.ro) return;
+                        if (f.dataset.ro || f.dataset.free) return;
                         f.dataset.ro = '1';
                         f.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = true; });
                         f.querySelectorAll('button').forEach(b => {
@@ -1334,12 +1380,18 @@
                             <span id="cl-name" class="cl-tl nav-lbl"></span><span id="cl-sub" class="cl-st"></span>
                         </span>
                     </button>
+                    <button type="button" id="cl-chat" class="cl-tab" title="Discussion interne du club">
+                        <span style="position:relative;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <b id="cl-chat-n" class="hidden" style="position:absolute;top:-7px;right:-10px;min-width:1.1rem;height:1.1rem;padding:0 .25rem;border-radius:9999px;background:#f43f5e;color:#fff;font-size:10px;line-height:1.1rem;text-align:center;border:2px solid #047857"></b></span>
+                        <span class="cl-tl nav-lbl">Discussion</span>
+                    </button>
                     <button type="button" id="cl-out" class="cl-tab" title="Se déconnecter">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
                         <span class="cl-tl nav-lbl">Déconnexion</span>
                     </button>`;
                 bar.querySelector('#cl-me').addEventListener('click', openAccount);
                 bar.querySelector('#cl-out').addEventListener('click', confirmLogout);
+                bar.querySelector('#cl-chat').addEventListener('click', () => { try { ClubSpace.openChat(); } catch (e) {} });
                 // À droite des onglets (et toujours visible, même sur l'accueil où les onglets sont masqués)
                 const nav = document.getElementById('header-nav');
                 if (nav && nav.parentElement) nav.parentElement.appendChild(bar);
@@ -1452,6 +1504,14 @@
                 bar.querySelector('#cl-me').title = `${name}${u.club ? ' — ' + u.club.name : ''}${u.category ? ' ' + u.category.name : ''} — ${roleLabel()}\n${LABELS[s] || ''}${lastError ? '\nDernière erreur : ' + lastError : ''}\n(cliquer pour ouvrir Mon compte)`;
             }
 
+            async function saveEmail(v) {
+                try {
+                    const r = await api('PATCH', '/api/me', { email: String(v || '').trim() });
+                    if (st.user) { st.user.email = r.email; saveSt(); }
+                    toast(r.email ? '✉️ E-mail enregistré' : '✉️ E-mail retiré de l\'annuaire');
+                    try { ClubSpace.dirChanged(); } catch (e) {}
+                } catch (e) { if (!handleAuthError(e)) toast('⚠️ ' + e.message); }
+            }
             function openAccount() {
                 if (!loggedIn()) return;
                 const u = st.user || {}, n = pendingCount();
@@ -1463,7 +1523,8 @@
                         <div><b>Identifiant :</b> ${esc(u.login || '')}</div>
                         <div><b>Club :</b> ${esc(u.club ? u.club.name : '—')}</div>
                         <div><b>Catégorie :</b> ${esc(isClubWide() ? 'toutes les catégories du club (consultation des matchs)' : u.category ? u.category.name : '—')}</div>
-                        <div><b>Niveau :</b> ${esc(roleLabel())} <span class="text-slate-500">— ${esc((ROLE_INFO[role()] || {}).desc || '')}</span></div>
+                        <div><b>Niveau :</b> ${esc(roleLabel())} <span class="text-slate-500">— ${esc((ROLE_INFO[isCodiClub() ? 'codi' : role()] || {}).desc || '')}</span></div>
+                        ${isCodi() && !isCodiClub() ? `<div><b>⭐ Membre du CODI</b> <span class="text-slate-500">— informations du club, tableau de bord et messages généraux</span></div>` : ''}
                         <div><b>Accès valable :</b> ${esc(until)}</div>
                         <div><b>Appareil :</b> ${esc(deviceName())}</div>
                     </div>
@@ -1476,7 +1537,12 @@
                         <button onclick="Cloud.syncNow()" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">🔄 Synchroniser maintenant</button>
                         <button onclick="Cloud.confirmLogout()" class="flex-1 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold border border-rose-200">🚪 Se déconnecter</button>
                     </div>
-                    ${isAdmin() ? `<button onclick="Cloud.previewPicker()" class="w-full mt-2 px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold border border-indigo-200">🎨 Aperçu des couleurs d'un club <span class="font-normal text-xs">(Admin)</span></button>` : ''}
+                    ${isMember() ? `<form data-free="1" onsubmit="event.preventDefault();Cloud.saveEmail(this.em.value)" class="mt-3 bg-white border border-slate-200 rounded-xl p-3">
+                        <label class="block text-sm font-bold text-slate-700 mb-1" for="acc-email">✉️ Mon e-mail <span class="font-normal text-slate-500">(annuaire du club)</span></label>
+                        <div class="flex gap-2"><input id="acc-email" name="em" type="email" maxlength="120" autocomplete="email" value="${esc(u.email || '')}" placeholder="prenom.nom@exemple.fr" class="flex-1 min-w-0 border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                        <button class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Enregistrer</button></div>
+                        <p class="text-xs text-slate-500 mt-1">Visible par les coachs et le CODI de votre club, et par l'administrateur de l'appli. Laissez vide pour ne pas l'afficher.</p>
+                    </form>` : ''}
                     <button onclick="closePModal()" class="w-full mt-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Fermer</button>`);
             }
 
@@ -1586,7 +1652,11 @@
 
             const isAdmin = () => loggedIn() && !!st.user && st.user.role === 'admin';
             const role = () => (st.user && st.user.role) || '';
-            const roleLabel = () => (ROLE_INFO[role()] || { label: role() || '—' }).label;
+            // V1.8.0 : CODI = badge sur un Coach / Coach admin, ou compte CODI « club » (visiteur de tout le club + badge)
+            const isCodi = () => loggedIn() && !!(st.user && st.user.codi);
+            const isCodiClub = () => isCodi() && role() === 'visitor';
+            const isMember = () => loggedIn() && !!(st.user && st.user.club) && (role() === 'coach' || role() === 'coach_admin' || isCodi());
+            const roleLabel = () => isCodiClub() ? 'CODI (club)' : (ROLE_INFO[role()] || { label: role() || '—' }).label + (isCodi() ? ' · CODI' : '');
             // Sans serveur (mode local) : tous les droits
             const can = p => !loggedIn() || !!(ROLE_INFO[role()] && ROLE_INFO[role()].perms.includes(p));
 
@@ -1596,13 +1666,16 @@
                 roToast = Date.now();
                 toast(what === 'edit' ? '👁️ Compte visiteur : consultation uniquement.'
                     : what === 'delete' ? '🔒 Suppression réservée aux comptes Admin et Coach admin.'
-                    : '🔒 Import réservé aux comptes Admin.');
+                    : '🔒 Import réservé aux comptes Coach admin.');
             }
 
             // Applique le niveau à l'interface
             function applyRole() {
                 const b = document.body;
                 b.classList.toggle('visitor-mode', isVisitor());
+                b.classList.toggle('codi-mode', isCodiClub());
+                b.classList.toggle('member-mode', isMember());
+                try { ClubSpace.applyRole(); } catch (e) {}
                 b.classList.toggle('cl-ro', loggedIn() && !can('edit'));
                 b.classList.toggle('cl-nodel', loggedIn() && !can('delete'));
                 b.classList.toggle('cl-noimp', loggedIn() && !can('import'));
@@ -1668,7 +1741,7 @@
             }
 
             return {
-                active, loggedIn, isAdmin, categoryName, categoryPalier, clubName, isVisitor, isClubWide, viewCats, switchCategory, loadCategories,
+                active, loggedIn, isAdmin, isCodi, isCodiClub, isMember, saveEmail, api, handleAuthError, user: () => st.user || null, categoryName, categoryPalier, clubName, isVisitor, isClubWide, viewCats, switchCategory, loadCategories,
                 trainingAuthor, canEditTraining, sync, can, role, roleLabel, blockWrite, denied, start, changed, logout, confirmLogout, syncNow,
                 _submit: submit, _choose: c => afterLogin(c), idleMin, previewPicker, previewClub, previewEnd, previewLogin, previewLoginClose,
                 // Nettoyage au chargement (V1.6.1) : un élément seulement remis en forme (identique au serveur avant nettoyage)
@@ -1691,12 +1764,653 @@
         })();
 
         // =====================================================================
+        //   🏟️ ESPACE DU CLUB (V1.8.0)
+        //   ℹ️ Le club : organigramme, agenda, lieux, infos pratiques, liens — tenu par le CODI
+        //   📊 Tableau de bord (CODI) : effectifs, résultats, calendrier de toutes les catégories (+ export)
+        //   💬 Discussion interne + 📒 annuaire : messages courts, effacés automatiquement après 30 jours
+        //   Économe : l'appli ne redemande les infos / les messages que si leur compteur (envoyé avec le compte) a changé.
+        // =====================================================================
+        const ClubSpace = (() => {
+            const INFO_KEY = 'cdf_club_info', CHAT_KEY = 'cdf_chat', DIR_KEY = 'cdf_dir';
+            const MAX_BODY = 1000, DIR_MAX_AGE = 6 * 3600e3, DASH_MAX_AGE = 5 * 60e3;
+            const rd = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+            const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+            const blankChat = () => ({ uid: null, club: null, rev: 0, msgs: [], reads: {}, seen: {} });
+            let info = rd(INFO_KEY) || { club: null, v: -1, data: null, at: null, by: '' };
+            let chat = rd(CHAT_KEY) || blankChat();
+            let dir = rd(DIR_KEY) || null;               // { club, uid, at, people, categories, admin }
+            let dash = null;                             // tableau de bord : en mémoire seulement
+            const ui = { clubTab: 'info', chatTab: 'convs', conv: null, q: '', dq: '', dashCat: 'all', drafts: {}, edit: null, editSec: 'org' };
+            const busy = {};
+            const me = () => Cloud.userId();
+            const user = () => Cloud.user() || {};
+            const clubId = () => (user().club && user().club.id) || null;
+            const sidN = v => (Number.isInteger(+v) && +v > 0 ? +v : 0);
+            const nowISO = () => new Date().toISOString();
+            const S = v => String(v ?? '');
+            const nl = t => esc(t).replace(/\n/g, '<br>');
+            // Liens cliquables (https seulement) dans un texte déjà échappé
+            const linkify = html => html.replace(/(https?:\/\/[^\s<>"']+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="underline font-semibold break-all">${u}</a>`);
+            const when = iso => {
+                const d = new Date(iso); if (isNaN(d)) return '';
+                const today = new Date(); const y = new Date(Date.now() - 864e5);
+                const hm = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                if (d.toDateString() === today.toDateString()) return hm;
+                if (d.toDateString() === y.toDateString()) return 'hier ' + hm;
+                return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' ' + hm;
+            };
+            async function call(method, path, body) {
+                try { return await Cloud.api(method, path, body); }
+                catch (e) { if (Cloud.handleAuthError(e)) throw e; throw e; }
+            }
+            function clear() {
+                info = { club: null, v: -1, data: null, at: null, by: '' }; chat = blankChat(); dir = null; dash = null;
+                ui.conv = null; ui.drafts = {}; ui.edit = null;
+                updateBadge();
+            }
+
+            // ---------- Synchronisation ----------
+            function onSync(u) {
+                if (!Cloud.isMember() || !u || !u.club) { updateBadge(); return; }
+                if (chat.uid !== u.id || chat.club !== u.club.id) { chat = blankChat(); chat.uid = u.id; chat.club = u.club.id; }
+                if (info.club !== u.club.id || info.v !== (u.club.infoV || 0)) loadInfo();
+                if ((u.club.chatV || 0) !== chat.rev) loadChat();
+                if (!dir || dir.club !== u.club.id || dir.uid !== u.id || Date.now() - dir.at > DIR_MAX_AGE) loadDir();
+                updateBadge();
+            }
+            async function loadInfo() {
+                if (busy.info) return; busy.info = true;
+                try {
+                    const r = await call('GET', '/api/club/info');
+                    info = { club: clubId(), v: r.v || 0, data: r.info || null, at: r.updatedAt || null, by: r.updatedBy || '' };
+                    wr(INFO_KEY, info);
+                    if (currentView === 'club' && !ui.edit) renderClub();
+                    if (currentView === 'home') renderHome();
+                } catch (e) { console.warn('infos du club', e.message); } finally { busy.info = false; }
+            }
+            async function loadDir(force) {
+                if (busy.dir) return; busy.dir = true;
+                try {
+                    const r = await call('GET', '/api/directory');
+                    dir = { club: clubId(), uid: me(), at: Date.now(), people: r.people || [], categories: r.categories || [], admin: r.admin || null };
+                    wr(DIR_KEY, dir);
+                    if (currentView === 'chat') refreshChatView();
+                    if (currentView === 'club' && !ui.edit) renderClub();
+                } catch (e) { console.warn('annuaire', e.message); } finally { busy.dir = false; }
+            }
+            function dirChanged() { if (dir) dir.at = 0; loadDir(); }
+            async function loadChat() {
+                if (busy.chat) return; busy.chat = true;
+                try {
+                    let more = true, guard = 0;
+                    while (more && guard++ < 10) {
+                        const r = await call('GET', '/api/chat?since=' + (chat.rev || 0));
+                        const byId = new Map(chat.msgs.map(m => [m.id, m]));
+                        (r.msgs || []).forEach(m => { if (m.deleted) byId.delete(m.id); else byId.set(m.id, m); });
+                        chat.msgs = [...byId.values()];
+                        chat.reads = r.reads || {}; chat.seen = r.seen || {}; chat.rev = r.rev || 0; more = !!r.more;
+                    }
+                    prune(); wr(CHAT_KEY, chat);
+                    updateBadge();
+                    if (currentView === 'chat') refreshChatView();
+                    if (currentView === 'home') renderHome();
+                } catch (e) { console.warn('discussion', e.message); } finally { busy.chat = false; }
+            }
+            function prune() { const t = nowISO(); chat.msgs = chat.msgs.filter(m => !m.expires || m.expires > t); }
+
+            // ---------- Conversations ----------
+            const person = id => (dir && dir.people.find(p => p.id === id)) || null;
+            const catName = id => { const c = dir && dir.categories.find(x => x.id === id); return c ? c.name : (user().category && user().category.id === id ? user().category.name : 'catégorie'); };
+            function otherOf(m) { return m.from === me() ? m.to : m.from; }
+            function convList() {
+                prune();
+                const map = new Map();
+                for (const m of chat.msgs) { if (!map.has(m.conv)) map.set(m.conv, []); map.get(m.conv).push(m); }
+                return [...map.entries()].map(([conv, list]) => {
+                    list.sort((a, b) => a.id - b.id);
+                    const last = list[list.length - 1], first = list[0];
+                    const unread = list.filter(m => m.id > (chat.reads[conv] || 0) && m.from !== me()).length;
+                    return { conv, kind: first.kind, list, last, first, unread };
+                }).sort((a, b) => b.last.id - a.last.id);
+            }
+            function convTitle(c) {
+                const f = c.first;
+                if (c.kind === 'adm') return { icon: '🛠️', t: 'Administrateur CoachDeFoot', sub: 'problème ou question sur l\'appli' };
+                if (c.kind === 'grp') return { icon: '👥', t: 'Coachs ' + catName(f.cat), sub: 'toute la catégorie' };
+                if (c.kind === 'bc') return { icon: f.urgent ? '🔴' : '📢', t: f.title || (f.from === 'admin' ? 'Message de l\'administrateur' : 'Message du CODI'), sub: 'de ' + f.fromName };
+                const oid = c.list.map(otherOf).find(Boolean), p = person(oid);
+                const name = p ? p.name : (c.list.find(m => m.from === oid) || {}).fromName || 'Contact';
+                return { icon: '💬', t: name, sub: p ? (p.category ? p.category : '') + (p.codi || p.role === 'codi' ? (p.category ? ' · ' : '') + 'CODI' : '') : '', other: oid };
+            }
+            const unreadTotal = () => convList().reduce((a, c) => a + c.unread, 0);
+            const urgentUnread = () => convList().filter(c => c.kind === 'bc' && c.first.urgent && c.unread);
+            function updateBadge() {
+                const n = Cloud.isMember() ? unreadTotal() : 0;
+                const b = document.getElementById('cl-chat-n');
+                if (b) { b.textContent = n > 99 ? '99+' : String(n); b.classList.toggle('hidden', !n); }
+                const t = document.getElementById('nav-chat-n');
+                if (t) { t.textContent = n > 99 ? '99+' : String(n); t.classList.toggle('hidden', !n); }
+            }
+            async function markRead(c) {
+                if (!c) return;
+                const last = c.list.filter(m => m.from !== me()).reduce((a, m) => Math.max(a, m.id), 0);
+                if (!last || last <= (chat.reads[c.conv] || 0)) return;
+                chat.reads[c.conv] = last; wr(CHAT_KEY, chat); updateBadge();
+                try { await call('POST', '/api/chat/read', { conv: c.conv, lastId: last }); } catch (e) {}
+            }
+
+            // ---------- Écran 💬 Discussion ----------
+            function renderChat() {
+                const root = document.getElementById('chat-root');
+                if (!root) return;
+                if (!Cloud.isMember()) { root.innerHTML = `<p class="text-center text-slate-500 py-10">La discussion est réservée aux coachs et au CODI du club.</p>`; return; }
+                if (dir === null) loadDir();
+                const list = convList(), un = list.reduce((a, c) => a + c.unread, 0);
+                const tabBtn = (k, label) => `<button onclick="ClubSpace.chatTab('${k}')" class="flex-1 px-3 py-2 rounded-lg font-bold text-sm ${ui.chatTab === k ? 'bg-white text-emerald-800 shadow' : 'text-slate-600 hover:bg-white/60'}">${label}</button>`;
+                root.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div><h2 class="text-2xl font-bold font-fun text-slate-800">💬 Discussion</h2>
+                        <p class="text-sm text-slate-500">Entre coachs et CODI de ${esc(Cloud.clubName() || 'votre club')} · messages effacés automatiquement après 30 jours</p></div>
+                        <button onclick="ClubSpace.compose()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl shadow">✏️ Nouveau message</button>
+                    </div>
+                    <div class="flex gap-1 bg-slate-100 rounded-xl p-1 mb-4 max-w-md">${tabBtn('convs', `💬 Conversations${un ? ` <span class="ml-1 bg-rose-500 text-white rounded-full px-1.5 text-xs">${un}</span>` : ''}`)}${tabBtn('dir', '📒 Annuaire')}</div>
+                    <div id="cs-chat-body">${ui.chatTab === 'dir' ? dirHTML() : convsHTML(list)}</div>`;
+                if (ui.chatTab === 'convs' && ui.conv) afterThreadRender();
+            }
+            function refreshChatView() {
+                // Une saisie en cours n'est jamais effacée : on ne redessine que la liste et les messages
+                const ta = document.getElementById('cs-ta');
+                if (ta && ui.chatTab === 'convs' && ui.conv) {
+                    ui.drafts[ui.conv] = ta.value;
+                    const l = document.getElementById('cs-convs'); if (l) l.innerHTML = convItemsHTML(convList());
+                    const m = document.getElementById('cs-msgs'); const c = convList().find(x => x.conv === ui.conv);
+                    if (m && c) { m.innerHTML = msgsHTML(c); afterThreadRender(); }
+                    return;
+                }
+                renderChat();
+            }
+            function convItemsHTML(list) {
+                const q = ui.q.trim().toLowerCase();
+                const rows = list.filter(c => { if (!q) return true; const t = convTitle(c); return (t.t + ' ' + c.list.map(m => m.body).join(' ')).toLowerCase().includes(q); });
+                if (!rows.length) return `<p class="text-sm text-slate-500 p-4 text-center">${q ? 'Aucune conversation trouvée.' : 'Aucun message pour l\'instant.<br>Touchez « ✏️ Nouveau message » ou l\'annuaire pour écrire à quelqu\'un.'}</p>`;
+                return rows.map(c => {
+                    const t = convTitle(c), lm = c.last;
+                    const prev = (lm.from === me() ? 'Vous : ' : c.kind === 'grp' || c.kind === 'bc' ? lm.fromName.split(/\s+/)[0] + ' : ' : '') + (lm.body || '');
+                    return `<button onclick="ClubSpace.open('${esc(c.conv)}')" class="w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-xl ${ui.conv === c.conv ? 'bg-emerald-50 ring-1 ring-emerald-300' : 'hover:bg-slate-50'}">
+                        <span class="w-10 h-10 shrink-0 rounded-full ${c.kind === 'bc' ? (c.first.urgent ? 'bg-rose-100' : 'bg-amber-100') : c.kind === 'grp' ? 'bg-cyan-100' : c.kind === 'adm' ? 'bg-indigo-100' : 'bg-emerald-100'} flex items-center justify-center text-lg">${t.icon}</span>
+                        <span class="min-w-0 flex-1"><span class="flex items-baseline justify-between gap-2"><b class="truncate text-slate-800 ${c.unread ? '' : 'font-semibold'}">${esc(t.t)}</b><span class="text-[11px] text-slate-400 shrink-0">${esc(when(lm.at))}</span></span>
+                        <span class="flex items-center gap-2"><span class="truncate text-xs ${c.unread ? 'text-slate-800 font-semibold' : 'text-slate-500'}">${esc(prev.slice(0, 90))}</span>${c.unread ? `<span class="ml-auto shrink-0 bg-rose-500 text-white rounded-full text-[11px] font-bold px-1.5">${c.unread}</span>` : ''}</span></span>
+                    </button>`;
+                }).join('');
+            }
+            function convsHTML(list) {
+                const c = ui.conv ? list.find(x => x.conv === ui.conv) : null;
+                if (ui.conv && !c && !ui.conv.startsWith('new:')) ui.conv = null;
+                const listCol = `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-2 ${ui.conv ? 'hidden md:block' : ''}">
+                        <input oninput="ClubSpace.search(this.value)" value="${esc(ui.q)}" placeholder="🔎 Rechercher" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm mb-2">
+                        <div id="cs-convs" class="space-y-0.5 max-h-[62vh] overflow-y-auto">${convItemsHTML(list)}</div></div>`;
+                const threadCol = ui.conv ? threadHTML(c) : `<div class="hidden md:flex bg-white/60 rounded-2xl border border-dashed border-slate-300 items-center justify-center p-10 text-slate-400 text-sm text-center">Choisissez une conversation<br>ou écrivez un nouveau message.</div>`;
+                return `<div class="grid md:grid-cols-[19rem_1fr] gap-4">${listCol}${threadCol}</div>
+                    <p class="text-xs text-slate-400 mt-4 text-center">🔒 Messages visibles seulement par leurs destinataires, effacés après 30 jours. N'y mettez pas d'informations médicales ou sensibles sur les enfants.</p>`;
+            }
+            // Conversation ouverte (ou nouvelle : « new:dm:<id> », « new:grp », « new:adm »)
+            function threadHTML(c) {
+                let t, kind, target = null, canWrite = true, bc = null;
+                if (c) { t = convTitle(c); kind = c.kind; if (kind === 'bc') { bc = c.first; canWrite = false; } if (kind === 'dm') target = t.other; }
+                else {
+                    const [, k, id] = ui.conv.split(':'); kind = k;
+                    if (k === 'dm') { target = sidN(id); const p = person(target); t = { icon: '💬', t: p ? p.name : 'Contact', sub: p ? p.category : '' }; }
+                    else if (k === 'grp') t = { icon: '👥', t: 'Coachs ' + catName(user().category && user().category.id), sub: 'toute la catégorie' };
+                    else t = { icon: '🛠️', t: 'Administrateur CoachDeFoot', sub: 'problème ou question sur l\'appli' };
+                }
+                const p = target ? person(target) : null;
+                const draft = ui.drafts[ui.conv] || '';
+                return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col min-h-[50vh]">
+                    <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-100">
+                        <button onclick="ClubSpace.open(null)" class="md:hidden w-9 h-9 rounded-full bg-slate-100 font-bold" aria-label="Retour">←</button>
+                        <span class="text-2xl">${t.icon}</span>
+                        <div class="min-w-0 flex-1"><b class="block truncate text-slate-800">${esc(t.t)}</b><span class="block text-xs text-slate-500 truncate">${esc(t.sub || '')}${bc ? ` · ${bcTargetTxt(bc)}` : ''}</span></div>
+                        ${p && p.email ? `<a href="mailto:${esc(p.email)}" class="text-sm font-semibold text-emerald-700 hover:underline shrink-0" title="${esc(p.email)}">✉️ E-mail</a>` : ''}
+                    </div>
+                    <div id="cs-msgs" class="flex-1 overflow-y-auto px-3 py-3 space-y-2 max-h-[55vh]">${c ? msgsHTML(c) : `<p class="text-center text-sm text-slate-400 py-8">Nouvelle conversation : écrivez votre premier message.</p>`}</div>
+                    ${canWrite ? `<form data-free="1" onsubmit="event.preventDefault();ClubSpace.send()" class="border-t border-slate-100 p-3">
+                        <div class="flex gap-2 items-end">
+                            <textarea id="cs-ta" rows="2" maxlength="${MAX_BODY}" oninput="ClubSpace.typed(this)" onkeydown="if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();ClubSpace.send()}" placeholder="Votre message…" class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm resize-y min-h-[2.75rem]">${esc(draft)}</textarea>
+                            <button id="cs-send" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl">Envoyer</button>
+                        </div>
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>Ctrl + Entrée pour envoyer</span><span id="cs-cnt">${draft.length} / ${MAX_BODY}</span></div>
+                    </form>` : bcFooterHTML(bc)}
+                </div>`;
+            }
+            function bcTargetTxt(m) {
+                const t = m.target; if (!t) return m.n ? `${m.n} destinataire(s)` : '';
+                const parts = [];
+                if (t.all) parts.push('tout le club');
+                (t.cats || []).forEach(id => parts.push(catName(id)));
+                (t.roles || []).forEach(r => parts.push({ coach: 'Coachs', coach_admin: 'Coach admin', codi: 'CODI' }[r] || r));
+                if ((t.users || []).length) parts.push(`${t.users.length} personne(s)`);
+                return 'à : ' + parts.join(', ');
+            }
+            function bcFooterHTML(m) {
+                if (m.from === me()) return `<div class="border-t border-slate-100 p-3 text-xs text-slate-500 text-center">Message général envoyé par vous · ${m.reply ? 'réponses possibles en privé' : 'sans réponse attendue'}</div>`;
+                if (m.reply) return `<div class="border-t border-slate-100 p-3"><button onclick="ClubSpace.replyTo(${m.id})" class="w-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold px-4 py-2.5 rounded-xl">↩️ Répondre en privé à ${esc(m.fromName)}</button></div>`;
+                return `<div class="border-t border-slate-100 p-3 text-sm text-slate-600 bg-slate-50 rounded-b-2xl">🔕 <b>Information : pas de réponse attendue par la discussion.</b> Pour réagir, passez par les moyens habituels (téléphone, e-mail, ou en direct).</div>`;
+            }
+            function msgsHTML(c) {
+                const mine = c.list.filter(m => m.from === me()), lastMine = mine[mine.length - 1];
+                const seenUpTo = chat.seen[c.conv];
+                let day = '';
+                return c.list.map(m => {
+                    const d = new Date(m.at).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+                    const sep = d !== day ? (day = d, `<div class="text-center text-[11px] text-slate-400 font-semibold uppercase tracking-wide py-1">${esc(d)}</div>`) : '';
+                    const own = m.from === me();
+                    if (c.kind === 'bc') return `${sep}<div class="rounded-2xl border ${m.urgent ? 'border-rose-300 bg-rose-50' : 'border-amber-200 bg-amber-50'} p-4">
+                        ${m.urgent ? '<div class="text-xs font-bold text-rose-700 uppercase mb-1">🔴 Urgent</div>' : ''}
+                        ${m.title ? `<h3 class="font-bold text-slate-800 mb-1">${esc(m.title)}</h3>` : ''}
+                        <div class="text-sm text-slate-800 leading-relaxed">${linkify(nl(m.body))}</div>
+                        <div class="text-[11px] text-slate-500 mt-2">${esc(m.fromName)} · ${esc(when(m.at))} · s'efface le ${new Date(m.expires).toLocaleDateString('fr-FR')}${own ? ` · 👁️ vu par ${Math.max(0, -(chat.seen['b:' + m.id] || 0))} sur ${m.n}` : ''}
+                        ${own ? ` · <button onclick="ClubSpace.del(${m.id})" class="text-rose-600 font-semibold hover:underline">supprimer</button>` : ''}</div></div>`;
+                    const who = !own && (c.kind === 'grp') ? `<div class="text-[11px] font-bold text-emerald-700 mb-0.5">${esc(m.fromName)}</div>` : '';
+                    const seen = own && m === lastMine && seenUpTo >= m.id ? ' · ✓✓ Vu' : '';
+                    return `${sep}<div class="flex ${own ? 'justify-end' : 'justify-start'}"><div class="max-w-[85%] rounded-2xl px-3 py-2 ${own ? 'bg-emerald-600 text-white rounded-br-md' : 'bg-slate-100 text-slate-800 rounded-bl-md'}">
+                        ${who}<div class="text-sm leading-relaxed whitespace-normal break-words">${linkify(nl(m.body))}</div>
+                        <div class="text-[10px] mt-0.5 ${own ? 'text-emerald-100' : 'text-slate-400'} text-right">${esc(when(m.at))}${seen}${own ? ` · <button onclick="ClubSpace.del(${m.id})" class="underline" title="Supprimer pour tout le monde">supprimer</button>` : ''}</div>
+                    </div></div>`;
+                }).join('');
+            }
+            function afterThreadRender() {
+                const box = document.getElementById('cs-msgs'); if (box) box.scrollTop = box.scrollHeight;
+                const c = convList().find(x => x.conv === ui.conv);
+                if (c) markRead(c);
+            }
+            function open(conv) {
+                if (conv && ui.conv) { const ta = document.getElementById('cs-ta'); if (ta) ui.drafts[ui.conv] = ta.value; }
+                ui.conv = conv; ui.chatTab = 'convs';
+                if (currentView !== 'chat') showView('chat'); else renderChat();
+                setTimeout(() => { const ta = document.getElementById('cs-ta'); if (ta && window.matchMedia('(min-width: 768px)').matches) ta.focus(); }, 50);
+            }
+            // Écrire à quelqu'un : reprend la conversation existante
+            function writeTo(kind, id) {
+                let conv;
+                if (kind === 'dm') { const a = Math.min(me(), id), b = Math.max(me(), id); conv = `d:${a}:${b}`; }
+                else if (kind === 'grp') conv = 'c:' + (user().category && user().category.id);
+                else conv = 'a:' + me();
+                closePModal();
+                open(convList().some(c => c.conv === conv) ? conv : `new:${kind}:${id || ''}`);
+            }
+            function replyTo(id) {
+                const m = chat.msgs.find(x => x.id === id); if (!m) return;
+                const kind = m.from === 'admin' ? 'adm' : 'dm';
+                writeTo(kind, m.from === 'admin' ? 0 : m.from);
+                const key = ui.conv;
+                ui.drafts[key] = `↩️ « ${m.title || m.body.slice(0, 60)} »\n`;
+                renderChat();
+            }
+            function typed(ta) { ui.drafts[ui.conv] = ta.value; const n = document.getElementById('cs-cnt'); if (n) n.textContent = `${ta.value.length} / ${MAX_BODY}`; }
+            async function send() {
+                const ta = document.getElementById('cs-ta'); if (!ta) return;
+                const body = ta.value.trim(); if (!body) return;
+                const c = convList().find(x => x.conv === ui.conv);
+                let kind, to;
+                if (c) { kind = c.kind; if (kind === 'dm') to = convTitle(c).other; }
+                else { const [, k, id] = ui.conv.split(':'); kind = k; to = sidN(id); }
+                const btn = document.getElementById('cs-send'); if (btn) { btn.disabled = true; btn.textContent = '…'; }
+                try {
+                    const r = await call('POST', '/api/chat', { kind, to, body });
+                    addMine(r.msg);
+                    ui.drafts[ui.conv] = ''; ui.drafts[r.msg.conv] = '';
+                    ui.conv = r.msg.conv;
+                    renderChat();
+                } catch (e) { toast('⚠️ ' + e.message); if (btn) { btn.disabled = false; btn.textContent = 'Envoyer'; } }
+            }
+            function addMine(m) {
+                chat.msgs = chat.msgs.filter(x => x.id !== m.id).concat(m);
+                chat.reads[m.conv] = Math.max(chat.reads[m.conv] || 0, m.id);
+                wr(CHAT_KEY, chat); updateBadge();
+            }
+            async function del(id) {
+                if (!confirm('Supprimer ce message pour tout le monde ?')) return;
+                try { await call('DELETE', '/api/chat/' + id); chat.msgs = chat.msgs.filter(m => m.id !== id); wr(CHAT_KEY, chat); renderChat(); toast('🗑️ Message supprimé'); }
+                catch (e) { toast('⚠️ ' + e.message); }
+            }
+
+            // ---------- 📒 Annuaire ----------
+            function dirHTML() {
+                if (!dir) return `<p class="text-center text-slate-500 py-8">Chargement de l'annuaire…</p>`;
+                const q = ui.dq.trim().toLowerCase();
+                const people = dir.people.filter(p => p.id !== me() && (!q || (p.name + ' ' + p.category + ' ' + p.email).toLowerCase().includes(q)));
+                const groups = new Map();
+                const codiList = people.filter(p => p.role === 'codi');
+                people.filter(p => p.role !== 'codi').forEach(p => { const k = p.category || 'Sans catégorie'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
+                const row = p => `<div class="flex items-center gap-3 px-3 py-2.5 border-b border-slate-100 last:border-0">
+                        <span class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm shrink-0">${esc((p.name.match(/\p{L}+/gu) || ['?']).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>
+                        <div class="min-w-0 flex-1"><b class="text-slate-800">${esc(p.name)}</b>
+                            <span class="text-xs text-slate-500"> · ${esc(p.role === 'codi' ? 'CODI' : p.role === 'coach_admin' ? 'Coach admin' : 'Coach')}</span>${p.codi && p.role !== 'codi' ? ' <span class="text-[11px] font-bold bg-amber-100 text-amber-800 rounded px-1.5">⭐ CODI</span>' : ''}
+                            ${p.email ? `<a href="mailto:${esc(p.email)}" class="block text-xs text-emerald-700 hover:underline truncate">✉️ ${esc(p.email)}</a>` : '<span class="block text-xs text-slate-400">pas d\'e-mail renseigné</span>'}</div>
+                        <button onclick="ClubSpace.writeTo('dm', ${p.id})" class="shrink-0 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold text-sm px-3 py-1.5 rounded-lg">💬 Écrire</button>
+                    </div>`;
+                const block = (title, list) => list.length ? `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm mb-3"><h3 class="px-3 pt-3 pb-1 text-sm font-bold text-slate-500 uppercase tracking-wide">${esc(title)}</h3>${list.map(row).join('')}</div>` : '';
+                const myCat = user().category;
+                return `<div class="max-w-2xl">
+                    <input oninput="ClubSpace.dirSearch(this.value)" value="${esc(ui.dq)}" placeholder="🔎 Nom, catégorie, e-mail" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm mb-3 bg-white">
+                    <div class="grid sm:grid-cols-2 gap-2 mb-3">
+                        ${myCat ? `<button onclick="ClubSpace.writeTo('grp')" class="text-left bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 rounded-xl px-4 py-3"><b class="text-cyan-900">👥 Écrire à ma catégorie</b><span class="block text-xs text-slate-600">tous les coachs ${esc(myCat.name)}</span></button>` : ''}
+                        ${dir.admin ? `<button onclick="ClubSpace.writeTo('adm')" class="text-left bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl px-4 py-3"><b class="text-indigo-900">🛠️ ${esc(dir.admin.name)}</b><span class="block text-xs text-slate-600">un problème ou une question sur l'appli</span></button>` : ''}
+                    </div>
+                    <div id="cs-dir">${block('CODI', codiList)}${[...groups.entries()].map(([k, l]) => block(k, l)).join('') || (codiList.length ? '' : '<p class="text-sm text-slate-500 text-center py-6">Personne trouvé.</p>')}</div>
+                    <p class="text-xs text-slate-400 mt-2">Chacun renseigne son e-mail dans 👤 Mon compte. L'annuaire ne montre que les coachs et le CODI de votre club.</p>
+                </div>`;
+            }
+
+            // ---------- ✏️ Nouveau message ----------
+            function compose() {
+                if (!dir) { loadDir(); toast('⏳ Chargement de l\'annuaire…'); return; }
+                const myCat = user().category;
+                const opts = dir.people.filter(p => p.id !== me()).map(p => `<option value="${p.id}">${esc(p.name)}${p.category ? ' — ' + esc(p.category) : p.role === 'codi' ? ' — CODI' : ''}</option>`).join('');
+                openPModal(`
+                    <h3 class="text-xl font-bold font-fun text-slate-800 mb-3">✏️ Nouveau message</h3>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-slate-700">À une personne du club</label>
+                        <div class="flex gap-2"><select id="cs-to" class="flex-1 min-w-0 border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"><option value="">— choisir dans l'annuaire —</option>${opts}</select>
+                        <button onclick="const v=+document.getElementById('cs-to').value; if(v) ClubSpace.writeTo('dm', v)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 rounded-xl">Écrire</button></div>
+                        ${myCat ? `<button onclick="ClubSpace.writeTo('grp')" class="w-full text-left bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 rounded-xl px-4 py-3"><b class="text-cyan-900">👥 À toute ma catégorie</b><span class="block text-xs text-slate-600">tous les coachs ${esc(myCat.name)}</span></button>` : ''}
+                        ${Cloud.isCodi() ? `<button onclick="ClubSpace.composeBc()" class="w-full text-left bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-xl px-4 py-3"><b class="text-amber-900">📢 Message général <span class="text-[11px] bg-amber-200 rounded px-1.5 align-middle">CODI</span></b><span class="block text-xs text-slate-600">à tout le club, des catégories, le CODI ou plusieurs personnes</span></button>` : ''}
+                        ${dir.admin ? `<button onclick="ClubSpace.writeTo('adm')" class="w-full text-left bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl px-4 py-3"><b class="text-indigo-900">🛠️ À l'administrateur de l'appli</b><span class="block text-xs text-slate-600">signaler un problème, poser une question sur CoachDeFoot</span></button>` : ''}
+                    </div>
+                    <button onclick="closePModal()" class="w-full mt-3 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Annuler</button>`);
+            }
+            function composeBc() {
+                if (!Cloud.isCodi()) return;
+                const cats = dir.categories.map(c => `<label class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm"><input type="checkbox" name="cat" value="${c.id}"> ${esc(c.name)}</label>`).join('');
+                const people = dir.people.filter(p => p.id !== me()).map(p => `<label class="flex items-center gap-2 text-sm py-0.5"><input type="checkbox" name="usr" value="${p.id}"> ${esc(p.name)} <span class="text-xs text-slate-500">${esc(p.category || (p.role === 'codi' ? 'CODI' : ''))}</span></label>`).join('');
+                openPModal(`
+                    <h3 class="text-xl font-bold font-fun text-slate-800 mb-1">📢 Message général</h3>
+                    <p class="text-sm text-slate-500 mb-3">Envoyé par vous au nom du CODI. Une seule copie sur le serveur, quel que soit le nombre de destinataires.</p>
+                    <form data-free="1" id="cs-bc" onsubmit="event.preventDefault();ClubSpace.sendBc(this)" class="space-y-3 text-sm">
+                        <fieldset class="bg-slate-50 border border-slate-200 rounded-xl p-3"><legend class="font-bold text-slate-700 px-1">Destinataires</legend>
+                            <label class="flex items-center gap-2 font-semibold"><input type="checkbox" name="all" onchange="document.getElementById('cs-bc-pick').classList.toggle('opacity-40', this.checked)"> 🏟️ Tout le club <span class="font-normal text-slate-500">(coachs et CODI)</span></label>
+                            <div id="cs-bc-pick" class="mt-2 space-y-2">
+                                <div><div class="text-xs font-bold text-slate-500 uppercase mb-1">Catégories</div><div class="flex flex-wrap gap-1.5">${cats || '<span class="text-slate-400">aucune</span>'}</div></div>
+                                <div><div class="text-xs font-bold text-slate-500 uppercase mb-1">Rôles</div><div class="flex flex-wrap gap-1.5">
+                                    ${[['coach', 'Coachs'], ['coach_admin', 'Coach admin'], ['codi', 'CODI']].map(([v, l]) => `<label class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5"><input type="checkbox" name="role" value="${v}"> ${l}</label>`).join('')}</div></div>
+                                <details><summary class="cursor-pointer text-xs font-bold text-slate-500 uppercase">Personnes (${dir.people.length - 1})</summary><div class="max-h-40 overflow-y-auto mt-1 pl-1">${people}</div></details>
+                            </div>
+                        </fieldset>
+                        <input name="title" maxlength="80" placeholder="Titre (facultatif) — ex. Tournoi de Pâques" class="w-full border border-slate-300 rounded-xl px-3 py-2.5">
+                        <div><textarea name="body" rows="5" maxlength="${MAX_BODY}" required placeholder="Votre message…" oninput="this.nextElementSibling.textContent=this.value.length+' / ${MAX_BODY}'" class="w-full border border-slate-300 rounded-xl px-3 py-2.5"></textarea><div class="text-[11px] text-slate-400 text-right">0 / ${MAX_BODY}</div></div>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            <label class="flex items-start gap-2 bg-white border border-slate-200 rounded-xl p-2.5"><input type="radio" name="reply" value="1" checked class="mt-1"><span><b>💬 Réponse possible</b><span class="block text-xs text-slate-500">chacun peut vous répondre en privé</span></span></label>
+                            <label class="flex items-start gap-2 bg-white border border-slate-200 rounded-xl p-2.5"><input type="radio" name="reply" value="0" class="mt-1"><span><b>🔕 Information seulement</b><span class="block text-xs text-slate-500">pas de réponse par la discussion</span></span></label>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label class="flex items-center gap-2 font-semibold text-rose-700"><input type="checkbox" name="urgent"> 🔴 Urgent</label>
+                            <label class="flex items-center gap-2 ml-auto">S'efface après <select name="days" class="border border-slate-300 rounded-lg px-2 py-1.5 bg-white">${[[1, '1 jour'], [3, '3 jours'], [7, '1 semaine'], [14, '2 semaines'], [30, '1 mois'], [60, '2 mois']].map(([v, l]) => `<option value="${v}" ${v === 7 ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+                        </div>
+                        <div class="flex gap-2 pt-1"><button type="button" onclick="closePModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">Annuler</button>
+                        <button class="flex-1 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold">📢 Envoyer</button></div>
+                        <p class="text-[11px] text-slate-400">5 messages généraux par jour au plus.</p>
+                    </form>`);
+            }
+            async function sendBc(f) {
+                const vals = n => [...f.querySelectorAll(`input[name=${n}]:checked`)].map(x => x.value);
+                const all = f.all.checked;
+                const b = { kind: 'bc', all, cats: all ? [] : vals('cat').map(Number), roles: all ? [] : vals('role'), users: all ? [] : vals('usr').map(Number),
+                            title: f.title.value.trim(), body: f.body.value.trim(), reply: f.querySelector('input[name=reply]:checked').value === '1', urgent: f.urgent.checked, days: +f.days.value };
+                if (!b.all && !b.cats.length && !b.roles.length && !b.users.length) { toast('Choisissez au moins un destinataire.'); return; }
+                if (!b.body) return;
+                const btn = f.querySelector('button:not([type])'); btn.disabled = true; btn.textContent = 'Envoi…';
+                try {
+                    const r = await call('POST', '/api/chat', b);
+                    addMine(r.msg); closePModal();
+                    toast(`📢 Message envoyé à ${r.msg.n} personne(s)`);
+                    open(r.msg.conv);
+                } catch (e) { toast('⚠️ ' + e.message); btn.disabled = false; btn.textContent = '📢 Envoyer'; }
+            }
+
+            // ---------- Écran ℹ️ Le club ----------
+            const SECTIONS = [
+                { k: 'org', icon: '👔', t: 'Organigramme', add: 'une personne', fields: [['fn', 'Fonction', 'Président, Secrétaire, Responsable technique…', 60], ['name', 'Nom', 'Prénom Nom', 60], ['phone', 'Téléphone', '06 …', 30, 'tel'], ['email', 'E-mail', 'nom@exemple.fr', 120, 'email'], ['note', 'Précision', 'disponibilités, rôle…', 200]] },
+                { k: 'events', icon: '📅', t: 'Agenda du club', add: 'un événement', fields: [['date', 'Date', '', 10, 'date'], ['time', 'Heure', '', 5, 'time'], ['title', 'Événement', 'Assemblée générale, tournoi…', 80], ['place', 'Lieu', '', 80], ['note', 'Précision', '', 300]] },
+                { k: 'places', icon: '📍', t: 'Lieux', add: 'un lieu', fields: [['name', 'Nom', 'Stade municipal…', 80], ['address', 'Adresse', 'rue, ville', 160], ['note', 'Précision', 'parking, vestiaires, accès…', 300]] },
+                { k: 'infos', icon: 'ℹ️', t: 'Infos pratiques', add: 'une info', fields: [['title', 'Titre', 'Licence, blessure, équipements, déplacements…', 80], ['text', 'Texte', 'Marche à suivre, contacts…', 2000, 'area']] },
+                { k: 'links', icon: '🔗', t: 'Liens utiles', add: 'un lien', fields: [['label', 'Nom', 'Site du club, district…', 80], ['url', 'Adresse (https://…)', 'https://', 300, 'url']] },
+            ];
+            const emptyInfo = () => ({ intro: '', org: [], events: [], places: [], infos: [], links: [] });
+            const mapLink = a => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
+            function renderClub() {
+                const root = document.getElementById('club-root');
+                if (!root) return;
+                if (!Cloud.isMember()) { root.innerHTML = `<p class="text-center text-slate-500 py-10">Réservé aux coachs et au CODI du club.</p>`; return; }
+                const codi = Cloud.isCodi();
+                if (!codi) ui.clubTab = 'info';
+                const tabBtn = (k, label) => `<button onclick="ClubSpace.clubTab('${k}')" class="flex-1 px-3 py-2 rounded-lg font-bold text-sm ${ui.clubTab === k ? 'bg-white text-emerald-800 shadow' : 'text-slate-600 hover:bg-white/60'}">${label}</button>`;
+                root.innerHTML = `
+                    ${codi ? `<div class="flex gap-1 bg-slate-100 rounded-xl p-1 mb-4 max-w-md">${tabBtn('info', 'ℹ️ Informations')}${tabBtn('dash', '📊 Tableau de bord')}</div>` : ''}
+                    <div id="cs-club-body">${ui.clubTab === 'dash' ? dashHTML() : infoHTML()}</div>`;
+                if (ui.clubTab === 'dash' && (!dash || Date.now() - dash.loaded > DASH_MAX_AGE)) loadDash();
+            }
+            function infoHTML() {
+                const d = info.data || emptyInfo(), codi = Cloud.isCodi();
+                const empty = !info.data || SECTIONS.every(s => !(d[s.k] || []).length) && !d.intro;
+                const emailToPerson = e => e && dir ? dir.people.find(p => p.email && p.email.toLowerCase() === e.toLowerCase() && p.id !== me()) : null;
+                const today = todayISO();
+                const sec = (s, body) => `<section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-4">
+                        <div class="flex items-center justify-between gap-2 mb-3"><h3 class="text-lg font-bold font-fun text-slate-800">${s.icon} ${s.t}</h3>
+                        ${codi ? `<button onclick="ClubSpace.edit('${s.k}')" class="text-sm font-semibold text-emerald-700 hover:underline">✏️ Modifier</button>` : ''}</div>${body}</section>`;
+                const none = s => `<p class="text-sm text-slate-400">${codi ? `Rien pour l'instant : touchez « ✏️ Modifier » pour ajouter ${s.add}.` : 'Pas encore renseigné par le CODI.'}</p>`;
+                const blocks = SECTIONS.map(s => {
+                    const rows = d[s.k] || [];
+                    if (!rows.length) return codi ? sec(s, none(s)) : '';
+                    if (s.k === 'org') return sec(s, `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">${rows.map(r => { const p = emailToPerson(r.email); return `
+                        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/60">
+                            ${r.fn ? `<span class="inline-block text-[11px] font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 rounded px-1.5 py-0.5 mb-1">${esc(r.fn)}</span>` : ''}
+                            <div class="font-bold text-slate-800">${esc(r.name || '—')}</div>
+                            ${r.note ? `<div class="text-xs text-slate-500 mt-0.5">${nl(r.note)}</div>` : ''}
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                ${r.phone ? `<a href="tel:${esc(r.phone.replace(/[^0-9+]/g, ''))}" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2 py-1 hover:bg-emerald-50">📞 ${esc(r.phone)}</a>` : ''}
+                                ${r.email ? `<a href="mailto:${esc(r.email)}" class="text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2 py-1 hover:bg-emerald-50 break-all">✉️ ${esc(r.email)}</a>` : ''}
+                                ${p ? `<button onclick="ClubSpace.writeTo('dm', ${p.id})" class="text-xs font-semibold bg-emerald-600 text-white rounded-lg px-2 py-1 hover:bg-emerald-700">💬 Écrire</button>` : ''}
+                            </div></div>`; }).join('')}</div>`);
+                    if (s.k === 'events') {
+                        const sorted = [...rows].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+                        const up = sorted.filter(r => r.date >= today), past = sorted.filter(r => r.date < today).reverse();
+                        const ev = r => `<div class="flex gap-3 py-2 border-b border-slate-100 last:border-0">
+                            <div class="w-14 shrink-0 text-center rounded-xl bg-emerald-50 border border-emerald-200 py-1"><div class="text-lg font-bold text-emerald-800 leading-none">${new Date(r.date).getDate()}</div><div class="text-[10px] uppercase font-bold text-emerald-700">${new Date(r.date).toLocaleDateString('fr-FR', { month: 'short' })}</div></div>
+                            <div class="min-w-0"><b class="text-slate-800">${esc(r.title)}</b><div class="text-xs text-slate-500">${new Date(r.date).toLocaleDateString('fr-FR', { weekday: 'long' })}${r.time ? ' · ' + esc(r.time.replace(':', 'h')) : ''}${r.place ? ' · 📍 ' + esc(r.place) : ''}</div>${r.note ? `<div class="text-sm text-slate-600 mt-0.5">${linkify(nl(r.note))}</div>` : ''}</div></div>`;
+                        return sec(s, `${up.length ? up.map(ev).join('') : '<p class="text-sm text-slate-400">Aucun événement à venir.</p>'}
+                            ${past.length ? `<details class="mt-2"><summary class="cursor-pointer text-sm font-semibold text-slate-500">Événements passés (${past.length})</summary><div class="opacity-70">${past.map(ev).join('')}</div></details>` : ''}`);
+                    }
+                    if (s.k === 'places') return sec(s, `<div class="grid sm:grid-cols-2 gap-3">${rows.map(r => `<div class="border border-slate-200 rounded-xl p-3">
+                            <b class="text-slate-800">${esc(r.name)}</b>${r.address ? `<div class="text-sm text-slate-600">${esc(r.address)}</div>` : ''}${r.note ? `<div class="text-xs text-slate-500 mt-1">${nl(r.note)}</div>` : ''}
+                            ${r.address ? `<a href="${mapLink(r.address)}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-semibold bg-white border border-slate-200 rounded-lg px-2 py-1 hover:bg-emerald-50">🗺️ Itinéraire</a>` : ''}</div>`).join('')}</div>`);
+                    if (s.k === 'infos') return sec(s, rows.map(r => `<details class="border border-slate-200 rounded-xl mb-2 bg-slate-50/50"><summary class="cursor-pointer px-3 py-2.5 font-semibold text-slate-800">${esc(r.title)}</summary><div class="px-3 pb-3 text-sm text-slate-700 leading-relaxed">${linkify(nl(r.text))}</div></details>`).join(''));
+                    return sec(s, `<div class="flex flex-wrap gap-2">${rows.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold text-sm rounded-xl px-3 py-2">🔗 ${esc(r.label)}</a>`).join('')}</div>`);
+                }).join('');
+                const crest = ClubTheme.crest();
+                return `
+                    <section class="pitch-bg rounded-3xl text-white p-6 mb-5 shadow-lg relative overflow-hidden" id="club-hero">
+                        <div class="relative z-10 max-w-2xl">
+                            <p class="text-emerald-100 text-sm font-semibold uppercase tracking-wider">ℹ️ Le club</p>
+                            <h2 class="text-3xl font-bold font-fun mt-1">${esc(Cloud.clubName() || 'Mon club')}</h2>
+                            ${d.intro ? `<p class="text-emerald-50 mt-2">${linkify(nl(d.intro))}</p>` : ''}
+                            <p class="text-xs text-emerald-100/90 mt-3">Tenu par le CODI${info.at ? ` · mis à jour le ${new Date(info.at).toLocaleDateString('fr-FR')}${info.by ? ' par ' + esc(info.by) : ''}` : ''} · visible par les coachs et le CODI du club</p>
+                            ${codi ? `<button onclick="ClubSpace.edit('intro')" class="mt-3 bg-white text-emerald-800 font-bold px-4 py-2 rounded-xl text-sm shadow">✏️ Modifier les informations</button>` : ''}
+                        </div>
+                        ${crest ? `<img src="${crest}" alt="" aria-hidden="true" style="position:absolute;right:-14px;bottom:-22px;width:150px;height:150px;object-fit:contain;opacity:.22;pointer-events:none">` : '<div class="absolute -right-6 -bottom-8 text-[9rem] opacity-20 select-none" aria-hidden="true">🏟️</div>'}
+                    </section>
+                    ${empty && !codi ? `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-slate-500">Le CODI n'a pas encore renseigné les informations du club.<br><span class="text-sm">Organigramme, agenda, lieux, infos pratiques et liens apparaîtront ici.</span></div>` : blocks}`;
+            }
+            // Éditeur (CODI) : un brouillon complet, enregistré d'un coup (le serveur refuse si quelqu'un a enregistré entre-temps)
+            function edit(sec) {
+                if (!Cloud.isCodi()) return;
+                ui.edit = JSON.parse(JSON.stringify(info.data || emptyInfo()));
+                SECTIONS.forEach(s => { if (!Array.isArray(ui.edit[s.k])) ui.edit[s.k] = []; });
+                ui.editBase = info.v < 0 ? 0 : info.v;
+                ui.editSec = sec === 'intro' ? 'intro' : sec;
+                renderEditor();
+            }
+            function renderEditor() {
+                const e = ui.edit; if (!e) return;
+                const tabs = [['intro', '📝', 'Présentation'], ...SECTIONS.map(s => [s.k, s.icon, s.t])];
+                const s = SECTIONS.find(x => x.k === ui.editSec);
+                const inp = (i, f) => {
+                    const [k, label, ph, max, type] = f, v = esc(e[s.k][i][k] || '');
+                    const on = `oninput="ClubSpace.ed(${i}, '${k}', this.value)"`;
+                    if (type === 'area') return `<label class="block sm:col-span-2"><span class="text-xs font-bold text-slate-500">${label}</span><textarea ${on} maxlength="${max}" rows="4" placeholder="${esc(ph)}" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm">${v}</textarea></label>`;
+                    return `<label class="block ${k === 'note' ? 'sm:col-span-2' : ''}"><span class="text-xs font-bold text-slate-500">${label}</span><input ${on} type="${type || 'text'}" maxlength="${max}" value="${v}" placeholder="${esc(ph)}" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-sm"></label>`;
+                };
+                const body = ui.editSec === 'intro'
+                    ? `<label class="block"><span class="text-sm font-bold text-slate-700">Présentation du club</span><span class="block text-xs text-slate-500 mb-1">Quelques lignes affichées en haut de la page (600 caractères).</span>
+                        <textarea oninput="ClubSpace.ed(-1, 'intro', this.value)" maxlength="600" rows="5" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" placeholder="Bienvenue au club ! …">${esc(e.intro || '')}</textarea></label>`
+                    : `<div class="space-y-3">${e[s.k].map((r, i) => `<div class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+                            <div class="flex items-center justify-between mb-2"><b class="text-sm text-slate-600">${s.icon} ${i + 1}</b><span class="flex gap-1">
+                                <button type="button" onclick="ClubSpace.edMove(${i}, -1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200" title="Monter" ${i ? '' : 'disabled'}>↑</button>
+                                <button type="button" onclick="ClubSpace.edMove(${i}, 1)" class="w-8 h-8 rounded-lg bg-white border border-slate-200" title="Descendre" ${i < e[s.k].length - 1 ? '' : 'disabled'}>↓</button>
+                                <button type="button" onclick="ClubSpace.edDel(${i})" class="w-8 h-8 rounded-lg bg-rose-50 border border-rose-200 text-rose-700" title="Retirer">🗑️</button></span></div>
+                            <div class="grid sm:grid-cols-2 gap-2">${s.fields.map(f => inp(i, f)).join('')}</div></div>`).join('') || `<p class="text-sm text-slate-400">Vide.</p>`}
+                        <button type="button" onclick="ClubSpace.edAdd()" class="w-full border-2 border-dashed border-emerald-300 text-emerald-800 font-bold rounded-xl py-2.5 hover:bg-emerald-50">➕ Ajouter ${s.add}</button>
+                        ${s.k === 'org' ? '<p class="text-xs text-slate-500">📞 Demandez leur accord aux personnes avant d\'afficher leur téléphone : il sera visible par tous les coachs du club.</p>' : ''}</div>`;
+                openPModal(`<div data-free="1">
+                    <h3 class="text-xl font-bold font-fun text-slate-800 mb-3">✏️ Informations du club</h3>
+                    <div class="flex flex-wrap gap-1 mb-3">${tabs.map(([k, i, t]) => `<button type="button" onclick="ClubSpace.edSec('${k}')" class="px-2.5 py-1.5 rounded-lg text-sm font-semibold ${ui.editSec === k ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${i} ${t}${k !== 'intro' && e[k].length ? ` <span class="opacity-75">(${e[k].length})</span>` : ''}</button>`).join('')}</div>
+                    <div class="max-h-[55vh] overflow-y-auto pr-1">${body}</div>
+                    <div class="flex gap-2 mt-4"><button type="button" onclick="ClubSpace.edCancel()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">Annuler</button>
+                    <button type="button" id="cs-ed-save" onclick="ClubSpace.edSave()" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">💾 Enregistrer</button></div>
+                    <p class="text-[11px] text-slate-400 mt-2">Les lignes sans nom / titre ne sont pas gardées. Les changements sont visibles par tout le club dans la minute.</p></div>`);
+                const box = document.querySelector('#pmodal > div'); if (box) box.style.maxWidth = '46rem';
+            }
+            function ed(i, k, v) { if (!ui.edit) return; if (i < 0) ui.edit[k] = v; else ui.edit[ui.editSec][i][k] = v; }
+            function edSec(k) { ui.editSec = k; renderEditor(); }
+            function edAdd() { ui.edit[ui.editSec].push({ id: uid() }); renderEditor(); setTimeout(() => { const l = [...document.querySelectorAll('#pmodal input,#pmodal textarea')]; const x = l[l.length - (SECTIONS.find(s => s.k === ui.editSec).fields.length)]; if (x) x.focus(); }, 30); }
+            function edDel(i) { ui.edit[ui.editSec].splice(i, 1); renderEditor(); }
+            function edMove(i, d) { const a = ui.edit[ui.editSec], j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; renderEditor(); }
+            function edCancel() { ui.edit = null; closePModal(); renderClub(); }
+            async function edSave(force) {
+                const btn = document.getElementById('cs-ed-save'); if (btn) { btn.disabled = true; btn.textContent = 'Enregistrement…'; }
+                try {
+                    const r = await call('POST', '/api/club/info', { data: ui.edit, baseV: ui.editBase });
+                    info = { club: clubId(), v: r.v, data: r.info, at: r.updatedAt, by: r.updatedBy }; wr(INFO_KEY, info);
+                    ui.edit = null; closePModal(); renderClub(); toast('✅ Informations du club enregistrées');
+                } catch (e) {
+                    if (e.status === 409 && e.data) {
+                        ui.editBase = e.data.v || 0;
+                        if (confirm(e.data.message.replace(/Vos changements.*$/, '') + '\n\nEnregistrer quand même VOS changements (ils remplaceront les siens) ?\nAnnuler = garder les siens et abandonner les vôtres.')) return edSave(true);
+                        info = { club: clubId(), v: e.data.v || 0, data: e.data.info, at: null, by: '' }; wr(INFO_KEY, info); ui.edit = null; closePModal(); renderClub(); loadInfo();
+                        return;
+                    }
+                    toast('⚠️ ' + e.message); if (btn) { btn.disabled = false; btn.textContent = '💾 Enregistrer'; }
+                }
+            }
+
+            // ---------- 📊 Tableau de bord (CODI) ----------
+            async function loadDash() {
+                if (busy.dash) return; busy.dash = true;
+                try { const r = await call('GET', '/api/club/dashboard'); dash = { ...r, loaded: Date.now() }; if (currentView === 'club' && ui.clubTab === 'dash') renderClub(); }
+                catch (e) { toast('⚠️ ' + e.message); } finally { busy.dash = false; }
+            }
+            const resOf = m => m.bp == null || m.bc == null ? '' : m.bp > m.bc ? 'V' : m.bp < m.bc ? 'D' : 'N';
+            function dashCats() { return !dash ? [] : ui.dashCat === 'all' ? dash.categories : dash.categories.filter(c => String(c.id) === String(ui.dashCat)); }
+            function dashHTML() {
+                if (!dash) return `<p class="text-center text-slate-500 py-10">⏳ Chargement du tableau de bord…</p>`;
+                const today = todayISO(), cats = dashCats();
+                const tot = { p: 0, m: 0, V: 0, N: 0, D: 0, up: 0 };
+                cats.forEach(c => { tot.p += c.players.length; c.matches.forEach(m => { tot.m++; const r = resOf(m); if (r) tot[r]++; }); tot.up += c.compos.filter(x => x.date >= today).length; });
+                const chip = (v, l) => `<button onclick="ClubSpace.dashCat('${v}')" class="px-3 py-1.5 rounded-lg text-sm font-semibold ${String(ui.dashCat) === String(v) ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">${esc(l)}</button>`;
+                const stat = (n, l, i) => `<div class="bg-white rounded-2xl border border-slate-200 p-3 text-center shadow-sm"><div class="text-2xl">${i}</div><div class="text-2xl font-bold font-fun text-slate-800">${n}</div><div class="text-xs text-slate-500">${l}</div></div>`;
+                const card = c => {
+                    const byTeam = {}; c.players.forEach(p => { byTeam[p.equipe] = (byTeam[p.equipe] || 0) + 1; });
+                    const ms = [...c.matches].sort((a, b) => b.date.localeCompare(a.date));
+                    const r = { V: 0, N: 0, D: 0 }; ms.forEach(m => { const x = resOf(m); if (x) r[x]++; });
+                    const up = c.compos.filter(x => x.date >= today).sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
+                    const resBadge = m => { const x = resOf(m); return `<span class="inline-block w-6 text-center rounded font-bold text-xs ${x === 'V' ? 'bg-emerald-100 text-emerald-800' : x === 'D' ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700'}">${x || '–'}</span>`; };
+                    return `<section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 mb-4">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="text-xl font-bold font-fun text-slate-800">${esc(c.name)}</h3>
+                        <span class="text-xs text-slate-500">${c.coaches.length ? '👤 ' + c.coaches.map(x => esc(x.name)).join(', ') : 'aucun coach'}</span></div>
+                        <div class="grid sm:grid-cols-3 gap-3 mt-3 text-sm">
+                            <div class="bg-blue-50 rounded-xl p-3"><b class="text-blue-900">👥 Effectif : ${c.players.length}</b><div class="text-xs text-slate-600 mt-1">${Object.keys(byTeam).sort().map(t => `Équipe ${t} : ${byTeam[t]}`).join(' · ') || '—'}</div></div>
+                            <div class="bg-rose-50 rounded-xl p-3"><b class="text-rose-900">⚽ ${ms.length} match(s)</b><div class="text-xs text-slate-600 mt-1">${r.V} V · ${r.N} N · ${r.D} D</div>
+                                ${ms.slice(0, 3).map(m => `<div class="text-xs mt-1 flex items-center gap-1.5">${resBadge(m)} <span class="truncate">${fmtDate(m.date)} · ${esc(m.adversaire || '?')}</span> <b class="ml-auto">${m.bp ?? '–'}–${m.bc ?? '–'}</b></div>`).join('')}</div>
+                            <div class="bg-cyan-50 rounded-xl p-3"><b class="text-cyan-900">📅 À venir : ${up.length}</b>
+                                ${up.slice(0, 3).map(x => `<div class="text-xs mt-1">${fmtDate(x.date)}${x.heure ? ' ' + esc(x.heure) : ''} · <b>${esc(x.nom || 'Équipe ' + x.equipe)}</b>${x.recoit ? ' · ' + esc(x.recoit) : ''} <span class="text-slate-500">(${x.n} joueurs)</span></div>`).join('') || '<div class="text-xs text-slate-500 mt-1">rien de prévu</div>'}</div>
+                        </div>
+                        <details class="mt-3"><summary class="cursor-pointer text-sm font-semibold text-emerald-700">Voir l'effectif (${c.players.length})</summary>
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 text-sm mt-2">${[...c.players].sort((a, b) => a.equipe - b.equipe || a.nom.localeCompare(b.nom)).map(p => `<div class="py-0.5 border-b border-slate-100">${esc(p.prenom)} ${esc(p.nom)} <span class="text-xs text-slate-500">· É${p.equipe}${p.postes.length ? ' · ' + esc(p.postes.join(', ')) : ''}</span></div>`).join('') || '<span class="text-slate-400">aucun joueur</span>'}</div></details>
+                        <details class="mt-1"><summary class="cursor-pointer text-sm font-semibold text-emerald-700">Tous les résultats (${ms.length})</summary>
+                            <div class="text-sm mt-2">${ms.map(m => `<div class="flex items-center gap-2 py-0.5 border-b border-slate-100">${resBadge(m)} ${fmtDate(m.date)} · É${m.equipe} · ${esc(m.adversaire || '?')} ${m.lieu ? `<span class="text-xs text-slate-500">(${esc(m.lieu)})</span>` : ''}<b class="ml-auto">${m.bp ?? '–'} – ${m.bc ?? '–'}</b></div>`).join('') || '<span class="text-slate-400">aucun match</span>'}</div></details>
+                    </section>`;
+                };
+                return `
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div><h2 class="text-2xl font-bold font-fun text-slate-800">📊 Tableau de bord du club</h2><p class="text-sm text-slate-500">Effectifs, résultats et calendrier de toutes les catégories · données du ${new Date(dash.at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</p></div>
+                        <button onclick="ClubSpace.dashReload()" class="text-sm font-semibold text-emerald-700 hover:underline">🔄 Actualiser</button>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mb-4">${chip('all', 'Toutes')}${dash.categories.map(c => chip(c.id, c.name)).join('')}</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">${stat(cats.length, 'catégorie(s)', '🏷️')}${stat(tot.p, 'joueurs', '👥')}${stat(tot.m, 'matchs', '⚽')}${stat(`${tot.V}/${tot.N}/${tot.D}`, 'V / N / D', '📈')}${stat(tot.up, 'équipes à venir', '📅')}</div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 mb-4 flex flex-wrap items-center gap-2">
+                        <b class="text-sm text-amber-900 mr-auto">📤 Exporter ${ui.dashCat === 'all' ? 'tout le club' : esc(cats[0] ? cats[0].name : '')}</b>
+                        <button onclick="ClubSpace.exportDash('players')" class="bg-white border border-amber-300 hover:bg-amber-100 rounded-lg px-3 py-1.5 text-sm font-semibold">👥 Effectifs (Excel)</button>
+                        <button onclick="ClubSpace.exportDash('matches')" class="bg-white border border-amber-300 hover:bg-amber-100 rounded-lg px-3 py-1.5 text-sm font-semibold">⚽ Résultats (Excel)</button>
+                        <button onclick="ClubSpace.exportDash('compos')" class="bg-white border border-amber-300 hover:bg-amber-100 rounded-lg px-3 py-1.5 text-sm font-semibold">📅 Calendrier (Excel)</button>
+                        <button onclick="ClubSpace.printDash()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-lg px-3 py-1.5 text-sm font-bold">🖨️ Imprimer / PDF</button>
+                    </div>
+                    ${cats.map(card).join('') || '<p class="text-center text-slate-500 py-8">Aucune catégorie.</p>'}
+                    <p class="text-xs text-slate-400 text-center">Le tableau de bord ne contient ni les contacts des parents, ni les compétences, ni les commentaires des coachs.</p>`;
+            }
+            function exportDash(kind) {
+                if (!dash || !Cloud.isCodi()) return;
+                const cats = dashCats(), club = Cloud.clubName() || 'club', suffix = ui.dashCat === 'all' ? 'club' : (cats[0] ? cats[0].name : '');
+                let rows;
+                if (kind === 'players') rows = [['Catégorie', 'Équipe', 'Prénom', 'Nom', 'Postes'], ...cats.flatMap(c => [...c.players].sort((a, b) => a.equipe - b.equipe || a.nom.localeCompare(b.nom)).map(p => [c.name, p.equipe, p.prenom, p.nom, p.postes.join(', ')]))];
+                else if (kind === 'matches') rows = [['Catégorie', 'Date', 'Équipe', 'Adversaire', 'Lieu', 'Buts pour', 'Buts contre', 'Résultat'], ...cats.flatMap(c => [...c.matches].sort((a, b) => a.date.localeCompare(b.date)).map(m => [c.name, m.date, m.equipe, m.adversaire, m.lieu, m.bp ?? '', m.bc ?? '', resOf(m)]))];
+                else rows = [['Catégorie', 'Date', 'Heure', 'Équipe', 'Nom', 'Club qui reçoit', 'Adresse', 'Joueurs convoqués'], ...cats.flatMap(c => [...c.compos].sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure)).map(x => [c.name, x.date, x.heure, x.equipe, x.nom, x.recoit, x.adresse, x.n]))];
+                downloadCSV(`CoachDeFoot_${club}_${{ players: 'Effectifs', matches: 'Resultats', compos: 'Calendrier' }[kind]}_${suffix}_${todayISO()}.csv`, rows);
+            }
+            function printDash() {
+                if (!dash) return;
+                const cats = dashCats(), today = todayISO();
+                const html = `<h1>📊 Tableau de bord — ${esc(Cloud.clubName() || '')}</h1>` + cats.map(c => {
+                    const ms = [...c.matches].sort((a, b) => b.date.localeCompare(a.date));
+                    const up = c.compos.filter(x => x.date >= today).sort((a, b) => (a.date + a.heure).localeCompare(b.date + b.heure));
+                    return `<h2>${esc(c.name)} <small>— ${c.players.length} joueur(s)${c.coaches.length ? ' · coachs : ' + c.coaches.map(x => esc(x.name)).join(', ') : ''}</small></h2>
+                        <table><thead><tr><th>Équipe</th><th>Joueur</th><th>Postes</th></tr></thead><tbody>${[...c.players].sort((a, b) => a.equipe - b.equipe || a.nom.localeCompare(b.nom)).map(p => `<tr><td>${p.equipe}</td><td>${esc(p.prenom)} ${esc(p.nom)}</td><td>${esc(p.postes.join(', '))}</td></tr>`).join('')}</tbody></table>
+                        ${ms.length ? `<table><thead><tr><th>Date</th><th>Équipe</th><th>Adversaire</th><th>Score</th></tr></thead><tbody>${ms.map(m => `<tr><td>${fmtDate(m.date)}</td><td>${m.equipe}</td><td>${esc(m.adversaire)}</td><td>${m.bp ?? '–'} – ${m.bc ?? '–'}</td></tr>`).join('')}</tbody></table>` : ''}
+                        ${up.length ? `<table><thead><tr><th>À venir</th><th>Heure</th><th>Équipe</th><th>Club qui reçoit</th><th>Joueurs</th></tr></thead><tbody>${up.map(x => `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.heure)}</td><td>${esc(x.nom || 'Équipe ' + x.equipe)}</td><td>${esc(x.recoit)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table>` : ''}`;
+                }).join('');
+                printReport(html, ['Tableau de bord', ui.dashCat === 'all' ? 'club' : (cats[0] ? cats[0].name : '')]);
+            }
+
+            // ---------- Accueil : bandeau des messages non lus ----------
+            function homeHTML() {
+                if (!Cloud.isMember()) return '';
+                const urg = urgentUnread(), n = unreadTotal();
+                if (!n) return '';
+                return `<button onclick="ClubSpace.openChat()" class="w-full text-left mb-4 rounded-2xl px-4 py-3 shadow-sm border ${urg.length ? 'bg-rose-50 border-rose-300' : 'bg-emerald-50 border-emerald-300'} flex items-center gap-3">
+                    <span class="text-2xl">${urg.length ? '🔴' : '💬'}</span>
+                    <span class="flex-1 min-w-0"><b class="${urg.length ? 'text-rose-800' : 'text-emerald-800'}">${urg.length ? 'Message urgent : ' + esc(urg[0].first.title || urg[0].first.body.slice(0, 60)) : `${n} message(s) non lu(s)`}</b>
+                    <span class="block text-xs text-slate-600">${urg.length ? 'de ' + esc(urg[0].first.fromName) + (n > 1 ? ` · ${n} message(s) non lu(s) en tout` : '') : 'Touchez pour ouvrir la discussion'}</span></span><span class="font-bold text-slate-400">›</span></button>`;
+            }
+            function openChat() { const u = urgentUnread(); ui.conv = u.length ? u[0].conv : ui.conv; ui.chatTab = 'convs'; showView('chat'); }
+            function applyRole() { updateBadge(); }
+            return {
+                onSync, clear, applyRole, dirChanged, updateBadge, homeHTML, openChat, unreadTotal,
+                renderChat, renderClub, open, writeTo, replyTo, typed, send, del, compose, composeBc, sendBc,
+                chatTab: k => { ui.chatTab = k; if (k === 'dir' && (!dir || Date.now() - dir.at > 60e3)) loadDir(); renderChat(); },
+                search: q => { ui.q = q; const l = document.getElementById('cs-convs'); if (l) l.innerHTML = convItemsHTML(convList()); },
+                dirSearch: q => { ui.dq = q; const x = document.getElementById('cs-chat-body'); if (x) { x.innerHTML = dirHTML(); const i = x.querySelector('input'); if (i) { i.focus(); i.setSelectionRange(q.length, q.length); } } },
+                clubTab: k => { ui.clubTab = k; renderClub(); },
+                edit, ed, edSec, edAdd, edDel, edMove, edCancel, edSave,
+                dashCat: v => { ui.dashCat = v; renderClub(); }, dashReload: () => { dash = null; renderClub(); }, exportDash, printDash,
+                refreshNow: () => { loadChat(); if (Cloud.isMember()) { loadInfo(); } },
+            };
+        })();
+
+        // =====================================================================
         //      ❓ AIDE INTÉGRÉE
         //  Bouton (?) en haut à droite de l'en-tête + fenêtre d'aide :
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.7.1';
+        const APP_VERSION = 'V1.8.0';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -1853,21 +2567,30 @@
 
                 { id: 'roles', group: 'Pour commencer', icon: '🎚️', title: 'Niveaux de compte',
                   sum: () => `Chaque compte a un <b>niveau</b> qui détermine ce qu'il peut faire. ${typeof Cloud !== 'undefined' && Cloud.loggedIn() ? `<b>Votre niveau : ${esc(Cloud.roleLabel())}</b>.` : 'Sans connexion au serveur, toutes les fonctions sont disponibles.'}`,
-                  can: [['📊', 'Comparer les 4 niveaux', 'tableau'], ['👁️', 'Comprendre le mode visiteur', 'visiteur'], ['🔒', 'Réagir à un encart verrouillé', 'verrou']],
+                  can: [['📊', 'Comparer les niveaux', 'tableau'], ['⭐', 'Le CODI', 'codi'], ['👁️', 'Comprendre le mode visiteur', 'visiteur'], ['🔒', 'Réagir à un encart verrouillé', 'verrou']],
                   tasks: [
-                    { id: 'tableau', t: 'Les 4 niveaux', h: `
+                    { id: 'tableau', t: 'Les niveaux de compte', h: `
                         <table class="hp-table hp-grid">
-                            <tr><th></th><th>Créer, modifier, supprimer à l'unité</th><th>Suppressions groupées (onglet Données)</th><th>Importer une sauvegarde</th></tr>
-                            <tr><td>Admin</td><td>✅</td><td>✅</td><td>✅</td></tr>
-                            <tr><td>Coach admin</td><td>✅</td><td>✅</td><td>🔒</td></tr>
-                            <tr><td>Coach</td><td>✅</td><td>🔒</td><td>🔒</td></tr>
-                            <tr><td>Visiteur</td><td>🔒</td><td>🔒</td><td>🔒</td></tr>
+                            <tr><th></th><th>Créer, modifier, supprimer à l'unité</th><th>Suppressions groupées</th><th>Exporter / importer l'application</th><th>Club et discussion</th></tr>
+                            <tr><td>Coach admin</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+                            <tr><td>Coach</td><td>✅</td><td>🔒</td><td>🔒</td><td>✅</td></tr>
+                            <tr><td>CODI (club)</td><td>🔒</td><td>🔒</td><td>📊 export du tableau de bord</td><td>✅ + ✏️ infos du club, 📢 messages généraux</td></tr>
+                            <tr><td>Visiteur</td><td>🔒</td><td>🔒</td><td>🔒</td><td>🔒</td></tr>
                         </table>
                         ${list([
                             '<b>À l\'unité</b> : un joueur, une fiche de compétences, un match, un entraînement, une équipe…',
                             '<b>Suppressions groupées</b> : « Supprimer tous les matchs », « toutes les fiches de compétences »…',
-                            '<b>Import</b> : charger un fichier de sauvegarde dans les données de la catégorie.',
+                            '<b>Exporter / importer</b> : le fichier de sauvegarde complet de la catégorie (avec les coordonnées des parents) : réservé aux Coach admin depuis la V1.8.0.',
+                            '<b>Admin</b> : l\'administrateur de CoachDeFoot travaille uniquement dans l\'outil d\'administration ; il n\'a plus de compte dans l\'appli d\'un club.',
                         ])}` },
+                    { id: 'codi', t: 'Le CODI (comité directeur)', h: `
+                        <p>Un membre du CODI a, en plus de son compte, le badge <b>⭐ CODI</b> (ou un compte <b>CODI « club »</b> s'il n'entraîne pas). Il peut :</p>
+                        ${list([
+                            'tenir à jour l\'onglet <b>🏟️ Club</b> : présentation, organigramme, agenda, lieux, infos pratiques, liens ;',
+                            'consulter le <b>📊 tableau de bord du club</b> : effectifs, résultats et calendrier de toutes les catégories, et les <b>exporter</b> (Excel, PDF) ;',
+                            'envoyer des <b>📢 messages généraux</b> à tout le club, à des catégories, au CODI ou à plusieurs personnes, en choisissant si une réponse est attendue.',
+                        ])}
+                        ${tip('Le CODI ne voit ni les coordonnées des parents, ni les compétences, ni les commentaires des coachs.')}` },
                     { id: 'visiteur', t: 'Le compte visiteur', h: `
                         <p>Le visiteur (par exemple le <b>secrétariat du club</b>) consulte <b>uniquement les matchs</b>, sans rien pouvoir modifier :</p>
                         ${list([
@@ -2152,6 +2875,36 @@
                         <p>Chaque match affiché a ses boutons ${B.sec('<i class="fas fa-pen"></i> Modifier')} et ${B.softRed('Supprimer', 'fa-trash')}. ${B.print()} imprime l'affichage en cours (journée, recherche ou statistiques).</p>` },
                   ] },
 
+                { id: 'club', view: 'club', group: 'Les onglets', icon: '🏟️', title: 'Le club',
+                  sum: `L'onglet <b>🏟️ Club</b> réunit les informations du club, tenues par le <b>CODI</b> : présentation, organigramme (fonctions, téléphones, e-mails), agenda, lieux avec l'itinéraire, infos pratiques et liens utiles. Visible par les coachs et le CODI du club, pas par les visiteurs.`,
+                  can: [['👔', 'Joindre un responsable du club', 'joindre'], ['✏️', 'Mettre à jour les informations (CODI)', 'modif'], ['📊', 'Le tableau de bord (CODI)', 'dash']],
+                  tasks: [
+                    { id: 'joindre', t: 'Joindre un responsable du club', h: `<p>Dans <b>👔 Organigramme</b>, touchez 📞 pour appeler, ✉️ pour écrire un e-mail, ou ${B.main('💬 Écrire')} pour lui envoyer un message dans la discussion (s'il a un compte).</p>` },
+                    { id: 'modif', t: 'Mettre à jour les informations (CODI)', h: `
+                        ${steps([
+                            `Touchez ${B.main('✏️ Modifier les informations')} (ou « ✏️ Modifier » sur une section).`,
+                            'Choisissez la section en haut de la fenêtre, puis ➕ ajoutez, modifiez, ↑ ↓ rangez ou 🗑️ retirez les lignes.',
+                            `Touchez ${B.main('💾 Enregistrer')} : tout le club voit la mise à jour dans la minute.`,
+                        ])}
+                        ${tip('Si un autre membre du CODI a enregistré entre-temps, l\'appli vous prévient au lieu d\'écraser ses changements. Demandez leur accord aux personnes avant d\'afficher leur téléphone.')}` },
+                    { id: 'dash', t: 'Le tableau de bord (CODI)', h: `<p>Onglet <b>📊 Tableau de bord</b> : pour chaque catégorie, l'effectif par équipe, les coachs, les résultats (V / N / D) et les équipes à venir. Filtrez une catégorie, puis exportez les <b>effectifs</b>, les <b>résultats</b> ou le <b>calendrier</b> en Excel, ou imprimez / faites un PDF.</p>` },
+                  ] },
+                { id: 'chat', view: 'chat', group: 'Les onglets', icon: '💬', title: 'Discussion interne',
+                  sum: `La <b>💬 Discussion</b> permet d'écrire rapidement à un coach du club, à <b>toute sa catégorie</b> ou à l'<b>administrateur</b> de l'appli. Le CODI peut aussi envoyer des <b>messages généraux</b>. Les messages s'effacent automatiquement après <b>30 jours</b>.`,
+                  can: [['✏️', 'Écrire un message', 'ecrire'], ['📒', 'Trouver quelqu\'un dans l\'annuaire', 'annuaire'], ['📢', 'Message général (CODI)', 'general'], ['🔔', 'Savoir qu\'on a un message', 'nonlu']],
+                  tasks: [
+                    { id: 'ecrire', t: 'Écrire un message', h: `
+                        ${steps([
+                            `Touchez le bouton 💬 <b>Discussion</b> en haut à droite, puis ${B.main('✏️ Nouveau message')}.`,
+                            'Choisissez une personne, « 👥 À toute ma catégorie » ou « 🛠️ À l\'administrateur ».',
+                            `Écrivez (1 000 caractères au plus) et touchez ${B.main('Envoyer')}. Sous votre dernier message, <b>✓✓ Vu</b> indique qu'il a été lu.`,
+                        ])}
+                        ${tip('Vous pouvez supprimer votre message pour tout le monde (« supprimer » sous le message).')}` },
+                    { id: 'annuaire', t: 'L\'annuaire du club', h: `<p>Onglet <b>📒 Annuaire</b> : les coachs et le CODI de votre club, par catégorie, avec leur e-mail. Renseignez le vôtre dans <b>👤 Mon compte</b> ➔ « ✉️ Mon e-mail ».</p>` },
+                    { id: 'general', t: 'Message général (CODI)', h: `<p>« ✏️ Nouveau message » ➔ <b>📢 Message général</b> : choisissez tout le club, des catégories, des rôles (Coachs, Coach admin, CODI) ou des personnes, un titre, et :</p>
+                        ${list(['<b>💬 Réponse possible</b> : chacun peut vous répondre en privé ;', '<b>🔕 Information seulement</b> : pas de réponse par la discussion (chacun réagit par les moyens habituels) ;', '<b>🔴 Urgent</b> : affiché en rouge en haut de l\'accueil ;', 'une durée (1 jour à 2 mois) avant effacement. « 👁️ vu par X sur Y » indique combien l\'ont lu.'])}` },
+                    { id: 'nonlu', t: 'Savoir qu\'on a un message', h: `<p>Une pastille rouge s'affiche sur le bouton 💬 et un bandeau sur l'accueil. L'appli vérifie les messages <b>chaque minute</b> quand elle est ouverte ; il n'y a pas de notification quand elle est fermée : pour une urgence, téléphonez.</p>` },
+                  ] },
                 { id: 'data', view: 'data', group: 'Les onglets', icon: '💾', title: 'Données et sauvegardes',
                   sum: `L'onglet <b>Données</b> regroupe les réglages et la gestion de vos données : nom de l'équipe, état de l'application, <b>sauvegardes</b> (export et import), exercices personnels et <b>suppressions groupées</b>.`,
                   can: [['🏷️', 'Changer le nom de l\'équipe', 'nom'], ['📊', 'Vérifier l\'état de l\'application', 'etat'], ['📤', 'Exporter une sauvegarde', 'export'], ['📥', 'Importer une sauvegarde', 'import'], ['⭐', 'Sauvegarder / partager mes exercices', 'mesex'], ['🧹', 'Supprimer des données en masse', 'suppr']],
@@ -5315,6 +6068,7 @@
             }
         }
         async function exportPlayersAs() {
+            if (typeof Cloud !== 'undefined' && Cloud.loggedIn() && !Cloud.can('export')) { toast('🔒 Export de l\'application réservé aux Coach admin.'); return; }   // V1.8.0
             const name = await saveAsFile(buildExport(), exportFileName(), 'Sauvegarde CoachDeFoot');
             if (!name) return;
             markExported();
@@ -5329,6 +6083,7 @@
         }
 
         function exportPlayers() {
+            if (typeof Cloud !== 'undefined' && Cloud.loggedIn() && !Cloud.can('export')) { toast('🔒 Export de l\'application réservé aux Coach admin.'); return; }   // V1.8.0
             const blob = new Blob([buildExport()], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -5442,12 +6197,12 @@
                         <button onclick="applyImport(pendingImport,'merge')" class="w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 hover:bg-emerald-100">
                             <b class="text-emerald-800">🔀 Fusionner</b><br><span class="text-xs text-slate-600">Ajoute les joueurs, fiches de compétences, matchs et entraînements manquants, sans rien effacer.${cloudOn ? ` Les ajouts seront partagés avec tous les coachs de la catégorie ${esc(Cloud.categoryName())}.` : ''}</span>
                         </button>
-                        ${cloudOn && !Cloud.isAdmin() ? `
+                        ${cloudOn && !Cloud.can('import') ? `
                         <div class="w-full text-left p-3 rounded-xl border-2 border-slate-200 bg-slate-50 opacity-70 cursor-not-allowed">
-                            <b class="text-slate-500">🔒 Remplacer</b><br><span class="text-xs text-slate-500">Réservé à l'administrateur : remplacer modifierait les données de tous les coachs de la catégorie.</span>
+                            <b class="text-slate-500">🔒 Remplacer</b><br><span class="text-xs text-slate-500">Réservé aux Coach admin : remplacer modifierait les données de tous les coachs de la catégorie.</span>
                         </div>` : `
                         <button onclick="${cloudOn ? 'confirmCloudReplace()' : "applyImport(pendingImport,'replace')"}" class="w-full text-left p-3 rounded-xl border-2 border-rose-300 bg-rose-50 hover:bg-rose-100">
-                            <b class="text-rose-800">♻️ Remplacer${cloudOn ? ' <span class="text-[11px] font-bold uppercase bg-rose-200 text-rose-800 rounded px-1.5 py-0.5 align-middle">admin</span>' : ''}</b><br><span class="text-xs text-slate-600">${cloudOn ? `Les données de <b>toute la catégorie ${esc(Cloud.categoryName())}</b> deviennent celles du fichier, pour tous les coachs.` : 'Efface les données actuelles et met celles du fichier à la place.'}</span>
+                            <b class="text-rose-800">♻️ Remplacer${cloudOn ? ' <span class="text-[11px] font-bold uppercase bg-rose-200 text-rose-800 rounded px-1.5 py-0.5 align-middle">coach admin</span>' : ''}</b><br><span class="text-xs text-slate-600">${cloudOn ? `Les données de <b>toute la catégorie ${esc(Cloud.categoryName())}</b> deviennent celles du fichier, pour tous les coachs.` : 'Efface les données actuelles et met celles du fichier à la place.'}</span>
                         </button>`}
                         <button onclick="closePModal()" class="w-full p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700">Annuler</button>
                     </div>`);
@@ -5457,25 +6212,26 @@
 
         // ☁️ Remplacement des données partagées : admin uniquement, après confirmation
         async function confirmCloudReplace() {
-            if (!Cloud.isAdmin()) { toast('🔒 Réservé à l\'administrateur.'); return; }
+            if (!Cloud.can('import')) { toast('🔒 Réservé aux Coach admin.'); return; }
             const cat = Cloud.categoryName();
             const ok = confirm(`⚠️ REMPLACER LES DONNÉES DE LA CATÉGORIE ${cat}\n\n` +
                 `Pour TOUS les coachs de la catégorie, les données actuelles (${players.length} joueurs, ${matches.length} matchs, ${trainings.length} entraînements) ` +
                 `seront remplacées par celles du fichier (${pendingImport.players.length} joueurs, ${pendingImport.matches.length} matchs, ${pendingImport.trainings.length} entraînements).\n\n` +
                 `Tout ce qui a été ajouté ou modifié depuis la date du fichier sera perdu.\n` +
-                `Conseil : faites d'abord un export du serveur (page d'administration, section 7).\n\nConfirmer le remplacement ?`);
+                `Une sauvegarde des données actuelles va d'abord être téléchargée sur cet appareil (pour pouvoir revenir en arrière).\n\nConfirmer le remplacement ?`);
             if (!ok) return;
             const typed = prompt(`Dernière vérification : tapez le nom de la catégorie (${cat}) pour confirmer.`);
             if (typed === null) return;
             if (typed.trim().toLowerCase() !== cat.toLowerCase()) { toast('❌ Nom de catégorie incorrect : remplacement annulé.'); return; }
             toast('🔄 Récupération des dernières données du serveur…');
             await Cloud.sync();                      // versions à jour : évite que le remplacement soit refusé pour conflit
+            try { exportPlayers(); } catch (e) { if (!confirm('⚠️ La sauvegarde de sécurité n\'a pas pu être téléchargée. Remplacer quand même ?')) return; }   // V1.8.0 : copie avant remplacement
             applyImport(pendingImport, 'replace', true);
         }
 
         function applyImport(imported, mode, cloudConfirmed = false) {
             if (mode === 'replace' && typeof Cloud !== 'undefined' && Cloud.loggedIn() && (players.length || matches.length || trainings.length)) {
-                if (!Cloud.isAdmin()) { toast('🔒 Remplacer est réservé à l\'administrateur. Utilisez « Fusionner ».'); return; }
+                if (!Cloud.can('import')) { toast('🔒 Remplacer est réservé aux Coach admin. Utilisez « Fusionner ».'); return; }
                 if (!cloudConfirmed) { confirmCloudReplace(); return; }
             }
             if (mode === 'replace') {
@@ -5890,6 +6646,7 @@
         function openPModal(html) {
             document.getElementById('pmodal-content').innerHTML = html;
             const m = document.getElementById('pmodal');
+            if (m.firstElementChild) m.firstElementChild.style.maxWidth = '';
             m.classList.remove('hidden'); m.classList.add('flex');
         }
         function closePModal() {
@@ -6677,6 +7434,13 @@
         // =====================================================================
         // who : 'all' (tout le monde, visiteurs compris) · 'visitor' (visiteurs seulement) · 'coach' (sauf visiteurs) · 'manager' (Coach admin + Admin) · 'admin'
         const RELEASE_NOTES = [
+            { v: '1.8.0', date: '2027-01-01', items: [
+                { who: 'member', t: '🏟️ <b>Nouvel onglet « Club »</b> : organigramme, agenda, lieux, infos pratiques et liens du club, tenus par le <b>CODI</b>.' },
+                { who: 'member', t: '💬 <b>Discussion interne</b> (bouton 💬 en haut) : écrivez à un coach, à toute votre catégorie ou à l\'administrateur de l\'appli. 📒 Annuaire du club avec les e-mails — renseignez le vôtre dans 👤 Mon compte. Messages effacés après 30 jours.' },
+                { who: 'coach', t: '🔒 L\'<b>export et l\'import</b> de l\'application complète (avec les coordonnées des parents) sont désormais réservés aux <b>Coach admin</b>. « Mes exercices » reste ouvert à tous les coachs.' },
+                { who: 'manager', t: '♻️ Import « Remplacer » : possible pour les Coach admin, avec double confirmation et une <b>sauvegarde automatique</b> téléchargée juste avant.' },
+                { who: 'codi', t: '⭐ <b>CODI</b> : ✏️ mettez à jour les informations du club, consultez le <b>📊 tableau de bord</b> (effectifs, résultats, calendrier de toutes les catégories, export Excel / PDF) et envoyez des <b>📢 messages généraux</b>, avec ou sans réponse attendue.' },
+            ] },
             { v: '1.7.1', date: '2026-12-31', items: [
                 { who: 'all', t: '🔒 <b>Appareil perdu ou volé : données mieux protégées.</b> Après <b>12 h</b> sans utilisation, le mot de passe est redemandé à l\'ouverture, même sans réseau. Après <b>7 jours</b> sans connexion au serveur, les données sont effacées de l\'appareil : elles reviennent à la prochaine connexion.' },
                 { who: 'coach', t: '👥 <b>Appareil partagé</b> : quand un autre compte se connecte, les données du compte précédent sont effacées de l\'appareil (entraînements privés compris).' },
@@ -6721,7 +7485,7 @@
         const vCmp = (a, b) => { const x = vNum(a), y = vNum(b); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
         const CUR_V = String(APP_VERSION).replace(/^V/i, '');
         function newsRole() { return typeof Cloud !== 'undefined' && Cloud.loggedIn() ? (Cloud.role() || 'coach') : 'admin'; }
-        const whoOk = (who, role) => who === 'all' || (who === 'visitor' && role === 'visitor') || (who === 'coach' && role !== 'visitor') || (who === 'manager' && (role === 'admin' || role === 'coach_admin')) || (who === 'admin' && role === 'admin');
+        const whoOk = (who, role) => who === 'all' || (who === 'visitor' && role === 'visitor') || (who === 'coach' && role !== 'visitor') || (who === 'codi' && typeof Cloud !== 'undefined' && Cloud.isCodi()) || (who === 'member' && (role !== 'visitor' || (typeof Cloud !== 'undefined' && Cloud.isCodi()))) || (who === 'manager' && (role === 'admin' || role === 'coach_admin')) || (who === 'admin' && role === 'admin');
         const notesFor = (role, after) => RELEASE_NOTES
             .filter(n => vCmp(n.v, CUR_V) <= 0 && (after === undefined || vCmp(n.v, after) > 0))
             .map(n => ({ ...n, items: n.items.filter(i => whoOk(i.who, role)) })).filter(n => n.items.length);
@@ -8537,7 +9301,7 @@
                       : (players.length || matches.length || trainings.length) ? `<div class="mt-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold rounded-xl p-3">👍 Votre dernière sauvegarde est à jour.</div>` : ''}
                 `)}
 
-                ${card('📤 Exporter l\'application complète', `
+                ${typeof Cloud !== 'undefined' && !Cloud.can('export') ? lockedCard(card, 'Exporter l\'application complète', 'Coach admin') : card('📤 Exporter l\'application complète', `
                     <p class="text-sm text-slate-600 mb-3">Crée un fichier <code class="bg-slate-100 px-1 rounded">${exportFileName()}</code> (${sizeTxt}) qui contient <b>tout</b> :</p>
                     <ul class="text-sm text-slate-700 space-y-1 mb-4 ml-1">
                         <li>👥 les joueurs et leurs postes</li>
@@ -8553,7 +9317,7 @@
                     </div>
                 `)}
 
-                ${typeof Cloud !== 'undefined' && !Cloud.can('import') ? lockedCard(card, 'Importer une sauvegarde', 'Admin') : card('📥 Importer une sauvegarde', `
+                ${typeof Cloud !== 'undefined' && !Cloud.can('import') ? lockedCard(card, 'Importer une sauvegarde', 'Coach admin') : card('📥 Importer une sauvegarde', `
                     <p class="text-sm text-slate-600 mb-3">Choisissez un fichier <code class="bg-slate-100 px-1 rounded">.json</code> exporté depuis cette application (les anciennes sauvegardes « joueurs » sont acceptées). Si des données existent déjà, vous pourrez choisir :</p>
                     <ul class="text-sm text-slate-700 space-y-1 mb-4 ml-1">
                         <li>🔀 <b>Fusionner</b> : ajoute ce qui manque, sans rien effacer</li>
@@ -8562,7 +9326,7 @@
                     <button onclick="document.getElementById('import-input').click()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-3 rounded-xl">📂 Choisir un fichier de sauvegarde</button>
                 `)}
 
-                ${typeof Cloud !== 'undefined' && !Cloud.can('export') ? lockedCard(card, 'Mes exercices (export / import)', 'Admin, Coach admin et Coach') : myExDataCardHTML(card)}
+                ${typeof Cloud !== 'undefined' && !Cloud.can('edit') ? lockedCard(card, 'Mes exercices (export / import)', 'Coach admin et Coach') : myExDataCardHTML(card)}
 
                 ${typeof Cloud !== 'undefined' && Cloud.loggedIn() ? card('☁️ Utiliser un autre téléphone ou ordinateur', `
                     <p class="text-sm text-slate-700">Vos données sont sur le serveur de la catégorie <b>${esc(Cloud.categoryName())}</b> : ouvrez simplement CoachDeFoot sur l'autre appareil et <b>connectez-vous</b>. Aucun fichier à copier.</p>
@@ -9781,6 +10545,7 @@
 
             root.innerHTML = `
                 ${News.bannerHTML()}
+                ${typeof ClubSpace !== 'undefined' ? ClubSpace.homeHTML() : ''}
                 <section id="home-hero" class="pitch-bg rounded-3xl text-white p-6 sm:p-8 mb-6 shadow-lg relative overflow-hidden">
                     <div class="relative z-10">
                         <p class="text-emerald-100 text-sm font-semibold uppercase tracking-wider">Bienvenue coach 👋</p>
@@ -9812,6 +10577,8 @@
                         matches.length ? `<p>${st.V} victoire(s) • ${st.N} nul(s) • ${st.D} défaite(s)</p><p>Dernier : ${esc(lastMatch.adversaire)} <b class="text-slate-700">${lastMatch.butsPour} – ${lastMatch.butsContre}</b></p>`
                                        : `<p>Notez les résultats, les buteurs et les joueurs présents.</p>`,
                         'bg-rose-100', act("showView('matches');openMatchForm()", '➕ Nouveau match'))}
+                    ${typeof Cloud !== 'undefined' && Cloud.isMember() ? tile('club', '🏟️', 'Le club', '', `<p>Organigramme, agenda, lieux, infos pratiques${Cloud.isCodi() ? ' · 📊 tableau de bord du CODI' : ''}</p>`, 'bg-lime-100', '') : ''}
+                    ${typeof Cloud !== 'undefined' && Cloud.isMember() ? tile('chat', '💬', 'Discussion', ClubSpace.unreadTotal() || '', `<p>${ClubSpace.unreadTotal() ? `<b class="text-rose-700">${ClubSpace.unreadTotal()} message(s) non lu(s)</b>` : 'Écrire à un coach, à sa catégorie ou au CODI'} · 📒 annuaire</p>`, 'bg-violet-100', act("ClubSpace.compose()", '✏️ Nouveau message')) : ''}
                     ${tile('data', '💾', 'Données', hasUnexported() ? '⚠️' : (players.length || matches.length || trainings.length ? '✅' : '—'),
                         hasUnexported() ? `<p class="text-amber-700 font-semibold">Modifications non exportées : pensez à sauvegarder.</p>`
                                         : meta.lastExport ? `<p>Dernière sauvegarde : ${fmtDate(meta.lastExport)}</p>` : `<p>Sauvegarder, restaurer et transférer vos données.</p>`,
@@ -9849,7 +10616,8 @@
         }
 
         function showView(v, opts = {}) {
-            if (typeof Cloud !== 'undefined' && Cloud.isVisitor && Cloud.isVisitor() && v !== 'matches') v = 'matches';   // visiteur : matchs uniquement
+            if (typeof Cloud !== 'undefined' && Cloud.isVisitor && Cloud.isVisitor() && v !== 'matches' && !(Cloud.isCodiClub() && (v === 'club' || v === 'chat'))) v = Cloud.isCodiClub() ? 'club' : 'matches';   // visiteur : matchs uniquement (CODI « club » : + Club et Discussion)
+            if ((v === 'club' || v === 'chat') && !(typeof Cloud !== 'undefined' && Cloud.isMember())) v = 'home';
             if (currentView !== v) collapseAll();
             requestAnimationFrame(() => addClearButtons());   // croix ✕ sur les champs de la page affichée
             if (currentView && currentView !== v) viewScroll[currentView] = window.scrollY;   // on mémorise l'onglet qu'on quitte
@@ -9861,6 +10629,8 @@
             document.getElementById('view-data').classList.toggle('hidden', v !== 'data');
             document.getElementById('view-trainings').classList.toggle('hidden', v !== 'trainings');
             document.getElementById('view-home').classList.toggle('hidden', v !== 'home');
+            document.getElementById('view-club').classList.toggle('hidden', v !== 'club');
+            document.getElementById('view-chat').classList.toggle('hidden', v !== 'chat');
             document.querySelectorAll('.tab-btn').forEach(b => {
                 const on = b.dataset.view === v;
                 b.classList.toggle('bg-white', on); b.classList.toggle('text-emerald-800', on);
@@ -9874,6 +10644,9 @@
             if (v === 'data') renderData();
             if (v === 'trainings') renderTrainings();
             if (v === 'home') renderHome();
+            if (v === 'club') ClubSpace.renderClub();
+            if (v === 'chat') ClubSpace.renderChat();
+            { const cb = document.getElementById('cl-chat'); if (cb) cb.classList.toggle('on', v === 'chat'); }
             updateDraftBar();
             try { localStorage.setItem('u9foot_view', v); } catch (e) {}
             // Retour sur un onglet : on retrouve sa position ; on remonte en haut si on retouche l'onglet déjà ouvert
