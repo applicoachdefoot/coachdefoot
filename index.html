@@ -264,6 +264,20 @@
         @media (min-width: 480px) { .nav-s { display: none; } .nav-l { display: inline; } }
         @media (min-width: 768px) { #header-nav { width: auto; } .nav-grid { flex: none; grid-template-columns: repeat(6, 72px); } .nav-s { display: inline; } .nav-l { display: none; } .nav-lbl { font-size: 11px; } }
         @media (min-width: 1100px) { .nav-grid { grid-template-columns: repeat(6, 100px); } .nav-lbl { font-size: 12px; } .nav-s { display: none; } .nav-l { display: inline; } }
+        /* V1.8.2 : 7 onglets pour les coachs et le CODI (onglet Club) : largeurs adaptées, jamais de texte qui se chevauche */
+        .tab-btn .nav-lbl { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        @media (min-width: 768px) { body.member-mode .nav-grid { grid-template-columns: repeat(7, 62px); } body.member-mode .tab-btn .nav-lbl { font-size: 10.5px; } body.codi-mode .nav-grid { grid-template-columns: repeat(2, 80px); } }
+        @media (min-width: 1100px) { body.member-mode .nav-grid { grid-template-columns: repeat(7, 74px); } body.member-mode .tab-btn .nav-lbl { font-size: 11px; } body.member-mode .tab-btn .nav-s { display: inline; } body.member-mode .tab-btn .nav-l { display: none; } body.codi-mode .nav-grid { grid-template-columns: repeat(2, 100px); } }
+        @media (min-width: 1500px) { body.member-mode .nav-grid { grid-template-columns: repeat(7, 86px); } body.member-mode .tab-btn .nav-lbl { font-size: 12px; } body.codi-mode .nav-grid { grid-template-columns: repeat(2, 100px); } }
+        /* Fenêtre moyenne (640 à 1199 px) : les 7 onglets passent sur une 2ᵉ ligne, pleine largeur, au lieu de déborder */
+        @media (min-width: 640px) and (max-width: 1199px) {
+            body.member-mode:not(.codi-mode) #app-header .max-w-7xl > div { flex-wrap: wrap; }
+            body.member-mode:not(.codi-mode) #header-nav { order: 3; width: 100%; margin-left: 0; }
+            body.member-mode:not(.codi-mode) #header-nav .nav-grid { flex: 1 1 auto; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+            body.member-mode:not(.codi-mode) .tab-btn .nav-lbl { font-size: 12px; }
+            body.member-mode:not(.codi-mode) .tab-btn .nav-s { display: inline; } body.member-mode:not(.codi-mode) .tab-btn .nav-l { display: none; }
+            body.member-mode:not(.codi-mode) #cl-bar { margin-left: auto; }
+        }
         .mtabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         .print-legend { display: none; }
         @media print { .print-legend { display: block; } }
@@ -321,7 +335,7 @@
                 <button onclick="showView('home')" class="flex items-center space-x-3 text-left rounded-2xl hover:bg-emerald-800/40 transition px-1 -mx-1" title="Accueil">
                     <div id="hdr-logo" class="bg-white p-2 rounded-full text-emerald-700 font-bold text-2xl shadow-inner">⚽</div>
                     <div>
-                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.8.1</span></h1>
+                        <h1 class="text-2xl font-bold leading-tight font-fun tracking-wide">CoachDeFoot <span id="app-ver" class="text-[11px] font-sans font-semibold align-middle bg-emerald-900/40 text-emerald-100 px-1.5 py-0.5 rounded-md">V1.8.2</span></h1>
                         <p id="team-header" class="hidden text-sm font-bold text-amber-300 leading-tight"></p>
                         <p class="text-xs text-emerald-100"><span id="total-count">95</span> ateliers • <span id="players-count">0</span> joueurs • <span id="matches-count">0</span> matchs • <span id="trainings-count">0</span> entraînements</p>
                     </div>
@@ -671,7 +685,7 @@
             const SH_KEY = 'coachdefoot_cloud_shadow_v1';   // { "coll|id": { v: version, h: empreinte } }
             const SX_KEY = 'coachdefoot_cloud_shared_ex_v1'; // exercices des collègues (lecture seule)
             const POLL_MS = 60_000, PUSH_DELAY = 1500, CHUNK = 150;
-            const VMODE = 3;               // version des données d'un visiteur (3 : sans commentaires ni comptes rendus, V1.7.1)
+            const VMODE = 4;               // version des données d'un visiteur (3 : sans commentaires ni comptes rendus, V1.7.1 ; 4 : comptes rendus pour le CODI « club », V1.8.2)
             const SEP = '|';
 
             let st = {}, shadow = {}, applying = false, busyNet = false, pushTimer = null, pollTimer = null;
@@ -1302,6 +1316,7 @@
                     #cl-bar[data-s=pending].on,#cl-bar[data-s=offline].on,#cl-bar[data-s=error].on{grid-template-columns:64px 46px}
                     @media (min-width:640px){#header-nav{margin-left:auto}}
                     @media (min-width:1100px){#cl-bar.on,#cl-bar[data-s].on{grid-template-columns:repeat(2,100px)}body.member-mode #cl-bar.on,body.member-mode #cl-bar[data-s].on{grid-template-columns:repeat(3,100px)}#cl-bar .cl-tl{display:block}#cl-bar .cl-tl.warn{font-size:12px}}
+                    @media (min-width:640px){body.member-mode #cl-bar.on,body.member-mode #cl-bar[data-s].on{grid-template-columns:repeat(3,46px)}body.member-mode #cl-bar .cl-tl{display:none}}
                     .cl-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;border:0;border-radius:.5rem;padding:.375rem .25rem;line-height:1.25;color:#ecfdf5;background:rgba(6,95,70,.4);cursor:pointer;transition:background .15s;min-width:0}
                     .cl-tab:hover{background:rgba(6,95,70,.7)}
                     .cl-tab:disabled{opacity:.6;cursor:wait}
@@ -2331,6 +2346,8 @@
                         </div>
                         <details class="mt-3"><summary class="cursor-pointer text-sm font-semibold text-emerald-700">Voir l'effectif (${c.players.length})</summary>
                             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 text-sm mt-2">${[...c.players].sort((a, b) => a.equipe - b.equipe || a.nom.localeCompare(b.nom)).map(p => `<div class="py-0.5 border-b border-slate-100">${esc(p.prenom)} ${esc(p.nom)} <span class="text-xs text-slate-500">· É${p.equipe}${p.postes.length ? ' · ' + esc(p.postes.join(', ')) : ''}</span></div>`).join('') || '<span class="text-slate-400">aucun joueur</span>'}</div></details>
+                        <details class="mt-1"><summary class="cursor-pointer text-sm font-semibold text-emerald-700">📝 Comptes rendus de journée (${(c.reports || []).length})</summary>
+                            <div class="mt-2 space-y-2">${(c.reports || []).map(r => `<div class="border-l-4 border-emerald-300 bg-slate-50 rounded-r-xl px-3 py-2"><div class="text-xs font-bold text-emerald-800">${esc(new Date(r.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</div><div class="text-sm text-slate-700 leading-relaxed" style="white-space:pre-line">${esc(r.text)}</div></div>`).join('') || '<span class="text-sm text-slate-400">aucun compte rendu</span>'}</div></details>
                         <details class="mt-1"><summary class="cursor-pointer text-sm font-semibold text-emerald-700">Tous les résultats (${ms.length})</summary>
                             <div class="text-sm mt-2">${ms.map(m => `<div class="flex items-center gap-2 py-0.5 border-b border-slate-100">${resBadge(m)} ${fmtDate(m.date)} · É${m.equipe} · ${esc(m.adversaire || '?')} ${m.lieu ? `<span class="text-xs text-slate-500">(${esc(m.lieu)})</span>` : ''}<b class="ml-auto">${m.bp ?? '–'} – ${m.bc ?? '–'}</b></div>`).join('') || '<span class="text-slate-400">aucun match</span>'}</div></details>
                     </section>`;
@@ -2350,7 +2367,7 @@
                         <button onclick="ClubSpace.printDash()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 rounded-lg px-3 py-1.5 text-sm font-bold">🖨️ Imprimer / PDF</button>
                     </div>
                     ${cats.map(card).join('') || '<p class="text-center text-slate-500 py-8">Aucune catégorie.</p>'}
-                    <p class="text-xs text-slate-400 text-center">Le tableau de bord ne contient ni les contacts des parents, ni les compétences, ni les commentaires des coachs.</p>`;
+                    <p class="text-xs text-slate-400 text-center">Le tableau de bord ne contient ni les contacts des parents, ni les compétences, ni les commentaires de match des coachs.</p>`;
             }
             function exportDash(kind) {
                 if (!dash || !Cloud.isCodi()) return;
@@ -2370,6 +2387,7 @@
                     return `<h2>${esc(c.name)} <small>— ${c.players.length} joueur(s)${c.coaches.length ? ' · coachs : ' + c.coaches.map(x => esc(x.name)).join(', ') : ''}</small></h2>
                         <table><thead><tr><th>Équipe</th><th>Joueur</th><th>Postes</th></tr></thead><tbody>${[...c.players].sort((a, b) => a.equipe - b.equipe || a.nom.localeCompare(b.nom)).map(p => `<tr><td>${p.equipe}</td><td>${esc(p.prenom)} ${esc(p.nom)}</td><td>${esc(p.postes.join(', '))}</td></tr>`).join('')}</tbody></table>
                         ${ms.length ? `<table><thead><tr><th>Date</th><th>Équipe</th><th>Adversaire</th><th>Score</th></tr></thead><tbody>${ms.map(m => `<tr><td>${fmtDate(m.date)}</td><td>${m.equipe}</td><td>${esc(m.adversaire)}</td><td>${m.bp ?? '–'} – ${m.bc ?? '–'}</td></tr>`).join('')}</tbody></table>` : ''}
+                        ${(c.reports || []).length ? `<h3>Comptes rendus de journée</h3>${c.reports.map(r => `<p><b>${fmtDate(r.date)}</b> — <span style="white-space:pre-line">${esc(r.text)}</span></p>`).join('')}` : ''}
                         ${up.length ? `<table><thead><tr><th>À venir</th><th>Heure</th><th>Équipe</th><th>Club qui reçoit</th><th>Joueurs</th></tr></thead><tbody>${up.map(x => `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.heure)}</td><td>${esc(x.nom || 'Équipe ' + x.equipe)}</td><td>${esc(x.recoit)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table>` : ''}`;
                 }).join('');
                 printReport(html, ['Tableau de bord', ui.dashCat === 'all' ? 'club' : (cats[0] ? cats[0].name : '')]);
@@ -2406,7 +2424,7 @@
         //  sommaire par groupes, recherche, résumé « En bref » en tête de chaque
         //  rubrique, tâches pas à pas, boutons dessinés comme dans l'application.
         // =====================================================================
-        const APP_VERSION = 'V1.8.1';
+        const APP_VERSION = 'V1.8.2';
         { const v = document.getElementById('app-ver'); if (v) v.textContent = APP_VERSION; }   // version du titre = APP_VERSION (une seule valeur à changer)
         const CONTACT_EMAIL = 'appli.coachdefoot@gmail.com';   // contact affiché dans l'aide (rubrique ✉️ Contact)
         const OFFICIAL_URL = 'https://applicoachdefoot.github.io/coachdefoot/';   // seule adresse officielle de l'application
@@ -2583,10 +2601,10 @@
                         <p>Un membre du CODI a, en plus de son compte, le badge <b>⭐ CODI</b> (ou un compte <b>CODI « club »</b> s'il n'entraîne pas). Il peut :</p>
                         ${list([
                             'tenir à jour l\'onglet <b>🏟️ Club</b> : présentation, organigramme, agenda, lieux, infos pratiques, liens ;',
-                            'consulter le <b>📊 tableau de bord du club</b> : effectifs, résultats et calendrier de toutes les catégories, et les <b>exporter</b> (Excel, PDF) ;',
+                            'consulter le <b>📊 tableau de bord du club</b> : effectifs, résultats, calendrier et <b>comptes rendus de journée</b> de toutes les catégories, et les <b>exporter</b> (Excel, PDF) ;',
                             'envoyer des <b>📢 messages généraux</b> à tout le club, à des catégories, au CODI ou à plusieurs personnes, en choisissant si une réponse est attendue.',
                         ])}
-                        ${tip('Le CODI ne voit ni les coordonnées des parents, ni les compétences, ni les commentaires des coachs.')}` },
+                        ${tip('Le CODI ne voit ni les coordonnées des parents, ni les compétences, ni les commentaires de match des coachs.')}` },
                     { id: 'visiteur', t: 'Le compte visiteur', h: `
                         <p>Le visiteur (par exemple le <b>secrétariat du club</b>) consulte <b>uniquement les matchs</b>, sans rien pouvoir modifier :</p>
                         ${list([
@@ -7430,6 +7448,10 @@
         // =====================================================================
         // who : 'all' (tout le monde, visiteurs compris) · 'visitor' (visiteurs seulement) · 'coach' (sauf visiteurs) · 'manager' (Coach admin + Admin) · 'admin'
         const RELEASE_NOTES = [
+            { v: '1.8.2', date: '2027-01-01', items: [
+                { who: 'codi', t: '📝 <b>Comptes rendus de journée</b> : le CODI les lit dans toutes les catégories (tableau de bord du club ; onglet Matchs pour le compte CODI « club »).' },
+                { who: 'member', t: '🖥️ Onglets de l\'en-tête : plus aucun libellé qui se chevauche, quelle que soit la largeur de la fenêtre.' },
+            ] },
             { v: '1.8.0', date: '2027-01-01', items: [
                 { who: 'member', t: '🏟️ <b>Nouvel onglet « Club »</b> : organigramme, agenda, lieux, infos pratiques et liens du club, tenus par le <b>CODI</b>.' },
                 { who: 'member', t: '💬 <b>Discussion interne</b> (bouton 💬 en haut) : écrivez à un coach, à toute votre catégorie ou à l\'administrateur de l\'appli. 📒 Annuaire du club avec les e-mails — renseignez le vôtre dans 👤 Mon compte. Messages effacés après 30 jours.' },
@@ -7943,6 +7965,12 @@
         // ----- Compte rendu de la journée (rattaché à une date) -----
         function dayReportHTML(date) {
             const t = dayReports[date] || '';
+            if (typeof Cloud !== 'undefined' && Cloud.isVisitor()) {    // V1.8.2 : CODI « club » : lecture seule (un simple visiteur n'en reçoit pas)
+                if (!t) return '';
+                return `<details class="bg-white border border-slate-200 rounded-2xl shadow-sm mb-3 no-print" open>
+                    <summary class="cursor-pointer select-none px-4 py-2.5 font-bold text-slate-800">📝 Compte rendu de la journée</summary>
+                    <div class="px-4 pb-3 text-sm text-slate-700 leading-relaxed" style="white-space:pre-line">${esc(t)}</div></details>`;
+            }
             return `
                 <details class="bg-white border border-slate-200 rounded-2xl shadow-sm mb-3 no-print">
                     <summary class="cursor-pointer select-none px-4 py-2.5 font-bold text-slate-800">📝 Compte rendu de la journée <span class="cr-empty font-normal text-xs text-slate-400 ${t ? 'hidden' : ''}">— rien de saisi</span></summary>
@@ -7956,6 +7984,7 @@
                 </details>`;
         }
         function setDayReport(date, v) {
+            if (typeof Cloud !== 'undefined' && Cloud.isVisitor()) return;
             if (v.trim()) dayReports[date] = v.slice(0, 3000); else delete dayReports[date];
             document.querySelectorAll('#match-panel .cr-empty').forEach(el => el.classList.toggle('hidden', !!v.trim()));   // mention « rien de saisi » à jour
             if (mv.mode === 'calendar') { clearTimeout(setDayReport._r); setDayReport._r = setTimeout(() => refreshCalendarIcons(), 400); }
